@@ -115,10 +115,40 @@ ${ck('¿El mecanismo está <b>acordado</b> con tus trabajadores?')}
 <div style="display:flex;align-items:center;gap:16px"><div style="background:#fff;border-radius:16px;padding:6px"><img src="${U('innovatec/logo.png')}" style="height:64px;display:block"></div><div class="h" style="font-size:38px">INNOVA-TEC <span style="color:${AM}">MÉXICO</span><div style="font-family:IT;font-weight:500;font-size:17px;opacity:.8;margin-top:4px;letter-spacing:0">Innova-Tec Industrial y Comercial de México, S.A. de C.V.</div></div></div>
 <div style="font-size:20px;font-weight:600;opacity:.9;text-align:right">Fuente: DOF 01/05/2026<br>arts. 132 y 994 LFT</div></div></div></body></html>`;
 
+const solic = [['Luis M.','Almacén · mar','2 h','Pendiente','#E08A00'],['Pedro R.','Inventario · mié','3 h','Aprobada','#1E9A0B'],['Karla P.','Ventas · mié','1 h','Rechazada','#9AA0AE'],['Ana R.','Producción · jue','2 h','Pendiente','#E08A00']];
+S['w49a'] = () => head(1080,1350,GR) + `
+<div style="position:absolute;left:80px;top:150px;width:470px">
+<div class="h" style="font-size:78px;color:${NV}">Paga solo las horas extra <span style="color:${AM}">que autorizaste.</span></div>
+<div class="h" style="font-size:38px;margin-top:30px;line-height:1.18">CheckONOFF detecta las horas extra en las checadas de tu equipo.</div>
+<div style="font-size:28px;line-height:1.4;margin-top:26px;color:#3a4160">El jefe aprueba o rechaza cada una, con motivo. A la prenómina solo llega lo aprobado.</div>
+<div style="margin-top:34px;display:inline-block;background:${AZ};color:#fff;font-weight:800;font-size:28px;padding:14px 26px;border-radius:14px">CheckONOFF</div></div>
+<div style="position:absolute;right:70px;top:150px"><div class="tel"><div class="pant"><div class="bar" style="background:#1E9A0B">Horas extra · semana</div>
+<div style="padding:8px 20px">${solic.map(([n,a,h,e,c])=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid #eee"><div style="display:flex;gap:12px;align-items:center"><div style="width:44px;height:44px;border-radius:50%;background:#E6EEF6;display:grid;place-items:center;font-weight:800;color:${NV}">${n[0]}</div><div><div style="font-weight:700;font-size:19px">${n} · ${h}</div><div style="font-size:16px;color:#777;margin-top:2px">${a}</div></div></div><div style="font-size:13px;font-weight:800;color:#fff;background:${c};border-radius:8px;padding:5px 9px">${e}</div></div>`).join('')}
+<div style="margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="btn" style="background:#1E9A0B;font-size:18px">✓ Aprobar</div><div class="btn" style="background:#E9ECF1;color:#555;font-size:18px">✕ Rechazar</div></div>
+<div style="margin-top:18px;background:#F3F6FA;border-radius:16px;padding:16px;font-size:18px"><div style="display:flex;justify-content:space-between"><span>Aprobadas</span><b>3 h</b></div><div style="display:flex;justify-content:space-between;margin-top:6px"><span>Por revisar</span><b style="color:${AM}">4 h</b></div><div style="display:flex;justify-content:space-between;margin-top:6px"><span>Rechazadas (no se pagan)</span><b>1 h</b></div></div></div></div></div></div>` + marca + `</body></html>`;
+const celda = (v, on) => `<div style="text-align:center;padding:16px 0;font-size:30px;font-weight:800;${on?`background:${AM};color:#fff;border-radius:10px`:''}">${v}</div>`;
+S['w49b'] = () => head(1080,1920,NV) + `
+<div style="position:absolute;inset:0;padding:70px;color:#fff">
+<div style="display:inline-block;background:${AM};color:#fff;font-weight:800;font-size:24px;letter-spacing:.08em;padding:10px 22px;border-radius:30px">REFORMA 40 HORAS · GUÍA PRÁCTICA</div>
+<div class="h" style="font-size:80px;margin-top:30px">¿Cuándo le toca <span style="color:${AM}">a cada turno?</span></div>
+<div style="font-size:28px;line-height:1.4;margin-top:22px;opacity:.95">El tope semanal baja de 48 a 40 horas entre 2026 y 2030. Pero no todos los turnos lo sienten el mismo año.</div>
+<div style="font-weight:800;font-size:34px;margin:40px 0 20px;text-align:center">Lo que dice la ley:</div>
+${punto(1,'Máximos diarios (art. 61)','Diurna 8 h · mixta 7.5 h · nocturna 7 h.')}
+${punto(2,'Tope semanal (art. 59)','48 h en 2026, 46 en 2027, 44 en 2028, 42 en 2029 y 40 en 2030.')}
+${punto(3,'El tope "muerde" cuando es menor','que 6 días × el máximo diario de cada turno.')}
+<div class="h" style="font-size:44px;margin:30px 0 18px;color:${AM}">Horas a la semana, por turno</div>
+<div style="background:rgba(57,129,195,.25);border-radius:22px;padding:14px 22px">
+<div style="display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;font-size:22px;font-weight:700;opacity:.8;text-align:center;padding:10px 0"><span style="text-align:left">Año</span><span>Diurna</span><span>Mixta</span><span>Nocturna</span></div>
+${[[2026,48,45,42,[]],[2027,46,45,42,[1]],[2028,44,44,42,[1,2]],[2029,42,42,42,[1,2]],[2030,40,40,40,[1,2,3]]].map(([a,d,m,n,on],i)=>`<div style="display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:8px;border-top:1px solid rgba(255,255,255,.15)"><div style="padding:16px 0;font-size:30px;font-weight:800">${a}</div>${celda(d,i>0&&on.includes(1)&&[1,2,3,4].includes(i))}${celda(m,i>=2&&on.includes(2))}${celda(n,i==4)}</div>`).join('')}</div>
+<div style="font-size:24px;line-height:1.4;margin-top:18px;opacity:.95"><b style="color:${AM}">En naranja:</b> el año en que el tope semanal ya le baja las horas a ese turno. Diurna desde 2027, mixta desde 2028, nocturna hasta 2030.</div>
+<div style="position:absolute;left:70px;right:70px;bottom:60px;border-top:2px solid rgba(255,255,255,.35);padding-top:24px;display:flex;justify-content:space-between;align-items:flex-end">
+<div style="display:flex;align-items:center;gap:16px"><div style="background:#fff;border-radius:16px;padding:6px"><img src="${U('innovatec/logo.png')}" style="height:64px;display:block"></div><div class="h" style="font-size:38px">INNOVA-TEC <span style="color:${AM}">MÉXICO</span><div style="font-family:IT;font-weight:500;font-size:17px;opacity:.8;margin-top:4px;letter-spacing:0">Innova-Tec Industrial y Comercial de México, S.A. de C.V.</div></div></div>
+<div style="font-size:20px;font-weight:600;opacity:.9;text-align:right">Fuente: DOF 01/05/2026<br>arts. 59, 60 y 61 LFT</div></div></div></body></html>`;
+
 (async () => {
   const b = await chromium.launch(); const dir = path.join(R,'innovatec','out2'); fs.mkdirSync(dir,{recursive:true});
   for (const k of (process.argv[2]?process.argv.slice(2):Object.keys(S))) {
-    const h = (k==='info'||k==='w47b')?1920:1350; const pg = await b.newPage({viewport:{width:1080,height:h}});
+    const h = (k==='info'||k==='w47b'||k==='w49b')?1920:1350; const pg = await b.newPage({viewport:{width:1080,height:h}});
     const f=path.join(dir,k+'.html'); fs.writeFileSync(f,S[k]()); await pg.goto('file://'+f,{waitUntil:'load'}); await pg.evaluate(()=>document.fonts.ready); await pg.waitForTimeout(400);
     await pg.screenshot({path:path.join(dir,k+'.jpg'),type:'jpeg',quality:92}); await pg.close(); console.log('ok',k);
   }

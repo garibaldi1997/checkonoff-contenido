@@ -1,0 +1,101 @@
+{
+ "voz": "voz/s49-jue-gerente",
+ "salida": "contenido/checkonoff/2026-12-03-reel-gerente-no-checa",
+ "estilo": "vibrante",
+ "claves": [
+  "gerente",
+  "registros",
+  "multa"
+ ],
+ "escenas": [
+  {
+   "fx": "palabra",
+   "w": "tu",
+   "texto": "Tu gerente<br>no checa 🙅",
+   "size": 150
+  },
+  {
+   "fx": "palabra",
+   "w": "dice",
+   "texto": "“Es de<br>confianza”",
+   "size": 150
+  },
+  {
+   "fx": "lista",
+   "w": "pero",
+   "items": [
+    [
+     "Tiene horario",
+     "✓"
+    ],
+    [
+     "Tiene contrato",
+     "✓"
+    ],
+    [
+     "Registros",
+     "✕"
+    ]
+   ]
+  },
+  {
+   "fx": "palabra",
+   "w": "demanda",
+   "texto": "¿Y si te<br>demanda?"
+  },
+  {
+   "fx": "palabra",
+   "w": "empresa",
+   "texto": "La empresa<br>tiene que<br>probarlo",
+   "size": 130
+  },
+  {
+   "fx": "sello",
+   "w": "sin",
+   "texto": "Sin registros",
+   "size": 100
+  },
+  {
+   "fx": "palabra",
+   "w": "inspección",
+   "texto": "¿Y la<br>inspección?",
+   "size": 140
+  },
+  {
+   "fx": "nota",
+   "w": "registro",
+   "n": 1,
+   "titulo": "Registro electrónico",
+   "size": 96,
+   "lineas": [
+    "Ya está en la ley",
+    "Reglas: 2027"
+   ],
+   "marca": []
+  },
+  {
+   "fx": "numero",
+   "w": "multa",
+   "antes": "Multa mínima",
+   "valor": "$29,327",
+   "despues": "y hasta 5,000 UMA",
+   "y": 640,
+   "size": 220
+  },
+  {
+   "fx": "palabra",
+   "w": "con",
+   "n": 1,
+   "texto": "Todos checan,<br>gerentes<br>también",
+   "sub": "Con CheckONOFF",
+   "size": 105
+  },
+  {
+   "fx": "cierre",
+   "w": "escríbenos",
+   "cta": "GUÍA",
+   "ctaVerbo": "Escríbenos",
+   "linea": "al WhatsApp +52 440 180 2213"
+  }
+ ]
+}

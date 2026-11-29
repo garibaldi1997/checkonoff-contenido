@@ -71,7 +71,7 @@ function numero(e, v, a, i) {
     ${e.despues ? ab((e.y || 640) + (e.size || 230) + (EST.fondo === 'papel' ? 120 : 40), e.ds || 52, e.despues, `font-weight:800;color:${c};${up(v, a + .5, .35, 30)}`) : ''}`;
 }
 function palabra(e, v, a, i) {
-  const c = tinta(PALETA[i % PALETA.length]);
+  const c = EST.fondo === 'solido' ? tinta(PALETA[i % PALETA.length]) : T.t;
   return `<div class="fx-ab" style="left:50px;right:50px;top:${e.y || 560}px;text-align:center;font-family:'NU','Inter',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.95;color:${c};font-size:${e.size || 170}px">${e.texto.split('<br>').map((l, k) => `<div style="${pop(v, a + k * .18, .35)}">${l}</div>`).join('')}</div>
     ${e.sub ? ab((e.y || 560) + (e.size || 170) * (e.texto.split('<br>').length) + 90, e.ss || 56, e.sub, `font-weight:800;color:${c};${up(v, a + .5, .35, 30)}`) : ''}`;
 }

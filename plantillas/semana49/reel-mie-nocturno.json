@@ -1,0 +1,99 @@
+{
+ "voz": "voz/s49-mie-nocturno",
+ "salida": "contenido/checkonoff/2026-12-02-reel-turno-nocturno",
+ "estilo": "claro",
+ "claves": [
+  "nocturno",
+  "seis",
+  "doce"
+ ],
+ "escenas": [
+  {
+   "fx": "numero",
+   "w": "turno",
+   "antes": "Turno de 14:00 a 03:00",
+   "valor": "13 h",
+   "despues": "RRHH contó 5 extra. Eran 6. 😬",
+   "y": 640,
+   "size": 280
+  },
+  {
+   "fx": "palabra",
+   "w": "explico",
+   "texto": "¿Por<br>qué?"
+  },
+  {
+   "fx": "nota",
+   "w": "ocho",
+   "titulo": "Horas nocturnas",
+   "size": 100,
+   "lineas": [
+    "20:00 → 03:00",
+    "= 7 h"
+   ],
+   "marca": [
+    1
+   ]
+  },
+  {
+   "fx": "nota",
+   "w": "media",
+   "titulo": "La regla",
+   "size": 96,
+   "lineas": [
+    "3.5 h nocturnas o más",
+    "= turno nocturno"
+   ],
+   "marca": [
+    1
+   ]
+  },
+  {
+   "fx": "sello",
+   "w": "máximo",
+   "texto": "Máx. 7 h"
+  },
+  {
+   "fx": "palabra",
+   "w": "entonces",
+   "texto": "¿Entonces?",
+   "size": 130
+  },
+  {
+   "fx": "numero",
+   "w": "trece",
+   "antes": "13 h − 7 h",
+   "valor": "6 h",
+   "despues": "de horas extra, no 5",
+   "y": 640,
+   "size": 280
+  },
+  {
+   "fx": "palabra",
+   "w": "algo",
+   "texto": "Y hay algo<br>peor 👀",
+   "size": 140
+  },
+  {
+   "fx": "sello",
+   "w": "ninguna",
+   "texto": "Tope: 12 h al día",
+   "size": 96
+  },
+  {
+   "fx": "palabra",
+   "w": "con",
+   "n": 1,
+   "texto": "Horas reales<br>de cada turno",
+   "sub": "Con CheckONOFF",
+   "size": 105
+  },
+  {
+   "fx": "cierre",
+   "w": "escríbenos",
+   "cta": "GUÍA",
+   "ctaVerbo": "Escríbenos",
+   "linea": "al WhatsApp +52 440 180 2213"
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "voz": "voz/s49-vie-hora",
+ "salida": "contenido/checkonoff/2026-12-04-reel-hora-extra-sube",
+ "estilo": "papel",
+ "claves": [
+  "doble",
+  "sueldo",
+  "treinta"
+ ],
+ "escenas": [
+  {
+   "fx": "numero",
+   "w": "cien",
+   "antes": "Hora extra doble",
+   "valor": "$100",
+   "despues": "en 2030: casi $120 ⚠️",
+   "y": 620,
+   "size": 280
+  },
+  {
+   "fx": "palabra",
+   "w": "explico",
+   "texto": "Con un<br>ejemplo"
+  },
+  {
+   "fx": "numero",
+   "w": "trabajador",
+   "antes": "Salario diario",
+   "valor": "$400",
+   "despues": "",
+   "y": 640,
+   "size": 280
+  },
+  {
+   "fx": "nota",
+   "w": "hoy",
+   "n": 1,
+   "titulo": "Hoy · 48 h",
+   "size": 100,
+   "lineas": [
+    "Hora: $50",
+    "Doble: $100"
+   ],
+   "marca": [
+    1
+   ]
+  },
+  {
+   "fx": "palabra",
+   "w": "pero",
+   "texto": "La jornada<br>baja cada año",
+   "size": 105
+  },
+  {
+   "fx": "palabra",
+   "w": "pasa",
+   "texto": "¿Y la<br>hora?"
+  },
+  {
+   "fx": "nota",
+   "w": "treinta",
+   "n": 1,
+   "titulo": "2030 · 40 h",
+   "size": 100,
+   "lineas": [
+    "Hora: casi $60",
+    "Doble: casi $120"
+   ],
+   "marca": [
+    1
+   ]
+  },
+  {
+   "fx": "sello",
+   "w": "sube",
+   "texto": "Casi +20 %",
+   "size": 110
+  },
+  {
+   "fx": "palabra",
+   "w": "método",
+   "texto": "Es un método<br>de cálculo",
+   "sub": "Revísalo con tu contador",
+   "size": 110
+  },
+  {
+   "fx": "palabra",
+   "w": "con",
+   "n": 4,
+   "texto": "Tus horas<br>extra, antes<br>de la nómina",
+   "sub": "Con CheckONOFF",
+   "size": 105
+  },
+  {
+   "fx": "cierre",
+   "w": "escríbenos",
+   "cta": "GUÍA",
+   "ctaVerbo": "Escríbenos",
+   "linea": "al WhatsApp +52 440 180 2213"
+  }
+ ]
+}

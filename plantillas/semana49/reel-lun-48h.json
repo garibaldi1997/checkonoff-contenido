@@ -1,0 +1,112 @@
+{
+ "voz": "voz/s49-lun-48h",
+ "salida": "contenido/checkonoff/2026-11-30-reel-48-horas",
+ "estilo": "papel",
+ "claves": [
+  "ocho",
+  "extra",
+  "día"
+ ],
+ "escenas": [
+  {
+   "fx": "numero",
+   "w": "cuarenta",
+   "antes": "Semana exacta",
+   "valor": "48 h",
+   "despues": "y aun así debes horas extra ⚠️",
+   "y": 620,
+   "size": 280
+  },
+  {
+   "fx": "palabra",
+   "w": "explico",
+   "texto": "Un caso<br>real"
+  },
+  {
+   "fx": "nota",
+   "w": "lunes",
+   "titulo": "Horario del equipo",
+   "size": 100,
+   "lineas": [
+    "Lun a jue: 10 h",
+    "Viernes: 8 h"
+   ],
+   "marca": [
+    0
+   ]
+  },
+  {
+   "fx": "palabra",
+   "w": "suma",
+   "texto": "Suma 48.<br>¿Perfecto?",
+   "size": 150
+  },
+  {
+   "fx": "palabra",
+   "w": "dónde",
+   "texto": "¿Dónde está<br>el problema?",
+   "size": 130
+  },
+  {
+   "fx": "nota",
+   "w": "diurna",
+   "titulo": "Jornada diurna",
+   "size": 100,
+   "lineas": [
+    "Máximo",
+    "8 h al día"
+   ],
+   "marca": [
+    1
+   ]
+  },
+  {
+   "fx": "lista",
+   "w": "entonces",
+   "items": [
+    [
+     "Lunes: +2 h",
+     "!"
+    ],
+    [
+     "Martes: +2 h",
+     "!"
+    ],
+    [
+     "Miércoles: +2 h",
+     "!"
+    ],
+    [
+     "Jueves: +2 h",
+     "!"
+    ]
+   ]
+  },
+  {
+   "fx": "palabra",
+   "w": "cuántas",
+   "texto": "¿Cuántas?"
+  },
+  {
+   "fx": "sello",
+   "w": "ocho",
+   "n": 4,
+   "texto": "8 h extra"
+  },
+  {
+   "fx": "palabra",
+   "w": "con",
+   "n": 1,
+   "texto": "Cada día,<br>no la semana",
+   "sub": "Con CheckONOFF",
+   "size": 120
+  },
+  {
+   "fx": "cierre",
+   "w": "escríbenos",
+   "cta": "GUÍA",
+   "ctaVerbo": "Escríbenos",
+   "linea": "al WhatsApp +52 440 180 2213"
+  }
+ ]
+}

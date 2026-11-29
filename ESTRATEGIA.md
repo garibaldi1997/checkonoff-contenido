@@ -328,3 +328,21 @@ Cada pieza lleva su propia escena en pantalla; los bucles van en texto grande y 
 - Carruseles estilo competencia en IG: 0 y 1 de alcance, 0 guardados. → Solo FB/LI desde la semana 48.
 - 0 guardados y 0 compartidos en todo; seguidores IG siguen en 2.
 - publicar.yml: todo salió; el primer intento de cada reel en IG falla y sale al reintento (video aún procesando), sin acción.
+
+
+## Aprendizajes semana 48 (23–27/11/2026)
+| Reel | Formato | Alcance IG | Retención |
+|---|---|---|---|
+| Horas triples (12 h extra) | número + nota + lista + sello | 23 | 6.9 s |
+| Terror de la quincena | frases + objeto | 13 | 6.2 s |
+| Diálogo vacaciones | diálogo J+D | 4 | 2.6 s |
+| Comedor (art. 64) | nota/papel | 3 | 1.4 s |
+| Olvido de checar | chat | 1 | 10.6 s |
+
+- El alcance de toda la semana cayó (1–23 contra 100–140 de la semana 47). Lo que mejor aguantó: **cifra concreta en la primera frase + cuenta paso a paso** (horas triples). El chat retiene (10.6 s) pero casi no se repartió.
+- El diálogo sin cifra en el gancho volvió a fallar (2.6 s): en la semana 49 no hay diálogos; regresan solo con dinero o una cifra en la primera línea.
+- Carruseles en FB/LI: 0 reacciones, 0 comentarios. Se mantienen 2 por semana solo en FB/LI como material de apoyo para ventas; no consumen el espacio de Instagram.
+- 0 guardados y 0 compartidos otra vez; seguidores IG siguen en 2.
+- publicar.yml: 100 corridas seguidas sin error en la semana.
+- Plantilla: en estilos claros (papel, claro) el efecto "palabra" salía en blanco sobre fondo claro; desde la semana 49 usa el color de texto del estilo (reel_spec.html).
+- Semana 49: los 5 reels copian la estructura del de horas triples (cifra en el gancho → caso → cuenta → sello), con temas nuevos: 48 h que esconden 8 extra, "bono" que son triples, turno nocturno mal contado, gerente que no checa y costo de la hora extra 2026→2030.

@@ -353,6 +353,63 @@ P.nota_diciembre = `<style>${MANO}</style><div style="position:absolute;inset:0;
  <div style="position:absolute;right:110px;bottom:110px;font-family:Mano;font-size:46px;color:#1d2433;padding:14px 34px;border:3px solid #F06B7A;border-radius:50%;transform:rotate(-6deg)">Dr. Garibaldi Corona</div>
 </div>`;
 
+// ===== Semana 49 =====
+// Lunes 30/11 · Mito sin foto (art. 61 y 66 LFT)
+P.mito_48h = `<div style="position:absolute;inset:0;background:${K.bg}"></div>
+<div style="position:absolute;left:60px;top:60px;background:${K.r};color:#fff;font-weight:800;font-size:26px;letter-spacing:.1em;padding:10px 20px;border-radius:12px">MITO DE RRHH</div>
+<div class="up" style="position:absolute;left:60px;right:60px;top:170px;font-size:72px;text-decoration:line-through;text-decoration-color:${K.r}cc;text-decoration-thickness:5px;color:#C9D3E2">“Si la semana suma 48 horas, estamos en regla”</div>
+<div style="position:absolute;left:60px;top:560px;background:${K.t};color:${K.bg};font-weight:800;font-size:26px;letter-spacing:.1em;padding:10px 20px;border-radius:12px">LA LEY DICE (ARTS. 61 Y 66 LFT)</div>
+<div style="position:absolute;left:60px;right:60px;top:640px;display:flex;flex-direction:column;gap:24px">${[['☀️','Jornada diurna: máximo 8 h al día','desde mayo importa cada día, no solo la semana'],['🗓️','Lunes a jueves 10 h + viernes 8 h','suma 48, pero son 40 ordinarias + 8 extra'],['💸','Esas 8 h se pagan como horas extra','al doble, dentro de los topes'],['📉','En 2027 el tope semanal baja a 46 h','y la cuenta cambia otra vez']].map(([e,t,d])=>`<div style="display:flex;gap:22px;align-items:center"><div style="width:84px;height:84px;border-radius:24px;background:${K.bg2};display:grid;place-items:center;font-size:44px;flex:none">${e}</div><div><div style="font-size:36px;font-weight:800">${t}</div><div style="font-size:26px;color:${K.s}">${d}</div></div></div>`).join('')}</div>
+${firma()}`;
+// Martes 1/12 · Comparativa (caso de nómina, salario $500/día)
+const filaB = (a, b, c, k) => `<div style="display:grid;grid-template-columns:1.25fr 1fr 1fr;padding:18px 24px;font-size:30px;${k ? 'border-top:1px solid rgba(255,255,255,.12)' : ''}"><div style="color:${K.s}">${a}</div><div style="text-align:right">${b}</div><div style="text-align:right">${c}</div></div>`;
+P.info_bono = `<div class="up" style="position:absolute;left:60px;right:60px;top:60px;font-size:56px;text-align:center">El mismo recibo,<br><span class="or" style="font-size:78px">otro problema</span></div>
+<div style="position:absolute;left:60px;right:60px;top:320px;text-align:center;font-size:28px;color:${K.s};line-height:1.35">Salario de $500 diarios · 9 h dobles y 6 h triples en la semana.<br>Desde el 01/05/2026: máximo 4 h triples a la semana (art. 68 LFT).</div>
+<div style="position:absolute;left:60px;right:60px;top:450px;background:${K.bg2};border-radius:28px;overflow:hidden">
+<div style="display:grid;grid-template-columns:1.25fr 1fr 1fr;padding:22px 24px;font-size:26px;font-weight:800;letter-spacing:.06em;background:rgba(255,255,255,.06)"><div></div><div style="text-align:right" class="ac">ANTES · BIEN</div><div style="text-align:right" class="rd">HOY · MAL</div></div>
+${filaB('Sueldo','$3,000','$3,000',0)}${filaB('Horas dobles','9 h · $1,125','9 h · $1,125',1)}${filaB('Horas triples','6 h · $1,125','4 h · $750',1)}${filaB('“Bono”','—','<span class="rd" style="font-weight:800">$375</span>',1)}
+<div style="display:grid;grid-template-columns:1.25fr 1fr 1fr;padding:22px 24px;font-size:34px;font-weight:800;border-top:2px solid ${K.o}"><div>Total</div><div style="text-align:right">$5,250</div><div style="text-align:right">$5,250</div></div></div>
+<div style="position:absolute;left:60px;right:60px;top:1010px;font-size:32px;line-height:1.35;text-align:center">Los $375 son las 2 h triples que ya no caben.<br><span class="or" style="font-weight:800">El registro dice una cosa y el recibo otra.</span></div>
+${firma()}`;
+// Miércoles 2/12 · Cartel con marcatexto (art. 68 LFT)
+P.cartel_diciembre = `<style>${NUN}</style><div style="position:absolute;inset:0;background:#FBF7EE"></div>
+<div style="position:absolute;left:50px;right:50px;top:170px;text-align:center;font-family:NU;font-weight:900;color:#111;letter-spacing:-.03em">
+ <div style="font-size:66px;line-height:1.05;white-space:nowrap">En diciembre todos quieren</div>
+ <div style="font-size:84px;line-height:1.15;margin-top:6px;white-space:nowrap">${mk('cerrar el año.')}</div>
+ <div style="font-size:58px;line-height:1.3;margin-top:26px;white-space:nowrap">Pero el cansancio ${mk('no se cierra', '#F7A1AC')}</div>
+ <div style="font-size:58px;line-height:1.3;white-space:nowrap">con ${mk('una jornada de 14 horas.', '#F7A1AC')}</div>
+ <div style="font-family:IT;font-weight:500;font-size:42px;letter-spacing:-.01em;line-height:1.25;color:#2b2b2b;margin-top:56px">Jornada + horas extra:<br>máximo 12 horas en un día.${subr(520)}</div>
+ <div style="margin-top:84px;display:inline-block;background:#FFE36E;border-radius:70px;padding:8px 50px;white-space:nowrap;font-size:66px">Temporada alta</div>
+ <div style="font-size:48px;line-height:1.15;margin-top:24px">no es temporada sin límites.${subr(420)}</div>
+</div>
+${rayas(14, 290, '#F06B7A', 0)}${rayas(976, 590, '#F06B7A', 180)}${rayas(14, 790, '#F5C518', 0)}${rayas(976, 960, '#F5C518', 180)}
+${firma(true)}`;
+// Jueves 3/12 · Jueves de realidad con humor
+P.humor_gerente = `<div style="position:absolute;inset:0;background:#fff"></div>
+<div style="position:absolute;left:60px;right:60px;top:60px;color:#0F1E36;font-size:42px;font-weight:600;line-height:1.38">
+— Dueño: ¿Por qué el gerente no checa?<br>— RRHH: Es de confianza.<br>— Abogado: ¿Y tiene horario?<br>— RRHH: Sí, de 8 a 8.</div>
+<div style="position:absolute;left:60px;right:60px;top:440px;bottom:150px;border-radius:24px;overflow:hidden;background:#eee">
+ <img src="${F('exasperada')}" style="position:absolute;left:-330px;top:-30px;width:1600px">
+ <div style="position:absolute;left:40px;bottom:40px;font-size:58px;font-weight:800;color:#fff;-webkit-text-stroke:8px #0F1E36;paint-order:stroke fill">El abogado:</div></div>
+${firma(true)}`;
+// Viernes 4/12 · Nota a mano (cierre de año)
+P.nota_cierre = `<style>${MANO}</style><div style="position:absolute;inset:0;background:#EFE9DD"></div>
+<div style="position:absolute;left:40px;top:50px;width:1040px;height:1300px;background:#FBF8F1;box-shadow:0 20px 60px rgba(60,40,10,.18);transform:rotate(-2.2deg);transform-origin:0 0">
+ <div style="position:absolute;left:60px;right:60px;top:70px;height:120px;border:2px solid #9a9488;display:flex">
+  <div style="width:220px;border-right:2px solid #9a9488;display:grid;place-items:center;font-size:30px;letter-spacing:.14em;color:#6d675c">ASUNTO:</div>
+  <div style="flex:1;display:flex;align-items:center;padding-left:34px;font-family:Mano;font-size:56px;color:#1d2433">${hl('ANTES DEL 1 DE ENERO')}</div></div>
+ <div style="position:absolute;left:60px;right:60px;top:190px;bottom:60px;border:2px solid #9a9488;border-top:0"></div>
+ <div style="position:absolute;left:100px;right:90px;top:240px;font-family:Mano;color:#1d2433;font-size:58px;line-height:1.28">
+  Cuatro preguntas que<br>${hl('vale la pena hacerse hoy:', '#F7A1AC')}
+  <div style="margin-top:44px;font-size:48px;line-height:1.25">
+   <div>${flecha}${hl('¿Registro y nómina cuadran?')}<div style="font-size:36px;margin:4px 0 22px 58px;color:#3a4152">Días, faltas y horas extra.</div></div>
+   <div>${flecha}${hl('¿Alguien pasó de 4 h triples?')}<div style="font-size:36px;margin:4px 0 22px 58px;color:#3a4152">Es el tope semanal desde mayo.</div></div>
+   <div>${flecha}${hl('¿Hay "bonos" que son horas?')}<div style="font-size:36px;margin:4px 0 22px 58px;color:#3a4152">El recibo tiene que poder explicarse.</div></div>
+   <div>${flecha}${hl('¿Todos registran?')}<div style="font-size:36px;margin:4px 0 0 58px;color:#3a4152">Gerentes incluidos. Las reglas arrancan en 2027.</div></div>
+  </div></div>
+ <div style="position:absolute;right:110px;bottom:110px;font-family:Mano;font-size:46px;color:#1d2433;padding:14px 34px;border:3px solid #F06B7A;border-radius:50%;transform:rotate(-6deg)">Dr. Garibaldi Corona</div>
+</div>`;
+
 (async () => {
   const OUT = path.join(D, 'out2'); fs.mkdirSync(OUT, { recursive: true });
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 1080, height: 1350 } });

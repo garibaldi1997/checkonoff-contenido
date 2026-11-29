@@ -1,0 +1,107 @@
+{
+ "voz": "voz/s49-mar-bono",
+ "salida": "contenido/checkonoff/2026-12-01-reel-bono-disfrazado",
+ "estilo": "noche",
+ "claves": [
+  "bono",
+  "triples",
+  "registro"
+ ],
+ "escenas": [
+  {
+   "fx": "numero",
+   "w": "trescientos",
+   "antes": "“Bono de productividad”",
+   "valor": "$375",
+   "despues": "y no es un bono 🤨",
+   "y": 620,
+   "size": 280
+  },
+  {
+   "fx": "palabra",
+   "w": "mira",
+   "texto": "Mira este<br>chat 👇"
+  },
+  {
+   "fx": "chat",
+   "w": "contador",
+   "nombre": "Contador",
+   "avatar": "🧮",
+   "msgs": [
+    [
+     "el",
+     "Las horas triples que no caben, ponlas como bono 😉",
+     "6:42 p. m."
+    ]
+   ]
+  },
+  {
+   "fx": "nota",
+   "w": "desde",
+   "titulo": "Horas triples",
+   "size": 100,
+   "lineas": [
+    "Desde mayo 2026",
+    "Máx. 4 a la semana"
+   ],
+   "marca": []
+  },
+  {
+   "fx": "numero",
+   "w": "hizo",
+   "antes": "Tu trabajador hizo",
+   "valor": "6 h",
+   "despues": "triples esa semana",
+   "y": 640,
+   "size": 260
+  },
+  {
+   "fx": "palabra",
+   "w": "otras",
+   "texto": "¿Y las<br>otras dos?"
+  },
+  {
+   "fx": "lista",
+   "w": "pagaron",
+   "items": [
+    [
+     "4 h triples",
+     "✓"
+    ],
+    [
+     "2 h como “bono”",
+     "✕"
+    ],
+    [
+     "Mismo total",
+     "!"
+    ]
+   ]
+  },
+  {
+   "fx": "palabra",
+   "w": "entonces",
+   "texto": "¿Cuál es el<br>problema?",
+   "size": 140
+  },
+  {
+   "fx": "sello",
+   "w": "registro",
+   "texto": "No cuadra"
+  },
+  {
+   "fx": "palabra",
+   "w": "con",
+   "texto": "Dobles y<br>triples, como<br>lo que son",
+   "sub": "Con CheckONOFF",
+   "size": 110
+  },
+  {
+   "fx": "cierre",
+   "w": "escríbenos",
+   "cta": "GUÍA",
+   "ctaVerbo": "Escríbenos",
+   "linea": "al WhatsApp +52 440 180 2213"
+  }
+ ]
+}
