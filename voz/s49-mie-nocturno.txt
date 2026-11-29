@@ -1,0 +1,12 @@
+#voz es-MX-DaliaNeural +6%
+Turno de dos de la tarde a tres de la mañana. RRHH contó cinco horas extra. Eran seis.
+Te explico por qué.
+De ocho de la noche a tres de la mañana hay siete horas nocturnas.
+Con tres horas y media nocturnas o más, el turno ya es nocturno.
+Y la jornada nocturna es de máximo siete horas.
+¿Entonces?
+Trece horas menos siete: seis horas extra.
+Y hay algo peor.
+Ninguna jornada puede pasar de doce horas al día, sumando las extra.
+Con CheckONOFF ves las horas reales de cada turno, y te avisa cuando pasan el tope.
+Escríbenos GUÍA al WhatsApp.
