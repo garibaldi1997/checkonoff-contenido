@@ -1,14 +1,14 @@
 {
- "revisado": "2026-11-23T02:42:20+00:00",
+ "revisado": "2026-11-30T03:24:56+00:00",
  "cuentas": {
   "runahr": {
-   "seguidores": 235170,
-   "publicaciones": 2515,
-   "mediana": 65.5
+   "seguidores": 235008,
+   "publicaciones": 2524,
+   "mediana": 66.5
   },
   "workymx": {
    "seguidores": 4029,
-   "publicaciones": 1488,
+   "publicaciones": 1493,
    "mediana": 9.0
   },
   "buk.mx": {
@@ -17,12 +17,12 @@
    "mediana": 92.0
   },
   "bizneohr": {
-   "seguidores": 665,
-   "publicaciones": 42,
+   "seguidores": 672,
+   "publicaciones": 43,
    "mediana": 8.0
   },
   "emprendedormx": {
-   "seguidores": 5839,
+   "seguidores": 5836,
    "publicaciones": 217,
    "mediana": 181.0
   }
@@ -30,29 +30,29 @@
  "destacados": [
   {
    "cuenta": "runahr",
-   "seguidores": 235170,
-   "veces_promedio": 149.6,
+   "seguidores": 235008,
+   "veces_promedio": 105.9,
    "tipo": "REELS",
-   "likes": 9770,
-   "comentarios": 10,
-   "fecha": "2026-11-03",
-   "enlace": "https://www.instagram.com/reel/DfQmV7IByqx/",
-   "texto": "Los muertos regresan una vez al año y yo tengo que regresar todos los lunes. \nQué injusticia. 💀\n\n#RunaHR #rrhh #humor #lunes #Godínez"
+   "likes": 6973,
+   "comentarios": 24,
+   "fecha": "2026-11-25",
+   "enlace": "https://www.instagram.com/reel/DgJTR_VB2c1/",
+   "texto": "Mi mente ya está en la posada y mi calendario sigue insistiendo en que tenemos un proyecto pendiente. 🎄\n\n#Humor #VidaGodin #Viral #Navidad #RunaHR"
   },
   {
-   "cuenta": "workymx",
-   "seguidores": 4029,
-   "veces_promedio": 13.1,
-   "tipo": "FEED",
-   "likes": 88,
-   "comentarios": 10,
-   "fecha": "2026-10-02",
-   "enlace": "https://www.instagram.com/p/DeAFCR9DMJe/",
-   "texto": "En 2023, Forbes México reconoció a Worky entre las 100 mejores startups del país.\n\nEse momento marcó algo importante: la confirmación de que la forma en que pensamos los Recursos Humanos y la nómina en México iba por buen camino.\n\nTres años después, seguimos construyendo con la misma convicción — co"
+   "cuenta": "runahr",
+   "seguidores": 235008,
+   "veces_promedio": 23.4,
+   "tipo": "REELS",
+   "likes": 1526,
+   "comentarios": 9,
+   "fecha": "2026-11-22",
+   "enlace": "https://www.instagram.com/reel/DgDnUImBdL8/",
+   "texto": "La empresa planeando 2027 y tú viendo cómo llegar al lunes. \n\n#RunaHR #Humor #rrhh #worklife"
   },
   {
    "cuenta": "bizneohr",
-   "seguidores": 665,
+   "seguidores": 672,
    "veces_promedio": 9.9,
    "tipo": "REELS",
    "likes": 52,
@@ -74,10 +74,10 @@
   },
   {
    "cuenta": "runahr",
-   "seguidores": 235170,
-   "veces_promedio": 8.5,
+   "seguidores": 235008,
+   "veces_promedio": 8.6,
    "tipo": "REELS",
-   "likes": 551,
+   "likes": 565,
    "comentarios": 3,
    "fecha": "2026-11-09",
    "enlace": "https://www.instagram.com/reel/Dfiircuh5dh/",
@@ -85,32 +85,21 @@
   },
   {
    "cuenta": "runahr",
-   "seguidores": 235170,
-   "veces_promedio": 8.4,
+   "seguidores": 235008,
+   "veces_promedio": 8.5,
    "tipo": "REELS",
-   "likes": 543,
+   "likes": 556,
    "comentarios": 2,
-   "fecha": "2026-11-22",
-   "enlace": "https://www.instagram.com/reel/DgDnUImBdL8/",
-   "texto": "La empresa planeando 2027 y tú viendo cómo llegar al lunes. \n\n#RunaHR #Humor #rrhh #worklife"
-  },
-  {
-   "cuenta": "runahr",
-   "seguidores": 235170,
-   "veces_promedio": 7.4,
-   "tipo": "REELS",
-   "likes": 484,
-   "comentarios": 1,
    "fecha": "2026-11-20",
    "enlace": "https://www.instagram.com/reel/Df-u007hvWD/",
    "texto": "Viernes: pendientes cerrados, batería al 1%. 🪫🫠\n\nMándaselo a quien hoy sale en modo ahorro de energía.\n\n#RunaHR #VidaLaboral #Viernes"
   },
   {
    "cuenta": "bizneohr",
-   "seguidores": 665,
-   "veces_promedio": 7.4,
+   "seguidores": 672,
+   "veces_promedio": 7.5,
    "tipo": "REELS",
-   "likes": 50,
+   "likes": 51,
    "comentarios": 3,
    "fecha": "2026-05-28",
    "enlace": "https://www.instagram.com/reel/DY4mP2YJWWz/",
@@ -129,7 +118,7 @@
   },
   {
    "cuenta": "bizneohr",
-   "seguidores": 665,
+   "seguidores": 672,
    "veces_promedio": 6.4,
    "tipo": "FEED",
    "likes": 45,
@@ -140,10 +129,10 @@
   },
   {
    "cuenta": "runahr",
-   "seguidores": 235170,
+   "seguidores": 235008,
    "veces_promedio": 5.4,
    "tipo": "REELS",
-   "likes": 348,
+   "likes": 354,
    "comentarios": 1,
    "fecha": "2026-11-19",
    "enlace": "https://www.instagram.com/reel/Df5w_cGhSgS/",
@@ -151,21 +140,10 @@
   },
   {
    "cuenta": "runahr",
-   "seguidores": 235170,
-   "veces_promedio": 4.6,
+   "seguidores": 235008,
+   "veces_promedio": 5.0,
    "tipo": "REELS",
-   "likes": 301,
-   "comentarios": 0,
-   "fecha": "2026-11-16",
-   "enlace": "https://www.instagram.com/reel/DfyPwKmRq4W/",
-   "texto": "Mañana es lunes y el cuerpo lo sabe… desde la mañana. 🫠\n\n#RunaHR #AmbienteLaboral #humor #Lunes"
-  },
-  {
-   "cuenta": "runahr",
-   "seguidores": 235170,
-   "veces_promedio": 4.5,
-   "tipo": "REELS",
-   "likes": 287,
+   "likes": 324,
    "comentarios": 3,
    "fecha": "2026-11-18",
    "enlace": "https://www.instagram.com/reel/Df3Rr0bhY81/",
@@ -173,10 +151,21 @@
   },
   {
    "cuenta": "runahr",
-   "seguidores": 235170,
+   "seguidores": 235008,
+   "veces_promedio": 4.7,
+   "tipo": "REELS",
+   "likes": 315,
+   "comentarios": 0,
+   "fecha": "2026-11-16",
+   "enlace": "https://www.instagram.com/reel/DfyPwKmRq4W/",
+   "texto": "Mañana es lunes y el cuerpo lo sabe… desde la mañana. 🫠\n\n#RunaHR #AmbienteLaboral #humor #Lunes"
+  },
+  {
+   "cuenta": "runahr",
+   "seguidores": 235008,
    "veces_promedio": 4.4,
    "tipo": "REELS",
-   "likes": 285,
+   "likes": 284,
    "comentarios": 2,
    "fecha": "2026-11-08",
    "enlace": "https://www.instagram.com/reel/Dff8QL3BJkz/",
@@ -184,21 +173,32 @@
   },
   {
    "cuenta": "runahr",
-   "seguidores": 235170,
+   "seguidores": 235008,
    "veces_promedio": 4.0,
    "tipo": "REELS",
-   "likes": 258,
+   "likes": 261,
    "comentarios": 1,
    "fecha": "2026-11-04",
    "enlace": "https://www.instagram.com/reel/DfVra-0x2iG/",
    "texto": "Mi estabilidad económica y mis ganas de irme a mi casa están en una relación bastante complicada. \n\n#RunaHR #RRHH #Humor #VidaGodin #Parati"
   },
   {
+   "cuenta": "workymx",
+   "seguidores": 4029,
+   "veces_promedio": 3.8,
+   "tipo": "FEED",
+   "likes": 7,
+   "comentarios": 9,
+   "fecha": "2026-11-26",
+   "enlace": "https://www.instagram.com/p/DgOINflF3pG/",
+   "texto": "La STPS llega por la jornada 40. Esto presentas si tienes Worky.\n\nLa diferencia entre improvisar y estar listo es que tu sistema ya registró, cruzó y almacenó todo antes de que llegara la autoridad.\n\nAutomatiza el registro y blinda tu operación. Desliza para ver cómo.\n🔗 Escribenos por Dm para gendar"
+  },
+  {
    "cuenta": "runahr",
-   "seguidores": 235170,
-   "veces_promedio": 3.6,
+   "seguidores": 235008,
+   "veces_promedio": 3.7,
    "tipo": "REELS",
-   "likes": 236,
+   "likes": 247,
    "comentarios": 0,
    "fecha": "2026-11-13",
    "enlace": "https://www.instagram.com/reel/DfqZunhhyzn/",
