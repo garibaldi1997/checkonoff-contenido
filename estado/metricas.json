@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-02T13:40:35+00:00",
+  "actualizado": "2026-12-03T13:40:33+00:00",
   "publicaciones": {
     "2026-10-19-sabias-carga-prueba": {
       "tipo": "imagen",
@@ -2023,18 +2023,42 @@
         "like_count": 0,
         "media_product_type": "REELS",
         "permalink": "https://www.instagram.com/reel/DgbOBbouSpG/",
-        "reach": 6,
-        "saved": 0,
+        "reach": 61,
+        "saved": 1,
         "shares": 0,
-        "views": 10,
-        "ig_reels_avg_watch_time": 9802,
-        "ig_reels_video_view_total_time": 58812
+        "views": 74,
+        "ig_reels_avg_watch_time": 11161,
+        "ig_reels_video_view_total_time": 680873
       },
       "facebook": {
         "reacciones": 0,
         "comentarios": 0,
         "compartidos": 0,
         "permalink": "/reel/1097190143328747/"
+      }
+    },
+    "2026-12-02-reel-turno-nocturno": {
+      "tipo": "reel",
+      "fecha": "2026-12-02T18:00:00-06:00",
+      "tema": "Turno de 14:00 a 03:00. RRHH contó 5 horas extra. Eran 6. 🌙",
+      "instagram": {
+        "id": "17959537461275427",
+        "comments_count": 0,
+        "like_count": 1,
+        "media_product_type": "REELS",
+        "permalink": "https://www.instagram.com/reel/DgdywR0SJhe/",
+        "reach": 21,
+        "saved": 0,
+        "shares": 0,
+        "views": 26,
+        "ig_reels_avg_watch_time": 8912,
+        "ig_reels_video_view_total_time": 196077
+      },
+      "facebook": {
+        "reacciones": 0,
+        "comentarios": 0,
+        "compartidos": 0,
+        "permalink": "/reel/1767135491499516/"
       }
     }
   }
