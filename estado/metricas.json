@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-03T16:04:37+00:00",
+  "actualizado": "2026-12-04T13:40:31+00:00",
   "publicaciones": {
     "2026-10-19-sabias-carga-prueba": {
       "tipo": "imagen",
@@ -2047,18 +2047,53 @@
         "like_count": 1,
         "media_product_type": "REELS",
         "permalink": "https://www.instagram.com/reel/DgdywR0SJhe/",
-        "reach": 27,
+        "reach": 34,
         "saved": 0,
         "shares": 0,
-        "views": 31,
-        "ig_reels_avg_watch_time": 9657,
-        "ig_reels_video_view_total_time": 270412
+        "views": 39,
+        "ig_reels_avg_watch_time": 8628,
+        "ig_reels_video_view_total_time": 301988
       },
       "facebook": {
         "reacciones": 0,
         "comentarios": 0,
         "compartidos": 0,
         "permalink": "/reel/1767135491499516/"
+      }
+    },
+    "2026-12-03-carrusel-horas-autorizadas": {
+      "tipo": "carrusel",
+      "fecha": "2026-12-03T13:00:00-06:00",
+      "tema": "Solo pagas las horas extra que autorizaste. ✅",
+      "facebook": {
+        "reacciones": 0,
+        "comentarios": 0,
+        "compartidos": 0,
+        "permalink": "https://www.facebook.com/122098590447512173/posts/122121146067512173"
+      }
+    },
+    "2026-12-03-reel-gerente-no-checa": {
+      "tipo": "reel",
+      "fecha": "2026-12-03T18:00:00-06:00",
+      "tema": "Tu gerente no checa porque “es de confianza”. 🙅",
+      "instagram": {
+        "id": "18164577787441984",
+        "comments_count": 0,
+        "like_count": 0,
+        "media_product_type": "REELS",
+        "permalink": "https://www.instagram.com/reel/DggXjLeyKG6/",
+        "reach": 5,
+        "saved": 0,
+        "shares": 0,
+        "views": 6,
+        "ig_reels_avg_watch_time": 9239,
+        "ig_reels_video_view_total_time": 46196
+      },
+      "facebook": {
+        "reacciones": 0,
+        "comentarios": 0,
+        "compartidos": 0,
+        "permalink": "/reel/1519082646760422/"
       }
     }
   }
