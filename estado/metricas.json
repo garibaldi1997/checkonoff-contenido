@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-04T13:40:31+00:00",
+  "actualizado": "2026-12-04T21:38:32+00:00",
   "publicaciones": {
     "2026-10-19-sabias-carga-prueba": {
       "tipo": "imagen",
@@ -91,10 +91,10 @@
         "like_count": 0,
         "media_product_type": "FEED",
         "permalink": "https://www.instagram.com/p/DefYwtvjzW_/",
-        "reach": 39,
+        "reach": 40,
         "saved": 0,
         "shares": 1,
-        "views": 44
+        "views": 45
       },
       "facebook": {
         "reacciones": 0,
@@ -113,10 +113,10 @@
         "like_count": 0,
         "media_product_type": "FEED",
         "permalink": "https://www.instagram.com/p/DegJPpGIBfK/",
-        "reach": 1,
+        "reach": 2,
         "saved": 0,
         "shares": 0,
-        "views": 1
+        "views": 2
       },
       "facebook": {
         "reacciones": 0,
@@ -135,10 +135,10 @@
         "like_count": 0,
         "media_product_type": "FEED",
         "permalink": "https://www.instagram.com/p/DegRCYSoE2s/",
-        "reach": 1,
+        "reach": 2,
         "saved": 1,
         "shares": 0,
-        "views": 1
+        "views": 2
       },
       "facebook": {
         "reacciones": 0,
@@ -157,10 +157,10 @@
         "like_count": 0,
         "media_product_type": "FEED",
         "permalink": "https://www.instagram.com/p/DegX3SwjO8T/",
-        "reach": 2,
+        "reach": 3,
         "saved": 0,
         "shares": 0,
-        "views": 2
+        "views": 3
       },
       "facebook": {
         "reacciones": 0,
@@ -179,10 +179,10 @@
         "like_count": 0,
         "media_product_type": "FEED",
         "permalink": "https://www.instagram.com/p/DehVr3OgGzN/",
-        "reach": 2,
+        "reach": 3,
         "saved": 0,
         "shares": 0,
-        "views": 3
+        "views": 4
       },
       "facebook": {
         "reacciones": 0,
@@ -207,10 +207,10 @@
         "like_count": 0,
         "media_product_type": "FEED",
         "permalink": "https://www.instagram.com/p/DehlDtRF26K/",
-        "reach": 1,
+        "reach": 2,
         "saved": 0,
         "shares": 0,
-        "views": 2
+        "views": 3
       }
     },
     "2026-10-15-reel-quincena": {
@@ -223,12 +223,12 @@
         "like_count": 0,
         "media_product_type": "REELS",
         "permalink": "https://www.instagram.com/reel/DeiMkbrjhuh/",
-        "reach": 3,
+        "reach": 4,
         "saved": 0,
         "shares": 0,
-        "views": 5,
-        "ig_reels_avg_watch_time": 5716,
-        "ig_reels_video_view_total_time": 51448
+        "views": 6,
+        "ig_reels_avg_watch_time": 5613,
+        "ig_reels_video_view_total_time": 56134
       },
       "facebook": {
         "reacciones": 0,
@@ -247,10 +247,10 @@
         "like_count": 0,
         "media_product_type": "FEED",
         "permalink": "https://www.instagram.com/p/DeiaerbH3Wz/",
-        "reach": 1,
+        "reach": 2,
         "saved": 0,
         "shares": 0,
-        "views": 2
+        "views": 3
       },
       "facebook": {
         "reacciones": 0,
@@ -733,12 +733,12 @@
         "like_count": 0,
         "media_product_type": "REELS",
         "permalink": "https://www.instagram.com/reel/De0OInUCVkb/",
-        "reach": 1,
+        "reach": 2,
         "saved": 0,
         "shares": 0,
-        "views": 2,
-        "ig_reels_avg_watch_time": 4784,
-        "ig_reels_video_view_total_time": 14352
+        "views": 3,
+        "ig_reels_avg_watch_time": 3885,
+        "ig_reels_video_view_total_time": 15540
       },
       "facebook": {
         "reacciones": 0,
@@ -757,7 +757,7 @@
         "like_count": 0,
         "media_product_type": "REELS",
         "permalink": "https://www.instagram.com/reel/De0Yb3ok40_/",
-        "reach": 1,
+        "reach": 2,
         "saved": 0,
         "shares": 0,
         "views": 2,
@@ -2047,7 +2047,7 @@
         "like_count": 1,
         "media_product_type": "REELS",
         "permalink": "https://www.instagram.com/reel/DgdywR0SJhe/",
-        "reach": 34,
+        "reach": 35,
         "saved": 0,
         "shares": 0,
         "views": 39,
@@ -2082,12 +2082,12 @@
         "like_count": 0,
         "media_product_type": "REELS",
         "permalink": "https://www.instagram.com/reel/DggXjLeyKG6/",
-        "reach": 5,
+        "reach": 7,
         "saved": 0,
         "shares": 0,
-        "views": 6,
-        "ig_reels_avg_watch_time": 9239,
-        "ig_reels_video_view_total_time": 46196
+        "views": 11,
+        "ig_reels_avg_watch_time": 12408,
+        "ig_reels_video_view_total_time": 86856
       },
       "facebook": {
         "reacciones": 0,
