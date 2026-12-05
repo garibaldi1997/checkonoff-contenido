@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-04T21:38:32+00:00",
+  "actualizado": "2026-12-05T13:40:27+00:00",
   "publicaciones": {
     "2026-10-19-sabias-carga-prueba": {
       "tipo": "imagen",
@@ -2082,18 +2082,42 @@
         "like_count": 0,
         "media_product_type": "REELS",
         "permalink": "https://www.instagram.com/reel/DggXjLeyKG6/",
-        "reach": 7,
+        "reach": 9,
         "saved": 0,
         "shares": 0,
-        "views": 11,
-        "ig_reels_avg_watch_time": 12408,
-        "ig_reels_video_view_total_time": 86856
+        "views": 12,
+        "ig_reels_avg_watch_time": 11047,
+        "ig_reels_video_view_total_time": 99425
       },
       "facebook": {
         "reacciones": 0,
         "comentarios": 0,
         "compartidos": 0,
         "permalink": "/reel/1519082646760422/"
+      }
+    },
+    "2026-12-04-reel-hora-extra-sube": {
+      "tipo": "reel",
+      "fecha": "2026-12-04T18:00:00-06:00",
+      "tema": "$100 por hora extra doble hoy. Casi $120 en 2030. Mismo sueldo. 📈",
+      "instagram": {
+        "id": "18118455767125722",
+        "comments_count": 0,
+        "like_count": 0,
+        "media_product_type": "REELS",
+        "permalink": "https://www.instagram.com/reel/Dgi8VtgBT_3/",
+        "reach": 0,
+        "saved": 0,
+        "shares": 0,
+        "views": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      },
+      "facebook": {
+        "reacciones": 0,
+        "comentarios": 0,
+        "compartidos": 0,
+        "permalink": "/reel/1704240334749618/"
       }
     }
   }
