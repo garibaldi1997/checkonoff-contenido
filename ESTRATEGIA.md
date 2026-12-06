@@ -346,3 +346,34 @@ Cada pieza lleva su propia escena en pantalla; los bucles van en texto grande y 
 - publicar.yml: 100 corridas seguidas sin error en la semana.
 - Plantilla: en estilos claros (papel, claro) el efecto "palabra" salía en blanco sobre fondo claro; desde la semana 49 usa el color de texto del estilo (reel_spec.html).
 - Semana 49: los 5 reels copian la estructura del de horas triples (cifra en el gancho → caso → cuenta → sello), con temas nuevos: 48 h que esconden 8 extra, "bono" que son triples, turno nocturno mal contado, gerente que no checa y costo de la hora extra 2026→2030.
+
+## Aprendizajes semana 49 (30/11–04/12/2026)
+| Reel | Estilo · formato · voz | Alcance IG | Retención |
+|---|---|---|---|
+| 48 h que esconden 8 extra | papel · número · mujer | 14 | 4.3 s |
+| “Bono” que son triples | noche · chat · hombre | 61 | 11.2 s (1 guardado) |
+| Turno nocturno | claro · nota/sello · mujer | 35 | 8.6 s |
+| Gerente que no checa | vibrante · palabra · hombre | 9 | 11.0 s |
+| Hora extra 2026→2030 | papel · número · mujer | 0 | — |
+
+- **La cifra en el gancho sí sube la retención** (9–11 s en 3 de 5, contra 1–7 s en la semana 48), pero el alcance sigue bajo (0–61). El problema ya no es que se vayan: es que Instagram casi no los reparte.
+- **El reel del 4/12 tuvo 0 de alcance** aunque se publicó bien (IG, FB y LI con id; archivo 1080×1920, h264/aac, 47 s, igual que los demás). Con 0 vistas a las 48 h, Instagram no lo distribuyó; no es falla de publicar.yml. Acción: el dueño revisa en la app de IG *Configuración → Estado de la cuenta* que no haya avisos de “recomendaciones”. Además, era el más largo de la semana: desde la semana 50 los reels se quedan en **≤ 45 s**.
+- Chat (noche) fue el mejor de la semana en alcance y guardados; papel fue el peor dos veces. En la semana 50 papel se usa solo una vez y con lista.
+- Carruseles 1/12 y 3/12 en FB: 0 reacciones, 0 comentarios, 0 compartidos. Seguidores: IG 2, FB 0 (sin cambio).
+
+### Propuesta para subir el alcance (desde la semana 50)
+1. **Primer segundo = cifra + objeto de diciembre.** La cifra aparece en el cuadro 1 (no después de una frase) y nombra algo de temporada: domingo de la posada, turno de la posada, quincena de diciembre, enero 2027. Semana 50: $125 por domingo, $29,327 de multa, 13 h en la posada, $2,250 → $1,875, “checador 12 h / recibo 8 h”.
+2. **Segundo 2 = promesa corta** (“En 30 segundos te digo…”, “Mira este chat”) para que no deslicen antes del caso.
+3. **≤ 45 s** y CTA solo al final; nada de “síguenos” a mitad del video.
+4. **Temas de diciembre con dato verificado** (solo guias/notas-guia-40h.md): prima dominical (art. 71), topes de horas extra (arts. 66 y 68), registro electrónico desde el 01/01/2027 (art. 132 fr. XXXIV) y multas (art. 994 fr. IV Bis). El aguinaldo **no** está en las notas: no se usa hasta que se agregue con fuente.
+5. **Texto del post: la primera línea repite la cifra del gancho** (es lo que se ve en el feed y en la vista previa).
+6. **Medir por semana**: alcance a 48 h de cada reel; si un reel queda en 0 otra vez, se republica una versión de ≤ 35 s 5 días después con otra portada (no el mismo archivo).
+
+### Plan semana 50 (7–11/12/2026)
+| Día | Estilo | Formato | Gancho | Voz |
+|---|---|---|---|---|
+| Lun 7 | noche | chat | $125 por persona cada domingo de diciembre | hombre |
+| Mar 8 | claro | número + nota + sello | $29,327: multa mínima por no registrar la jornada | mujer |
+| Mié 9 | vibrante | número + nota + lista | 13 h en el turno de la posada; la ley ya no deja pasar de 12 | hombre |
+| Jue 10 | papel | número + lista | $2,250 antes; hoy el máximo legal es $1,875 | mujer |
+| Vie 11 | noche | número + nota + palabra | Tu checador dice 12 h, tu recibo dice 8 | hombre |

@@ -1,0 +1,119 @@
+{
+ "voz": "voz/s50-mie-posada",
+ "salida": "contenido/checkonoff/2026-12-09-reel-posada-13h",
+ "estilo": "vibrante",
+ "claves": [
+  "doce",
+  "posada",
+  "cuatro"
+ ],
+ "escenas": [
+  {
+   "fx": "numero",
+   "w": "trece",
+   "antes": "Turno de la posada",
+   "valor": "13 h",
+   "despues": "la ley ya no deja pasar de 12 🚫",
+   "y": 620,
+   "size": 280
+  },
+  {
+   "fx": "palabra",
+   "w": "restaurante",
+   "texto": "Un restaurante<br>en diciembre 🎄",
+   "size": 110
+  },
+  {
+   "fx": "nota",
+   "w": "mesero",
+   "titulo": "Mesero",
+   "size": 100,
+   "lineas": [
+    "Entra: 10:00",
+    "Sale: 18:00"
+   ],
+   "marca": []
+  },
+  {
+   "fx": "palabra",
+   "w": "posada",
+   "texto": "Pero hay<br>posada 🎉",
+   "n": 1
+  },
+  {
+   "fx": "numero",
+   "w": "once",
+   "antes": "Sale a las",
+   "valor": "23:00",
+   "despues": "13 horas en un día",
+   "y": 640,
+   "size": 260
+  },
+  {
+   "fx": "palabra",
+   "w": "cuántas",
+   "texto": "¿Cuántas horas<br>extra son?",
+   "size": 110
+  },
+  {
+   "fx": "numero",
+   "w": "cinco",
+   "antes": "Horas extra",
+   "valor": "5 h",
+   "despues": "y ahí está el problema",
+   "y": 640,
+   "size": 260
+  },
+  {
+   "fx": "lista",
+   "w": "desde",
+   "items": [
+    [
+     "Máx. 4 h extra al día",
+     "!"
+    ],
+    [
+     "Jornada + extra: máx. 12 h",
+     "!"
+    ],
+    [
+     "Este turno: 13 h",
+     "✕"
+    ]
+   ]
+  },
+  {
+   "fx": "palabra",
+   "w": "entonces",
+   "texto": "¿Entonces<br>qué haces?"
+  },
+  {
+   "fx": "lista",
+   "w": "organiza",
+   "items": [
+    [
+     "Organiza otro turno",
+     "✓"
+    ],
+    [
+     "Alguien más cubre el cierre",
+     "✓"
+    ]
+   ]
+  },
+  {
+   "fx": "palabra",
+   "w": "checkonoff",
+   "texto": "Las horas<br>de cada día",
+   "sub": "Con CheckONOFF, antes de la nómina",
+   "size": 110
+  },
+  {
+   "fx": "cierre",
+   "w": "escríbenos",
+   "cta": "GUÍA",
+   "ctaVerbo": "Escríbenos",
+   "linea": "al WhatsApp +52 440 180 2213"
+  }
+ ]
+}

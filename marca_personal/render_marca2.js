@@ -410,6 +410,72 @@ P.nota_cierre = `<style>${MANO}</style><div style="position:absolute;inset:0;bac
  <div style="position:absolute;right:110px;bottom:110px;font-family:Mano;font-size:46px;color:#1d2433;padding:14px 34px;border:3px solid #F06B7A;border-radius:50%;transform:rotate(-6deg)">Dr. Garibaldi Corona</div>
 </div>`;
 
+// ===== Semana 50 =====
+// Lunes 7/12 · Cartel con marcatexto (art. 71 LFT, prima dominical)
+P.cartel_domingo = `<style>${NUN}</style><div style="position:absolute;inset:0;background:#FBF7EE"></div>
+<div style="position:absolute;left:50px;right:50px;top:170px;text-align:center;font-family:NU;font-weight:900;color:#111;letter-spacing:-.03em">
+ <div style="font-size:66px;line-height:1.05;white-space:nowrap">El domingo de la posada</div>
+ <div style="font-size:84px;line-height:1.15;margin-top:6px;white-space:nowrap">${mk('también es domingo.')}</div>
+ <div style="font-size:58px;line-height:1.3;margin-top:26px;white-space:nowrap">Quien trabaja ese día</div>
+ <div style="font-size:58px;line-height:1.3;white-space:nowrap">${mk('no lo hace de favor.', '#F7A1AC')}</div>
+ <div style="font-family:IT;font-weight:500;font-size:42px;letter-spacing:-.01em;line-height:1.25;color:#2b2b2b;margin-top:56px">Prima dominical: al menos 25% más<br>sobre el salario de ese día.${subr(520)}</div>
+ <div style="margin-top:84px;display:inline-block;background:#FFE36E;border-radius:70px;padding:8px 50px;white-space:nowrap;font-size:66px">Saber quién vino</div>
+ <div style="font-size:48px;line-height:1.15;margin-top:24px">es el primer paso para pagarlo bien.${subr(420)}</div>
+</div>
+${rayas(14, 290, '#F06B7A', 0)}${rayas(976, 590, '#F06B7A', 180)}${rayas(14, 790, '#F5C518', 0)}${rayas(976, 960, '#F5C518', 180)}
+${firma(true)}`;
+// Martes 8/12 · Cartel con marcatexto (art. 132 fr. XXXIV LFT, registro electrónico)
+P.cartel_registro = `<style>${NUN}</style><div style="position:absolute;inset:0;background:#FBF7EE"></div>
+<div style="position:absolute;left:50px;right:50px;top:170px;text-align:center;font-family:NU;font-weight:900;color:#111;letter-spacing:-.03em">
+ <div style="font-size:66px;line-height:1.05;white-space:nowrap">Faltan menos de 4 semanas</div>
+ <div style="font-size:84px;line-height:1.15;margin-top:6px;white-space:nowrap">${mk('para enero.')}</div>
+ <div style="font-size:58px;line-height:1.3;margin-top:26px;white-space:nowrap">Y una lista de papel</div>
+ <div style="font-size:58px;line-height:1.3;white-space:nowrap">${mk('no es un registro electrónico.', '#F7A1AC')}</div>
+ <div style="font-family:IT;font-weight:500;font-size:42px;letter-spacing:-.01em;line-height:1.25;color:#2b2b2b;margin-top:56px">Las reglas de la STPS para el registro<br>de jornada aplican desde el 01/01/2027.${subr(520)}</div>
+ <div style="margin-top:84px;display:inline-block;background:#FFE36E;border-radius:70px;padding:8px 50px;white-space:nowrap;font-size:66px">Empezar en diciembre</div>
+ <div style="font-size:48px;line-height:1.15;margin-top:24px">sale mejor que empezar con prisa.${subr(420)}</div>
+</div>
+${rayas(14, 290, '#F06B7A', 0)}${rayas(976, 590, '#F06B7A', 180)}${rayas(14, 790, '#F5C518', 0)}${rayas(976, 960, '#F5C518', 180)}
+${firma(true)}`;
+// Miércoles 9/12 · Cartel con marcatexto (arts. 66 y 68 LFT)
+P.cartel_turno = `<style>${NUN}</style><div style="position:absolute;inset:0;background:#FBF7EE"></div>
+<div style="position:absolute;left:50px;right:50px;top:170px;text-align:center;font-family:NU;font-weight:900;color:#111;letter-spacing:-.03em">
+ <div style="font-size:66px;line-height:1.05;white-space:nowrap">Un turno de 13 horas</div>
+ <div style="font-size:84px;line-height:1.15;margin-top:6px;white-space:nowrap">${mk('no es compromiso.')}</div>
+ <div style="font-size:58px;line-height:1.3;margin-top:26px;white-space:nowrap">Es cansancio, errores</div>
+ <div style="font-size:58px;line-height:1.3;white-space:nowrap">y ${mk('un límite que se pasó.', '#F7A1AC')}</div>
+ <div style="font-family:IT;font-weight:500;font-size:42px;letter-spacing:-.01em;line-height:1.25;color:#2b2b2b;margin-top:56px">Máximo 4 horas extra al día.<br>Jornada + extra: máximo 12 horas.${subr(520)}</div>
+ <div style="margin-top:84px;display:inline-block;background:#FFE36E;border-radius:70px;padding:8px 50px;white-space:nowrap;font-size:66px">Cuidar al equipo</div>
+ <div style="font-size:48px;line-height:1.15;margin-top:24px">también es planear los turnos.${subr(420)}</div>
+</div>
+${rayas(14, 290, '#F06B7A', 0)}${rayas(976, 590, '#F06B7A', 180)}${rayas(14, 790, '#F5C518', 0)}${rayas(976, 960, '#F5C518', 180)}
+${firma(true)}`;
+// Jueves 10/12 · Jueves de realidad con humor
+P.humor_posada = `<div style="position:absolute;inset:0;background:#fff"></div>
+<div style="position:absolute;left:60px;right:60px;top:60px;color:#0F1E36;font-size:42px;font-weight:600;line-height:1.38">
+— Gerente: La posada acaba a las 11.<br>— RRHH: ¿Y quién recoge después?<br>— Gerente: Los de siempre.<br>— RRHH: ¿Y quién checa su salida?</div>
+<div style="position:absolute;left:60px;right:60px;top:440px;bottom:150px;border-radius:24px;overflow:hidden;background:#eee">
+ <img src="${F('agobiada')}" style="position:absolute;left:-420px;top:-20px;width:1500px">
+ <div style="position:absolute;left:40px;bottom:40px;font-size:58px;font-weight:800;color:#fff;-webkit-text-stroke:8px #0F1E36;paint-order:stroke fill">RRHH el lunes:</div></div>
+${firma(true)}`;
+// Viernes 11/12 · Nota a mano (antes de la segunda quincena)
+P.nota_quincena = `<style>${MANO}</style><div style="position:absolute;inset:0;background:#EFE9DD"></div>
+<div style="position:absolute;left:40px;top:50px;width:1040px;height:1300px;background:#FBF8F1;box-shadow:0 20px 60px rgba(60,40,10,.18);transform:rotate(-2.2deg);transform-origin:0 0">
+ <div style="position:absolute;left:60px;right:60px;top:70px;height:120px;border:2px solid #9a9488;display:flex">
+  <div style="width:220px;border-right:2px solid #9a9488;display:grid;place-items:center;font-size:30px;letter-spacing:.14em;color:#6d675c">ASUNTO:</div>
+  <div style="flex:1;display:flex;align-items:center;padding-left:34px;font-family:Mano;font-size:56px;color:#1d2433">${hl('ANTES DE LA QUINCENA')}</div></div>
+ <div style="position:absolute;left:60px;right:60px;top:190px;bottom:60px;border:2px solid #9a9488;border-top:0"></div>
+ <div style="position:absolute;left:100px;right:90px;top:240px;font-family:Mano;color:#1d2433;font-size:58px;line-height:1.28">
+  Diciembre se revisa<br>${hl('antes de pagar, no después.', '#F7A1AC')}
+  <div style="margin-top:44px;font-size:48px;line-height:1.25">
+   <div>${flecha}${hl('¿Quién trabajó en domingo?')}<div style="font-size:36px;margin:4px 0 22px 58px;color:#3a4152">Prima dominical: al menos 25% más.</div></div>
+   <div>${flecha}${hl('¿Alguien pasó de 12 h en un día?')}<div style="font-size:36px;margin:4px 0 22px 58px;color:#3a4152">Jornada + extra ya no puede pasar de ahí.</div></div>
+   <div>${flecha}${hl('¿Más de 4 h triples?')}<div style="font-size:36px;margin:4px 0 22px 58px;color:#3a4152">Es el tope semanal desde mayo.</div></div>
+   <div>${flecha}${hl('¿Checador y recibo cuadran?')}<div style="font-size:36px;margin:4px 0 0 58px;color:#3a4152">Si no, hay horas extra sin pagar.</div></div>
+  </div></div>
+ <div style="position:absolute;right:110px;bottom:110px;font-family:Mano;font-size:46px;color:#1d2433;padding:14px 34px;border:3px solid #F06B7A;border-radius:50%;transform:rotate(-6deg)">Dr. Garibaldi Corona</div>
+</div>`;
+
 (async () => {
   const OUT = path.join(D, 'out2'); fs.mkdirSync(OUT, { recursive: true });
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 1080, height: 1350 } });

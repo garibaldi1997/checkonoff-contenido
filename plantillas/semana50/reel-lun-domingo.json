@@ -1,0 +1,118 @@
+{
+ "voz": "voz/s50-lun-domingo",
+ "salida": "contenido/checkonoff/2026-12-07-reel-prima-dominical",
+ "estilo": "noche",
+ "claves": [
+  "domingo",
+  "prima",
+  "dominical"
+ ],
+ "escenas": [
+  {
+   "fx": "numero",
+   "w": "ciento",
+   "antes": "Cada domingo de diciembre",
+   "valor": "$125",
+   "despues": "por persona 👀",
+   "y": 620,
+   "size": 280
+  },
+  {
+   "fx": "palabra",
+   "w": "mira",
+   "texto": "Mira este<br>chat 👇"
+  },
+  {
+   "fx": "chat",
+   "w": "gerente",
+   "nombre": "Gerente de tienda",
+   "avatar": "🏬",
+   "msgs": [
+    [
+     "el",
+     "Para el domingo de la posada necesito a 10 en tienda 🎄",
+     "9:14 a. m."
+    ]
+   ]
+  },
+  {
+   "fx": "nota",
+   "w": "prima",
+   "titulo": "Prima dominical",
+   "size": 100,
+   "lineas": [
+    "Art. 71 LFT",
+    "Mínimo +25%"
+   ],
+   "marca": [
+    1
+   ]
+  },
+  {
+   "fx": "numero",
+   "w": "salario",
+   "antes": "Salario de $500 diarios",
+   "valor": "+$125",
+   "despues": "por persona, por domingo",
+   "y": 640,
+   "size": 260
+  },
+  {
+   "fx": "palabra",
+   "w": "personas",
+   "texto": "¿Y con<br>10 personas?"
+  },
+  {
+   "fx": "numero",
+   "w": "mil",
+   "antes": "10 personas",
+   "valor": "$1,250",
+   "despues": "esa semana",
+   "y": 640,
+   "size": 260
+  },
+  {
+   "fx": "palabra",
+   "w": "domingos",
+   "texto": "Diciembre tiene<br>4 domingos 📅",
+   "size": 110
+  },
+  {
+   "fx": "palabra",
+   "w": "dónde",
+   "texto": "¿Dónde se<br>pierde?"
+  },
+  {
+   "fx": "lista",
+   "w": "lista",
+   "items": [
+    [
+     "Lista de papel",
+     "✕"
+    ],
+    [
+     "¿Qué día fue domingo?",
+     "!"
+    ],
+    [
+     "Prima sin calcular",
+     "✕"
+    ]
+   ]
+  },
+  {
+   "fx": "palabra",
+   "w": "checkonoff",
+   "texto": "Quién trabajó<br>el domingo",
+   "sub": "Con CheckONOFF, antes de la nómina",
+   "size": 110
+  },
+  {
+   "fx": "cierre",
+   "w": "escríbenos",
+   "cta": "GUÍA",
+   "ctaVerbo": "Escríbenos",
+   "linea": "al WhatsApp +52 440 180 2213"
+  }
+ ]
+}

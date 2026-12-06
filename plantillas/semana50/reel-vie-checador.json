@@ -1,0 +1,107 @@
+{
+ "voz": "voz/s50-vie-checador",
+ "salida": "contenido/checkonoff/2026-12-11-reel-checador-recibo",
+ "estilo": "noche",
+ "claves": [
+  "checador",
+  "recibo",
+  "extra"
+ ],
+ "escenas": [
+  {
+   "fx": "numero",
+   "w": "tu",
+   "antes": "Tu checador dice",
+   "valor": "12 h",
+   "despues": "tu recibo dice 8 🤔",
+   "y": 620,
+   "size": 280
+  },
+  {
+   "fx": "palabra",
+   "w": "quién",
+   "texto": "¿Quién tiene<br>razón?"
+  },
+  {
+   "fx": "palabra",
+   "w": "revisión",
+   "texto": "Se ve en una<br>revisión 🔍",
+   "size": 110
+  },
+  {
+   "fx": "nota",
+   "w": "biométrico",
+   "titulo": "Biométrico",
+   "size": 100,
+   "lineas": [
+    "Entrada 8:00",
+    "Salida 20:00",
+    "12 horas"
+   ],
+   "marca": [
+    2
+   ]
+  },
+  {
+   "fx": "nota",
+   "w": "timbra",
+   "titulo": "Recibo (CFDI)",
+   "size": 100,
+   "lineas": [
+    "Jornada diurna",
+    "Horas extra: 0"
+   ],
+   "marca": [
+    1
+   ]
+  },
+  {
+   "fx": "numero",
+   "w": "son",
+   "antes": "Sin pagar",
+   "valor": "4 h",
+   "despues": "de horas extra",
+   "y": 640,
+   "size": 260
+  },
+  {
+   "fx": "palabra",
+   "w": "todo",
+   "texto": "Y eso no<br>es todo"
+  },
+  {
+   "fx": "lista",
+   "w": "afectar",
+   "items": [
+    [
+     "ISR",
+     "!"
+    ],
+    [
+     "Salario base de cotización (IMSS)",
+     "!"
+    ]
+   ]
+  },
+  {
+   "fx": "palabra",
+   "w": "ordinaria",
+   "texto": "Jornada ordinaria<br>de 12 h:<br>no existe",
+   "size": 100
+  },
+  {
+   "fx": "palabra",
+   "w": "checkonoff",
+   "texto": "Registro y nómina<br>cuadran",
+   "sub": "Con CheckONOFF, antes de timbrar",
+   "size": 110
+  },
+  {
+   "fx": "cierre",
+   "w": "escríbenos",
+   "cta": "GUÍA",
+   "ctaVerbo": "Escríbenos",
+   "linea": "al WhatsApp +52 440 180 2213"
+  }
+ ]
+}

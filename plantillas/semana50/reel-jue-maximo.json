@@ -1,0 +1,130 @@
+{
+ "voz": "voz/s50-jue-maximo",
+ "salida": "contenido/checkonoff/2026-12-10-reel-maximo-extra",
+ "estilo": "papel",
+ "claves": [
+  "dobles",
+  "triples",
+  "máximo"
+ ],
+ "escenas": [
+  {
+   "fx": "numero",
+   "w": "dos",
+   "antes": "Horas extra antes",
+   "valor": "$2,250",
+   "despues": "hoy el máximo legal es $1,875 ⚖️",
+   "y": 620,
+   "size": 280
+  },
+  {
+   "fx": "numero",
+   "w": "salario",
+   "antes": "Salario diario",
+   "valor": "$500",
+   "despues": "",
+   "y": 640,
+   "size": 280
+  },
+  {
+   "fx": "nota",
+   "w": "doble",
+   "titulo": "Por hora",
+   "size": 100,
+   "lineas": [
+    "Doble: $125",
+    "Triple: $187.50"
+   ],
+   "marca": []
+  },
+  {
+   "fx": "nota",
+   "w": "antes",
+   "titulo": "Antes",
+   "size": 100,
+   "lineas": [
+    "Lun · Mié · Vie",
+    "5 h extra al día",
+    "Total: 15 h"
+   ],
+   "marca": [
+    2
+   ]
+  },
+  {
+   "fx": "lista",
+   "w": "nueve",
+   "items": [
+    [
+     "9 h dobles · $1,125",
+     "✓"
+    ],
+    [
+     "6 h triples · $1,125",
+     "✓"
+    ],
+    [
+     "Total: $2,250",
+     "!"
+    ]
+   ]
+  },
+  {
+   "fx": "palabra",
+   "w": "ahora",
+   "texto": "¿Y<br>ahora?"
+  },
+  {
+   "fx": "numero",
+   "w": "ocho",
+   "n": 1,
+   "antes": "8 h + 5 h extra",
+   "valor": "13 h",
+   "despues": "en un día: ya no se puede 🚫",
+   "y": 640,
+   "size": 260
+  },
+  {
+   "fx": "lista",
+   "w": "lo",
+   "items": [
+    [
+     "9 h dobles · $1,125",
+     "✓"
+    ],
+    [
+     "4 h triples · $750",
+     "✓"
+    ],
+    [
+     "2 h ya no se trabajan",
+     "✕"
+    ]
+   ]
+  },
+  {
+   "fx": "numero",
+   "w": "mil",
+   "n": 2,
+   "antes": "Máximo legal",
+   "valor": "$1,875",
+   "despues": "a la semana",
+   "y": 640,
+   "size": 260
+  },
+  {
+   "fx": "palabra",
+   "w": "checkonoff",
+   "texto": "Dobles y triples,<br>cada semana",
+   "sub": "Con CheckONOFF, antes de pagar",
+   "size": 100
+  },
+  {
+   "fx": "cierre",
+   "w": "escríbenos",
+   "cta": "GUÍA",
+   "ctaVerbo": "Escríbenos",
+   "linea": "al WhatsApp +52 440 180 2213"
+  }
+ ]
+}

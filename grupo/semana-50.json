@@ -1,0 +1,30 @@
+{
+ "semana": 50,
+ "mensajes": [
+  {
+   "fecha": "2026-12-07",
+   "tipo": "texto",
+   "tema": "Riesgos de cada respuesta: horas arriba del tope de triples",
+   "texto": "⚖️ *Lo prometido: qué riesgo tiene cada respuesta de la encuesta del viernes*\n\nRecordatorio: desde mayo, las horas triples tienen un máximo de *4 a la semana* (art. 68 LFT), y jornada + horas extra no puede pasar de *12 horas en un día*.\n\n1️⃣ *Se pagan como horas extra igual*\nPagas bien lo trabajado, pero el límite ya se pasó. Pagar no corrige el exceso.\n👉 Corrige: planea la semana para que nadie pase de 4 h triples.\n\n2️⃣ *Reorganizamos turnos para que no pase*\nEs el camino correcto. El riesgo: que el cambio no quede registrado.\n👉 Corrige: revisa las horas día por día y guarda el registro.\n\n3️⃣ *Se pagan como bono u otro concepto*\nEl recibo ya no explica las horas, y en una revisión el registro y la nómina no cuadran.\n👉 Corrige: esas horas no deben trabajarse; las que sí, págalas como dobles y triples.\n\n4️⃣ *No lo tenemos medido*\nNo sabes si pasa, ni cuánto. Y sin registro no puedes demostrar cuántas horas se trabajaron.\n👉 Corrige: empieza por registrar entrada y salida de cada persona.\n\n💡 Diciembre es el mes donde más se pasa el tope. Vale la pena revisarlo esta semana."
+  },
+  {
+   "fecha": "2026-12-09",
+   "tipo": "texto",
+   "tema": "Checklist: turnos de temporada dentro de los topes",
+   "texto": "✅ *Checklist del miércoles: turnos de diciembre dentro de la ley*\n\nAntes de publicar el rol de la semana, revisa:\n\n☐ Nadie hace más de *4 h extra en un día* (art. 66 LFT)\n☐ Horas extra máximo *4 días* a la semana\n☐ Máximo *9 h dobles* a la semana\n☐ Máximo *4 h triples* a la semana (art. 68)\n☐ Jornada + extra: máximo *12 h en un día*\n☐ Menores de 18: *sin tiempo extra*\n☐ ¿Alguien trabaja en domingo? Lleva *prima dominical* de al menos 25% (art. 71)\n☐ Las horas extra se piden y se aprueban *antes* de trabajarse\n\n📌 Guárdalo y compártelo con quien arma los turnos."
+  },
+  {
+   "fecha": "2026-12-11",
+   "tipo": "encuesta",
+   "tema": "Encuesta: cómo registran hoy la jornada",
+   "texto": "Desde el 1 de enero de 2027 aplican las reglas de la STPS para el registro electrónico de la jornada. Hoy, ¿cómo registra tu empresa la entrada y salida?",
+   "opciones": [
+    "Lista o libreta de papel",
+    "Reloj checador o biométrico",
+    "App o sistema electrónico",
+    "No llevamos registro"
+   ],
+   "despues": "Gracias por votar 🙌 El lunes compartimos qué revisar en cada caso antes del 1 de enero."
+  }
+ ]
+}

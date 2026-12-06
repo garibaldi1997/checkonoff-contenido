@@ -1,0 +1,99 @@
+{
+ "voz": "voz/s50-mar-multa",
+ "salida": "contenido/checkonoff/2026-12-08-reel-multa-registro",
+ "estilo": "claro",
+ "claves": [
+  "multa",
+  "registrar",
+  "electrónico"
+ ],
+ "escenas": [
+  {
+   "fx": "numero",
+   "w": "veintinueve",
+   "antes": "Multa mínima",
+   "valor": "$29,327",
+   "despues": "por no registrar la jornada ⚠️",
+   "y": 620,
+   "size": 240
+  },
+  {
+   "fx": "palabra",
+   "w": "treinta",
+   "texto": "Por qué te importa<br>este diciembre",
+   "size": 100
+  },
+  {
+   "fx": "nota",
+   "w": "reforma",
+   "titulo": "Registro de jornada",
+   "size": 95,
+   "lineas": [
+    "Art. 132 fr. XXXIV LFT",
+    "Entrada y salida",
+    "Electrónico"
+   ],
+   "marca": [
+    2
+   ]
+  },
+  {
+   "fx": "numero",
+   "w": "reglas",
+   "antes": "Reglas de la STPS",
+   "valor": "1/1/2027",
+   "despues": "entran en vigor",
+   "y": 640,
+   "size": 200
+  },
+  {
+   "fx": "palabra",
+   "w": "faltan",
+   "texto": "Faltan menos de<br>4 semanas ⏳",
+   "size": 110
+  },
+  {
+   "fx": "palabra",
+   "w": "cumples",
+   "texto": "¿Y si no<br>cumples?"
+  },
+  {
+   "fx": "lista",
+   "w": "doscientas",
+   "items": [
+    [
+     "Mínimo: 250 UMA · $29,327",
+     "!"
+    ],
+    [
+     "Máximo: 5,000 UMA · $586,550",
+     "!"
+    ]
+   ]
+  },
+  {
+   "fx": "palabra",
+   "w": "lista",
+   "texto": "¿Y la lista<br>de papel?"
+  },
+  {
+   "fx": "sello",
+   "w": "electrónico",
+   "texto": "No es electrónico"
+  },
+  {
+   "fx": "palabra",
+   "w": "checkonoff",
+   "texto": "Checa desde<br>el celular 📱",
+   "sub": "Con CheckONOFF · foto y ubicación",
+   "size": 110
+  },
+  {
+   "fx": "cierre",
+   "w": "escríbenos",
+   "cta": "GUÍA",
+   "ctaVerbo": "Escríbenos",
+   "linea": "al WhatsApp +52 440 180 2213"
+  }
+ ]
+}
