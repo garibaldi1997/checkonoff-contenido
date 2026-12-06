@@ -450,6 +450,25 @@ P.cartel_turno = `<style>${NUN}</style><div style="position:absolute;inset:0;bac
 </div>
 ${rayas(14, 290, '#F06B7A', 0)}${rayas(976, 590, '#F06B7A', 180)}${rayas(14, 790, '#F5C518', 0)}${rayas(976, 960, '#F5C518', 180)}
 ${firma(true)}`;
+// Martes 8/12 · Comparativa mal vs bien (art. 132 fr. XXXIV y 994 LFT)
+const malo50 = [['✍️', 'Se llena al final del día', 'con la hora que alguien recuerda'], ['🙈', 'No dice quién firmó', 'ni si alguien firmó por otro'], ['⚖️', 'No es registro electrónico', 'lo que pide el art. 132 fr. XXXIV'], ['💸', 'Multa de 250 a 5,000 UMA', 'por incumplir el registro (art. 994)']];
+const bueno50 = [['🕒', 'Inicio y fin reales', 'de cada jornada, cada día'], ['🙋', 'Identifica a cada persona', 'registros completos y en orden'], ['📄', 'Reportes en minutos', 'para la autoridad o una controversia'], ['🤝', 'Acordado con el equipo', 'así vale como prueba plena']];
+P.info_papel = `<div class="up" style="position:absolute;left:60px;right:60px;top:60px;font-size:58px;text-align:center">Enero 2027:<br><span class="or" style="font-size:80px">¿tu registro pasa?</span></div>
+<div style="position:absolute;left:60px;right:60px;top:330px;text-align:center;font-size:30px;color:${K.s};line-height:1.35">Las reglas de la STPS para el registro electrónico<br>aplican desde el 01/01/2027 (art. 132 fr. XXXIV LFT).</div>
+<div style="position:absolute;left:180px;right:180px;top:440px;height:3px;background:${K.o}"></div>
+<div class="up" style="position:absolute;left:60px;top:480px;font-size:30px"><span class="rd">✕ Lista de papel</span></div>
+<div class="up" style="position:absolute;left:570px;top:480px;font-size:30px"><span class="ac">✓ Registro electrónico</span></div>
+${col(malo50, K.r, 60)}${col(bueno50, K.t, 570)}
+<div style="position:absolute;left:540px;top:490px;width:2px;height:640px;background:rgba(255,255,255,.15)"></div>
+${firma()}`;
+// Miércoles 9/12 · Mito con foto (arts. 66 y 68 LFT) · foto Unsplash ULR1gSVXcTw (asnava)
+P.mito_turno13 = `<img src="${F('cansancio_muro')}" style="position:absolute;left:0;top:-640px;width:1080px">
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,30,54,0) 30%,rgba(15,30,54,.88) 52%,${K.bg} 62%)"></div>
+<div style="position:absolute;left:60px;top:56px;background:${K.r};color:#fff;font-weight:800;font-size:26px;letter-spacing:.1em;padding:10px 20px;border-radius:12px">MITO DE DICIEMBRE</div>
+<div class="up" style="position:absolute;left:60px;right:60px;top:700px;font-size:62px;text-decoration:line-through;text-decoration-color:${K.r}cc;text-decoration-thickness:5px;color:#E3E9F2">“En temporada alta, 13 horas se valen”</div>
+<div style="position:absolute;left:60px;top:880px;background:${K.t};color:${K.bg};font-weight:800;font-size:26px;letter-spacing:.1em;padding:10px 20px;border-radius:12px">LA LEY DICE (ARTS. 66 Y 68 LFT)</div>
+<div style="position:absolute;left:60px;right:60px;top:960px;display:flex;flex-direction:column;gap:20px">${[['⏱️', 'Máximo 4 horas extra al día', 'y no más de 4 días a la semana'], ['🚫', 'Jornada + extra: máximo 12 h', 'en un solo día, sin excepción por temporada']].map(([e, t, d]) => `<div style="display:flex;gap:22px;align-items:center"><div style="width:84px;height:84px;border-radius:24px;background:${K.bg2};display:grid;place-items:center;font-size:44px;flex:none">${e}</div><div><div style="font-size:38px;font-weight:800">${t}</div><div style="font-size:26px;color:${K.s}">${d}</div></div></div>`).join('')}</div>
+${firma()}`;
 // Jueves 10/12 · Jueves de realidad con humor
 P.humor_posada = `<div style="position:absolute;inset:0;background:#fff"></div>
 <div style="position:absolute;left:60px;right:60px;top:60px;color:#0F1E36;font-size:42px;font-weight:600;line-height:1.38">

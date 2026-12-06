@@ -187,6 +187,14 @@ Post de LinkedIn con **545 reacciones, 7 comentarios y 54 compartidos**. Lo que 
   - 1 cartel por semana en el LinkedIn personal. Le sumamos lo que ella no tiene: el dato legal verificado (LFT art. 58, jornada = tiempo a disposición del patrón) y el ángulo de empresa.
   - Primer cartel: 28/10, "Ese WhatsApp de trabajo a las 10 de la noche…".
   - Probar el mismo formato 1 vez por semana en Instagram/Facebook de CheckONOFF, con el logo abajo y sin firma personal.
+- **Semana 50 (7–11/12/2026): ajuste a 1 cartel por semana.**
+  - Lunes, martes y miércoles habían quedado como carteles. Solo se queda el del lunes 7/12 (prima dominical).
+  - Martes 8/12 (registro electrónico STPS desde el 01/01/2027) pasa a infografía comparativa "lista de papel vs registro electrónico".
+  - Miércoles 9/12 (turno de 13 h, arts. 66 y 68 LFT) pasa a mito con foto (foto nueva, nunca usada).
+- **Cartel vs otras piezas, semana 49 (30/11–4/12):**
+  - Se publicaron las 5 piezas sin error: mito 48 h, infografía bono, cartel diciembre, humor gerente y nota de cierre.
+  - No tenemos reacciones de LinkedIn: la API no las da y `estado/metricas.json` no tiene datos de la cuenta personal.
+  - No se puede decir todavía si el cartel rinde más que las otras piezas. Pedir al dueño capturas de reacciones, comentarios y compartidos de cada post para compararlos.
 
 ## Referencia: reel "5 conectores que la mayoría no tiene instalados" (@isa.munuzuri, 27/10/2026)
 - **Formato:** lista de 5 en 70 s. La mitad de arriba es una grabación de pantalla de la herramienta funcionando; la de abajo, la persona hablando a cámara. Subtítulo de una palabra clave a la vez.
