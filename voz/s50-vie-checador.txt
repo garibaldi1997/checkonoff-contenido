@@ -1,0 +1,12 @@
+#voz es-MX-JorgeNeural +4%
+Tu checador dice doce horas. El recibo de nómina dice ocho. ¿Quién tiene razón?
+Esto se ve de inmediato en una revisión.
+El biométrico registra de ocho de la mañana a ocho de la noche.
+Pero el recibo se timbra como jornada diurna, sin horas extra.
+¿Y qué pasa?
+Son cuatro horas extra que no se pagaron.
+Y eso no es todo.
+Puede afectar el ISR y el salario base de cotización del IMSS.
+Una jornada ordinaria de doce horas no existe: o son horas extra, o no se trabajan.
+Con CheckONOFF el registro y las horas extra cuadran antes de timbrar.
+Escríbenos GUÍA al WhatsApp.
