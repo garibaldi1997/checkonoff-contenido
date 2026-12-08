@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-07T13:40:37+00:00",
+  "actualizado": "2026-12-08T03:10:19+00:00",
   "publicaciones": {
     "2026-10-19-sabias-carga-prueba": {
       "tipo": "imagen",
@@ -2109,15 +2109,39 @@
         "reach": 0,
         "saved": 0,
         "shares": 0,
-        "views": 0,
-        "ig_reels_avg_watch_time": 0,
-        "ig_reels_video_view_total_time": 0
+        "views": 12,
+        "ig_reels_avg_watch_time": 917529,
+        "ig_reels_video_view_total_time": 2752588
       },
       "facebook": {
         "reacciones": 0,
         "comentarios": 0,
         "compartidos": 0,
         "permalink": "/reel/1704240334749618/"
+      }
+    },
+    "2026-12-07-reel-prima-dominical": {
+      "tipo": "reel",
+      "fecha": "2026-12-07T18:00:00-06:00",
+      "tema": "$125 por persona, cada domingo de diciembre. 🎄",
+      "instagram": {
+        "id": "18009504276009468",
+        "comments_count": 0,
+        "like_count": 0,
+        "media_product_type": "REELS",
+        "permalink": "https://www.instagram.com/reel/Dgqqxrhq9ns/",
+        "reach": 2,
+        "saved": 0,
+        "shares": 0,
+        "views": 2,
+        "ig_reels_avg_watch_time": 4181,
+        "ig_reels_video_view_total_time": 8362
+      },
+      "facebook": {
+        "reacciones": 0,
+        "comentarios": 0,
+        "compartidos": 0,
+        "permalink": "/reel/1473640187550111/"
       }
     }
   }
