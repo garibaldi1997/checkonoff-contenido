@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-08T13:40:39+00:00",
+  "actualizado": "2026-12-09T00:18:45+00:00",
   "publicaciones": {
     "2026-10-19-sabias-carga-prueba": {
       "tipo": "imagen",
@@ -1940,12 +1940,12 @@
         "like_count": 0,
         "media_product_type": "REELS",
         "permalink": "https://www.instagram.com/reel/DgOWDVvRxdz/",
-        "reach": 1,
+        "reach": 2,
         "saved": 0,
         "shares": 0,
-        "views": 2,
-        "ig_reels_avg_watch_time": 10618,
-        "ig_reels_video_view_total_time": 31854
+        "views": 3,
+        "ig_reels_avg_watch_time": 15658,
+        "ig_reels_video_view_total_time": 62633
       },
       "facebook": {
         "reacciones": 0,
@@ -1964,7 +1964,7 @@
         "like_count": 0,
         "media_product_type": "REELS",
         "permalink": "https://www.instagram.com/reel/DgQ64Wcxlbd/",
-        "reach": 23,
+        "reach": 24,
         "saved": 0,
         "shares": 0,
         "views": 25,
@@ -2082,12 +2082,12 @@
         "like_count": 0,
         "media_product_type": "REELS",
         "permalink": "https://www.instagram.com/reel/DggXjLeyKG6/",
-        "reach": 9,
+        "reach": 10,
         "saved": 0,
         "shares": 0,
-        "views": 12,
-        "ig_reels_avg_watch_time": 11047,
-        "ig_reels_video_view_total_time": 99425
+        "views": 13,
+        "ig_reels_avg_watch_time": 13884,
+        "ig_reels_video_view_total_time": 138842
       },
       "facebook": {
         "reacciones": 0,
@@ -2106,12 +2106,12 @@
         "like_count": 0,
         "media_product_type": "REELS",
         "permalink": "https://www.instagram.com/reel/Dgi8VtgBT_3/",
-        "reach": 0,
+        "reach": 1,
         "saved": 0,
         "shares": 0,
-        "views": 12,
-        "ig_reels_avg_watch_time": 917529,
-        "ig_reels_video_view_total_time": 2752588
+        "views": 19,
+        "ig_reels_avg_watch_time": 481950,
+        "ig_reels_video_view_total_time": 2891703
       },
       "facebook": {
         "reacciones": 0,
@@ -2130,18 +2130,53 @@
         "like_count": 0,
         "media_product_type": "REELS",
         "permalink": "https://www.instagram.com/reel/Dgqqxrhq9ns/",
-        "reach": 3,
+        "reach": 4,
         "saved": 0,
         "shares": 0,
-        "views": 3,
-        "ig_reels_avg_watch_time": 4025,
-        "ig_reels_video_view_total_time": 12076
+        "views": 5,
+        "ig_reels_avg_watch_time": 8801,
+        "ig_reels_video_view_total_time": 35207
       },
       "facebook": {
         "reacciones": 0,
         "comentarios": 0,
         "compartidos": 0,
         "permalink": "/reel/1473640187550111/"
+      }
+    },
+    "2026-12-08-carrusel-terror-diciembre": {
+      "tipo": "carrusel",
+      "fecha": "2026-12-08T13:00:00-06:00",
+      "tema": "Terror de diciembre en RRHH 🎄😱",
+      "facebook": {
+        "reacciones": 0,
+        "comentarios": 0,
+        "compartidos": 0,
+        "permalink": "https://www.facebook.com/122098590447512173/posts/122122506387512173"
+      }
+    },
+    "2026-12-08-reel-multa-registro": {
+      "tipo": "reel",
+      "fecha": "2026-12-08T18:00:00-06:00",
+      "tema": "$29,327: la multa mínima por no registrar la jornada. ⚠️",
+      "instagram": {
+        "id": "18069858329648099",
+        "comments_count": 0,
+        "like_count": 0,
+        "media_product_type": "REELS",
+        "permalink": "https://www.instagram.com/reel/DgtPhlBp6YP/",
+        "reach": 0,
+        "saved": 0,
+        "shares": 0,
+        "views": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      },
+      "facebook": {
+        "reacciones": 0,
+        "comentarios": 0,
+        "compartidos": 0,
+        "permalink": "/reel/1876923726822642/"
       }
     }
   }

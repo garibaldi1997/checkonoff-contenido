@@ -1,5 +1,5 @@
 # Aprendizajes automáticos
-_Actualizado: 08/12/2026 07:42 CDMX · 97 posts con más de 24 h (historias excluidas)._
+_Actualizado: 08/12/2026 18:20 CDMX · 98 posts con más de 24 h (historias excluidas)._
 
 ## Seguidores
 - **checkonoff** (2026-12-08): Instagram 2 (+2 desde 2026-10-15), Facebook 0 (+0)
@@ -10,21 +10,21 @@ _Actualizado: 08/12/2026 07:42 CDMX · 97 posts con más de 24 h (historias excl
 - **Sábado, 11 de la noche: llegan fotos de la libreta de asistencia por WhatsApp. 📸** · reel · sábado 18:00 · alcance 124, vistas 138, guardados 0, compartidos 0, comentarios 0
 
 ## Peores 3 (no repetir ese gancho/formato/hora tal cual)
+- **5 sucursales, sin ir a ninguna. 📍** · carrusel · jueves 13:00 · alcance 0, puntaje 0
 - **Historias de terror de la quincena, parte 3 👻** · carrusel · martes 13:00 · alcance 0, puntaje 0
 - **Solo pagas las horas extra que autorizaste. ✅** · carrusel · jueves 13:00 · alcance 0, puntaje 0
-- **$100 por hora extra doble hoy. Casi $120 en 2030. Mismo sueldo. 📈** · reel · viernes 18:00 · alcance 0, puntaje 0
 
 ### Por formato
 | | posts | alcance prom. | puntaje prom. |
 |---|---|---|---|
-| reel | 40 | 23 | 0.3 |
+| reel | 41 | 22 | 0.3 |
 | carrusel | 40 | 5 | 0.4 |
 | imagen | 17 | 1 | 0.0 |
 
 ### Por horario
 | | posts | alcance prom. | puntaje prom. |
 |---|---|---|---|
-| tarde (16–19) | 41 | 22 | 0.3 |
+| tarde (16–19) | 42 | 22 | 0.3 |
 | mediodía (12–15) | 45 | 4 | 0.3 |
 | noche (20–5) | 3 | 2 | 1.3 |
 | mañana (6–11) | 8 | 1 | 0.0 |
@@ -35,7 +35,7 @@ _Actualizado: 08/12/2026 07:42 CDMX · 97 posts con más de 24 h (historias excl
 | sábado | 8 | 18 | 0.1 |
 | viernes | 15 | 17 | 0.4 |
 | miércoles | 20 | 14 | 0.8 |
-| lunes | 12 | 13 | 0.1 |
+| lunes | 13 | 12 | 0.1 |
 | martes | 14 | 8 | 0.4 |
 | jueves | 23 | 7 | 0.0 |
 | domingo | 5 | 2 | 0.0 |
