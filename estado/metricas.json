@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-09T00:18:45+00:00",
+  "actualizado": "2026-12-09T13:40:41+00:00",
   "publicaciones": {
     "2026-10-19-sabias-carga-prueba": {
       "tipo": "imagen",
@@ -2110,8 +2110,8 @@
         "saved": 0,
         "shares": 0,
         "views": 19,
-        "ig_reels_avg_watch_time": 481950,
-        "ig_reels_video_view_total_time": 2891703
+        "ig_reels_avg_watch_time": 413473,
+        "ig_reels_video_view_total_time": 2894313
       },
       "facebook": {
         "reacciones": 0,
@@ -2165,12 +2165,12 @@
         "like_count": 0,
         "media_product_type": "REELS",
         "permalink": "https://www.instagram.com/reel/DgtPhlBp6YP/",
-        "reach": 0,
+        "reach": 1,
         "saved": 0,
         "shares": 0,
-        "views": 0,
-        "ig_reels_avg_watch_time": 0,
-        "ig_reels_video_view_total_time": 0
+        "views": 1,
+        "ig_reels_avg_watch_time": 706,
+        "ig_reels_video_view_total_time": 706
       },
       "facebook": {
         "reacciones": 0,
