@@ -1,8 +1,8 @@
 # Aprendizajes automáticos
-_Actualizado: 09/12/2026 22:36 CDMX · 100 posts con más de 24 h (historias excluidas)._
+_Actualizado: 10/12/2026 07:43 CDMX · 100 posts con más de 24 h (historias excluidas)._
 
 ## Seguidores
-- **checkonoff** (2026-12-09): Instagram 2 (+2 desde 2026-10-15), Facebook 0 (+0)
+- **checkonoff** (2026-12-10): Instagram 2 (+2 desde 2026-10-15), Facebook 0 (+0)
 
 ## Mejores 3 (repetir el patrón: formato, tipo de gancho, hora)
 - **Tu cocinero se quedó 13 horas el sábado, y eso te puede salir caro. 👨‍🍳** · reel · viernes 18:00 · alcance 143, vistas 166, guardados 0, compartidos 0, comentarios 0
