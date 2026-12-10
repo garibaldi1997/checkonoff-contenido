@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-09T13:40:41+00:00",
+  "actualizado": "2026-12-10T04:34:30+00:00",
   "publicaciones": {
     "2026-10-19-sabias-carga-prueba": {
       "tipo": "imagen",
@@ -2177,6 +2177,30 @@
         "comentarios": 0,
         "compartidos": 0,
         "permalink": "/reel/1876923726822642/"
+      }
+    },
+    "2026-12-09-reel-posada-13h": {
+      "tipo": "reel",
+      "fecha": "2026-12-09T18:00:00-06:00",
+      "tema": "13 horas en el turno de la posada. La ley ya no deja pasar de 12. 🚫",
+      "instagram": {
+        "id": "17969116179250611",
+        "comments_count": 0,
+        "like_count": 0,
+        "media_product_type": "REELS",
+        "permalink": "https://www.instagram.com/reel/Dgv0V6hTzg1/",
+        "reach": 14,
+        "saved": 0,
+        "shares": 0,
+        "views": 18,
+        "ig_reels_avg_watch_time": 12252,
+        "ig_reels_video_view_total_time": 183780
+      },
+      "facebook": {
+        "reacciones": 0,
+        "comentarios": 0,
+        "compartidos": 0,
+        "permalink": "/reel/1732157888345147/"
       }
     }
   }
