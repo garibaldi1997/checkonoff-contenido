@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+@page { size: Letter; margin: 18mm 16mm 18mm 16mm; }
+:root{--azul:#111C3B;--verde:#1E9A0B;--verde2:#8EDB6E;--gris:#5b6475;--fondo:#F4F7F2}
+body{font-family:"DejaVu Sans",Arial,sans-serif;font-size:10.5pt;line-height:1.5;color:#1b2232;margin:0}
+h1{font-size:30pt;line-height:1.1;color:var(--azul);margin:0 0 10px}
+h2{font-size:17pt;color:var(--azul);border-bottom:3px solid var(--verde);padding-bottom:4px;margin:26px 0 10px;page-break-after:avoid}
+h3{font-size:12.5pt;color:var(--verde);margin:16px 0 6px;page-break-after:avoid}
+p{margin:6px 0}
+code{font-family:"DejaVu Sans Mono",monospace;font-size:9pt;background:#eef1f5;padding:1px 4px;border-radius:3px}
+pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.4pt;background:#0f1729;color:#e6edf7;padding:10px 12px;border-radius:6px;white-space:pre-wrap;page-break-inside:avoid;line-height:1.4}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:9.5pt;page-break-inside:avoid}
+th{background:var(--azul);color:#fff;text-align:left;padding:6px}
+td{border-bottom:1px solid #dde2ea;padding:6px;vertical-align:top}
+.portada{height:240mm;display:flex;flex-direction:column;justify-content:center;page-break-after:always}
+.portada .tag{display:inline-block;background:var(--verde);color:#fff;font-weight:bold;padding:4px 10px;border-radius:20px;font-size:10pt;margin-bottom:18px;width:max-content}
+.portada .sub{font-size:14pt;color:var(--gris);max-width:150mm}
+.barra{height:8px;background:linear-gradient(90deg,var(--verde),var(--verde2));margin:22px 0;width:120mm;border-radius:4px}
+.caja{background:var(--fondo);border-left:5px solid var(--verde);padding:10px 14px;border-radius:4px;margin:10px 0;page-break-inside:avoid}
+.ojo{background:#FFF4E5;border-left:5px solid #EC6544;padding:10px 14px;border-radius:4px;margin:10px 0;page-break-inside:avoid}
+.paso{display:flex;gap:10px;margin:8px 0;page-break-inside:avoid}
+.num{flex:0 0 26px;height:26px;border-radius:50%;background:var(--azul);color:#fff;font-weight:bold;text-align:center;line-height:26px;font-size:10pt}
+.flujo{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0;font-size:9pt}
+.flujo span{background:var(--azul);color:#fff;padding:6px 9px;border-radius:5px}
+.flujo b{color:var(--verde);font-size:13pt}
+.salto{page-break-before:always}
+ul,ol{margin:4px 0 4px 18px;padding:0} li{margin:2px 0}
+.small{font-size:9pt;color:var(--gris)}
+</style></head><body>
+
+<div class="portada">
+  <div class="tag">TUTORIAL PASO A PASO</div>
+  <h1>Tu agencia de contenido automática con Claude Code</h1>
+  <div class="barra"></div>
+  <p class="sub">Cómo funciona el sistema que diseña, programa, publica y mide contenido para Instagram, Facebook, LinkedIn y un grupo de WhatsApp todos los días, y cómo armarlo desde cero para tu propio negocio.</p>
+  <p class="small" style="margin-top:40px">Versión diciembre 2026 · Para compartir: no contiene tokens, contraseñas ni datos de clientes.</p>
+</div>
+
+<h2>1. La idea en una página</h2>
+<p>El sistema tiene <b>tres piezas</b> que trabajan juntas. Ninguna requiere que tengas una computadora prendida.</p>
+<table>
+<tr><th style="width:28%">Pieza</th><th>Qué hace</th><th style="width:26%">Dónde vive</th></tr>
+<tr><td><b>1. El "cerebro"</b><br>Claude Code en la nube</td><td>Lee resultados, decide qué funciona, escribe textos, diseña imágenes y reels, actualiza el calendario y te manda resúmenes. Trabaja por <b>rutinas programadas</b> (diarias y semanales).</td><td>claude.ai/code (sesión en la nube)</td></tr>
+<tr><td><b>2. La "bodega"</b><br>Un repositorio de GitHub</td><td>Guarda todo: calendario de publicaciones, imágenes, videos, plantillas de diseño, reglas de marca y estadísticas.</td><td>github.com (repositorio propio)</td></tr>
+<tr><td><b>3. El "robot publicador"</b><br>GitHub Actions</td><td>Cada 15 minutos revisa el calendario y publica lo que ya tocó. Cada mañana descarga las métricas. No piensa: solo ejecuta.</td><td>Pestaña <i>Actions</i> del repositorio</td></tr>
+</table>
+
+<div class="flujo"><span>Claude crea contenido</span><b>→</b><span>calendario.json en GitHub</span><b>→</b><span>Actions publica a su hora</span><b>→</b><span>Actions mide resultados</span><b>→</b><span>Claude aprende y ajusta</span></div>
+
+<div class="caja"><b>Por qué separarlo así:</b> Claude no necesita estar "despierto" a la hora de publicar. Deja todo listo en el calendario y el robot publica solo, aunque nadie esté conectado. Y si algo falla, todo queda registrado en GitHub.</div>
+
+<h3>Lo que se publica en una semana típica</h3>
+<table>
+<tr><th>Qué</th><th>Cuándo</th><th>Dónde</th></tr>
+<tr><td>1 reel diario con voz, subtítulos y animación</td><td>Lun–Vie 18:00</td><td>Instagram, Facebook, LinkedIn</td></tr>
+<tr><td>2 carruseles (historia con humor + paso a paso del producto)</td><td>Mar y Jue 13:00</td><td>Facebook y LinkedIn</td></tr>
+<tr><td>1 post diario de marca personal (meme, cartel, mito, nota a mano)</td><td>Lun–Vie 7:40</td><td>LinkedIn personal</td></tr>
+<tr><td>2 posts corporativos (solo con aprobación previa)</td><td>Mar y Jue 9:10</td><td>LinkedIn de la empresa</td></tr>
+<tr><td>3 mensajes para la comunidad (dato, plantilla, encuesta)</td><td>Lun, Mié, Vie</td><td>Grupo de WhatsApp (se copian y pegan)</td></tr>
+</table>
+
+<h2 class="salto">2. Lo que necesitas antes de empezar</h2>
+<table>
+<tr><th style="width:32%">Cuenta / herramienta</th><th>Para qué</th></tr>
+<tr><td>Plan de Claude con acceso a <b>Claude Code</b></td><td>El cerebro. Se usa desde claude.ai/code o la app; permite sesiones en la nube y rutinas programadas.</td></tr>
+<tr><td>Cuenta de <b>GitHub</b> (gratis)</td><td>La bodega y el robot. Las Actions gratuitas alcanzan de sobra.</td></tr>
+<tr><td><b>Página de Facebook</b> + <b>Instagram profesional</b> vinculados</td><td>Instagram solo permite publicar por API si es cuenta de empresa/creador conectada a una página.</td></tr>
+<tr><td>App en <b>Meta for Developers</b></td><td>Para obtener el token que deja publicar y leer métricas.</td></tr>
+<tr><td>App en <b>LinkedIn Developers</b></td><td>Para publicar en tu perfil y en la página de empresa.</td></tr>
+<tr><td>Tu <b>manual de marca</b>: colores, logo, tipografías, tono</td><td>Claude lo convierte en reglas que respeta siempre.</td></tr>
+<tr><td>Una fuente de datos confiable de tu tema</td><td>Ej. notas legales verificadas. Claude solo cita datos de ahí, para no inventar.</td></tr>
+</table>
+
+<div class="ojo"><b>Importante:</b> el repositorio debe ser <b>público</b> si quieres publicar en Instagram, porque la API de Meta descarga la imagen o el video desde una URL pública. Por eso <b>nunca</b> se guardan ahí tokens, teléfonos personales ni datos de clientes. Los tokens van en <i>GitHub Secrets</i> (cifrados).</div>
+
+<h2>3. Paso 1: crea el repositorio y su estructura</h2>
+<p>En la primera sesión de Claude Code, pídele: <i>"Crea un repositorio público llamado mimarca-contenido con esta estructura"</i>. Esta es la que usamos:</p>
+<pre>mimarca-contenido/
+├── calendario.json        ← TODO lo que se va a publicar (fecha, red, texto, archivos)
+├── cuentas.json           ← cuentas de cada marca (IDs de página, qué token usa cada una)
+├── ESTRATEGIA.md          ← reglas de marca y lo aprendido semana a semana
+├── guias/notas-verificadas.md   ← única fuente de datos permitidos
+├── contenido/&lt;cuenta&gt;/&lt;fecha-tema&gt;/01.jpg …  ← imágenes y videos finales
+├── plantillas/            ← diseños en HTML que se convierten en imagen o video
+│   ├── efectos/           ← motor de reels (escenas animadas + voz + subtítulos)
+│   └── competencia/       ← carruseles estilo referencia
+├── voz/                   ← guiones de voz de cada reel (.txt)
+├── grupo/semana-NN.json   ← mensajes de WhatsApp de la semana (+ .md para copiar)
+├── estado/                ← lo que escribe el robot
+│   ├── publicados.json    ← qué ya se publicó (evita duplicados)
+│   ├── metricas.json      ← alcance, retención, guardados por post
+│   ├── crecimiento.json   ← seguidores por día
+│   └── fotos_usadas.json  ← control para no repetir fotos ni fotógrafos
+├── scripts/               ← publicar.py, metricas.py, fotos.py, voz.py …
+└── .github/workflows/     ← publicar.yml, metricas.yml, voz.yml, validar.yml</pre>
+
+<h3>El corazón: calendario.json</h3>
+<p>Cada publicación es un bloque como este. Claude los escribe; el robot los publica cuando llega la fecha.</p>
+<pre>{
+  "id": "2026-12-09-reel-posada-13h",
+  "cuenta": "mimarca",
+  "fecha": "2026-12-09T18:00:00-06:00",
+  "tipo": "reel",                      // imagen | carrusel | reel | encuesta
+  "redes": ["instagram", "facebook", "linkedin"],
+  "video": "contenido/mimarca/2026-12-09-reel-posada-13h/reel.mp4",
+  "texto": "13 horas en el turno de la posada… 🎄\n\n(texto completo del post)"
+}</pre>
+<div class="caja">Pídele a Claude un validador (<code>python scripts/publicar.py --validar</code>) que revise que cada archivo exista, que no haya fechas encimadas y que los textos no pasen el límite de cada red. Se corre antes de cada cambio.</div>
+
+<h2 class="salto">4. Paso 2: conecta las redes (tokens)</h2>
+<h3>Meta (Facebook + Instagram)</h3>
+<div class="paso"><div class="num">1</div><div>En <b>developers.facebook.com</b> crea una app tipo "Empresa" y agrega los productos <i>Facebook Login for Business</i> e <i>Instagram Graph API</i>.</div></div>
+<div class="paso"><div class="num">2</div><div>En el <b>Explorador de la API Graph</b> genera un token de usuario con los permisos: <code>pages_show_list</code>, <code>pages_manage_posts</code>, <code>pages_read_engagement</code>, <code>instagram_basic</code>, <code>instagram_content_publish</code>, <code>instagram_manage_insights</code>, <code>read_insights</code>.</div></div>
+<div class="paso"><div class="num">3</div><div>Conviértelo en token <b>de larga duración</b> y después pide el <b>token de la página</b> (<code>/me/accounts</code>). El de página no vence mientras no cambies la contraseña.</div></div>
+<div class="paso"><div class="num">4</div><div>Guárdalo en GitHub: <i>Settings → Secrets and variables → Actions → New repository secret</i>, con nombre p. ej. <code>META_TOKEN_MIMARCA</code>.</div></div>
+
+<h3>LinkedIn</h3>
+<div class="paso"><div class="num">1</div><div>En <b>linkedin.com/developers</b> crea una app y asóciala a tu página de empresa. Pide los productos <i>Share on LinkedIn</i> y <i>Sign In with LinkedIn (OpenID)</i>; para la página de empresa, <i>Community Management API</i>.</div></div>
+<div class="paso"><div class="num">2</div><div>En <b>Token Generator</b> (Developer tools → OAuth) genera el token con los scopes <code>openid</code>, <code>profile</code>, <code>w_member_social</code> (perfil personal) y <code>w_organization_social</code> (página).</div></div>
+<div class="paso"><div class="num">3</div><div>Guárdalo como secret (<code>LINKEDIN_TOKEN_PERSONAL</code>, <code>LINKEDIN_TOKEN_EMPRESA</code>).</div></div>
+<div class="ojo"><b>Los tokens de LinkedIn vencen a los 60 días.</b> Pídele a Claude una rutina que te avise una semana antes. Renovarlo toma 5 minutos y se hace igual que arriba.</div>
+
+<div class="ojo"><b>Regla de oro de seguridad:</b> los tokens <b>nunca</b> se pegan en el chat con Claude. Tú los pones directo en GitHub Secrets. Claude solo sabe el <i>nombre</i> del secreto, nunca su valor.</div>
+
+<h2>5. Paso 3: el robot publicador (GitHub Actions)</h2>
+<p>Pídele a Claude: <i>"Crea scripts/publicar.py y .github/workflows/publicar.yml que cada 15 minutos lean calendario.json, publiquen lo que ya pasó de su hora en cada red usando los tokens de cuentas.json, y registren el resultado en estado/publicados.json para no repetir."</i></p>
+<pre>on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"   # cada 15 min (evita el minuto 0, el más saturado)
+  workflow_dispatch:                 # botón para correrlo a mano
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+      - run: python scripts/publicar.py
+        env:
+          META_TOKEN_MIMARCA: ${{ secrets.META_TOKEN_MIMARCA }}
+          LINKEDIN_TOKEN_EMPRESA: ${{ secrets.LINKEDIN_TOKEN_EMPRESA }}
+      - run: git add estado/ && git commit -m "registro" && git push   # guarda lo publicado</pre>
+<p>Cómo publica por dentro:</p>
+<ul>
+<li><b>Instagram:</b> crea un "contenedor" con la URL pública de la imagen o video, espera a que Meta lo procese y luego lo publica. Los carruseles son varios contenedores hijos.</li>
+<li><b>Facebook:</b> publica foto, álbum o video en la página.</li>
+<li><b>LinkedIn:</b> sube la imagen o video, obtiene su identificador y crea el post (perfil o página).</li>
+</ul>
+<div class="caja">Agrega un modo <code>simular</code> (no publica, solo dice qué haría) y un modo <code>verificar</code> (prueba que cada token sirve). Úsalos cada vez que conectes una cuenta nueva.</div>
+
+<h2 class="salto">6. Paso 4: el robot de métricas</h2>
+<p>Un segundo workflow (<code>metricas.yml</code>) corre cada mañana, a las 7:41 en nuestro caso, y guarda en <code>estado/metricas.json</code>, por cada post:</p>
+<ul>
+<li><b>Instagram:</b> alcance, vistas, me gusta, comentarios, guardados, compartidos y, en reels, <b>tiempo promedio de vista</b> (la métrica más útil).</li>
+<li><b>Facebook:</b> reacciones, comentarios, compartidos.</li>
+<li>Seguidores del día en <code>estado/crecimiento.json</code>.</li>
+</ul>
+<p>Con eso Claude puede comparar formatos, horarios, voces y temas, y decidir qué repetir.</p>
+
+<h2>7. Paso 5: la fábrica de diseño</h2>
+<h3>Imágenes y carruseles</h3>
+<p>Cada diseño es una página <b>HTML</b> (con tus colores, fuentes y logo) que se convierte en JPG de 1080×1350 con <b>Playwright</b>, un navegador automático. Claude escribe el HTML, toma la "foto" y la revisa visualmente antes de usarla.</p>
+<div class="caja"><b>Truco:</b> guarda el HTML en un archivo y ábrelo con <code>file://</code>. Si lo cargas como texto suelto, las fuentes no cargan y el diseño sale con letra genérica.</div>
+<h3>Reels</h3>
+<ol>
+<li><b>Guion de 8 piezas:</b> gancho → promesa → cuerpo 1 → suspenso → cuerpo 2 → suspenso → solución → llamado a la acción.</li>
+<li><b>Voz:</b> se genera con Edge TTS (voces neurales gratuitas en español de México). Se alternan voz de mujer y de hombre.</li>
+<li><b>Escenas:</b> una página HTML animada por cada pieza del guion, con un cambio cada 2 a 4 segundos sincronizado con la voz y subtítulos con palabras clave resaltadas.</li>
+<li><b>Video:</b> se graban los cuadros, se unen con la voz usando ffmpeg y queda un MP4 vertical de 1080×1920 de 45 segundos como máximo.</li>
+<li><b>Revisión:</b> antes del render final Claude revisa cuadros de prueba: texto legible, nada encimado, logo nunca arriba.</li>
+</ol>
+<h3>Fotos</h3>
+<p>Se usan fotos de bancos libres (Unsplash) o tuyas. Un registro (<code>fotos_usadas.json</code>) evita repetir fotos y usar al mismo fotógrafo más de una vez al mes.</p>
+
+<h2 class="salto">8. Paso 6: las rutinas programadas (el piloto automático)</h2>
+<p>En Claude Code se crean <b>tareas programadas</b>: un texto con instrucciones que se dispara solo a cierta hora dentro de la misma sesión, así Claude recuerda todo el contexto. Estas son las que usamos:</p>
+<table>
+<tr><th style="width:24%">Rutina</th><th style="width:20%">Cuándo</th><th>Qué hace</th></tr>
+<tr><td><b>Revisión diaria</b></td><td>Todos los días, 7:52</td><td>Lee las métricas de ayer, ajusta los posts de las próximas 24 h (gancho, horario, llamado a guardar), revisa anuncios (solo puede pausar, nunca activar) y manda un resumen de 4 líneas.</td></tr>
+<tr><td><b>Mensaje del grupo</b></td><td>Lun, Mié, Vie 8:41</td><td>Saca el mensaje del día, te manda notificación al celular y te lo deja listo para copiar y pegar en WhatsApp. Si es encuesta, te da pregunta y opciones.</td></tr>
+<tr><td><b>Plan semanal</b></td><td>Domingo 16:51</td><td>Analiza la semana, actualiza ESTRATEGIA.md, crea los 5 reels, 2 carruseles, mensajes del grupo y borradores corporativos, valida y te manda el resumen con imágenes.</td></tr>
+<tr><td><b>Plan de marca personal</b></td><td>Domingo 17:33</td><td>Crea 5 posts de LinkedIn personal con series fijas: cartel con marcatexto (1 a la semana), meme del jueves y nota a mano del viernes.</td></tr>
+<tr><td><b>Recordatorios</b></td><td>Fecha puntual</td><td>Por ejemplo: "el token de LinkedIn vence el día 13; avisa y explica cómo renovarlo".</td></tr>
+</table>
+
+<h3>Cómo se ve un día normal</h3>
+<table>
+<tr><th style="width:14%">Hora</th><th>Qué pasa</th></tr>
+<tr><td>7:40</td><td>El robot publica el post de LinkedIn personal.</td></tr>
+<tr><td>7:41</td><td>El robot de métricas descarga los números de ayer.</td></tr>
+<tr><td>7:52</td><td>Claude revisa, ajusta lo de hoy si hace falta y te manda: seguidores, mejor y peor post, qué cambió y estado de anuncios.</td></tr>
+<tr><td>8:41</td><td>(Lun, Mié, Vie) Te llega el mensaje del grupo listo para pegar.</td></tr>
+<tr><td>13:00</td><td>(Mar, Jue) Se publica el carrusel.</td></tr>
+<tr><td>18:00</td><td>Se publica el reel del día en las tres redes.</td></tr>
+</table>
+
+<h3>Ejemplo de texto de una rutina (plantilla para copiar)</h3>
+<pre>Revisión diaria de MIMARCA. En el repo usuario/mimarca-contenido:
+1) git pull; si estado/metricas.json no es de hoy, lanza metricas.yml y espera.
+2) Lee estado/aprendizajes.md y estado/crecimiento.json.
+3) Revisa las entradas de calendario.json de las próximas 24 h y mejóralas con
+   lo aprendido, SIN cambiar el estándar visual ni los datos verificados:
+   - si un horario rinde claramente mejor, mueve la hora (sin encimar);
+   - si el tema se parece a uno de los 3 peores, reescribe el gancho;
+   - si los mejores tuvieron alcance pero 0 guardados, refuerza el CTA de guardar.
+4) Valida (python scripts/publicar.py --validar), commit y push a main.
+5) Anuncios: lee métricas. Solo puedes PAUSAR. NUNCA actives ni subas presupuesto
+   sin autorización escrita del dueño en el chat.
+6) Mándame un resumen MUY corto: seguidores (y cambio), mejor y peor post de ayer
+   con su alcance, qué cambiaste hoy (o "sin cambios" y por qué).</pre>
+
+<h2 class="salto">9. Paso 7: las reglas de marca (lo que hace que no "se vea IA")</h2>
+<p>Todo vive en <code>ESTRATEGIA.md</code>. Claude lo lee antes de crear cualquier cosa. Lo que mejor nos ha funcionado escribir ahí:</p>
+<ul>
+<li><b>Público:</b> a quién le hablas, por ejemplo dueños y RRHH y nunca empleados. Cambia todo el tono.</li>
+<li><b>Colores exactos en hexadecimal</b> y la regla "nunca uses los colores de la competencia".</li>
+<li><b>Logo:</b> siempre abajo, nunca arriba; en carruseles solo en la primera y la última lámina.</li>
+<li><b>Datos:</b> solo de tu archivo de notas verificadas, con su fuente. Prohibido inventar cifras, estudios o testimonios.</li>
+<li><b>Referencias visuales:</b> mándale capturas de posts que te gustan, tuyos o de la competencia. Claude describe el estilo y lo guarda como regla. Así dejan de "verse IA".</li>
+<li><b>Variedad obligatoria:</b> al menos 4 estilos y 4 formatos por semana, sin repetir el mismo estilo dos días seguidos.</li>
+<li><b>Aprendizajes:</b> cada domingo se agrega qué funcionó con números. Ejemplo real: "una cifra en la primera frase subió el tiempo de vista de 4 a 10 segundos".</li>
+<li><b>Qué requiere tu aprobación:</b> por ejemplo, los posts corporativos o cualquier gasto en anuncios.</li>
+</ul>
+
+<h2>10. Cómo compartirlo con un amigo</h2>
+<div class="ojo"><b>No le compartas tu repositorio ni tus tokens.</b> Cada quien debe tener su propio repo, sus propias apps de Meta y LinkedIn y sus propios secretos.</div>
+<div class="paso"><div class="num">1</div><div><b>Hazle un repositorio plantilla.</b> Pídele a Claude: <i>"Crea un repo nuevo llamado plantilla-contenido con los scripts, workflows y plantillas de diseño, pero SIN calendario, contenido, estado, números de teléfono, IDs de página ni datos de mis marcas; deja ejemplos genéricos y un README de instalación."</i></div></div>
+<div class="paso"><div class="num">2</div><div><b>Márcalo como "Template repository"</b> en <i>Settings</i>. Tu amigo da clic en <i>Use this template</i> y obtiene su propia copia.</div></div>
+<div class="paso"><div class="num">3</div><div>Tu amigo <b>crea sus apps</b> de Meta y LinkedIn (sección 4) y pone sus tokens en los Secrets de <i>su</i> repositorio.</div></div>
+<div class="paso"><div class="num">4</div><div>Abre <b>Claude Code</b> en la nube con su repo y le pide: <i>"Lee el README. Mi marca es X, mis colores son…, mi público es…; adapta cuentas.json, ESTRATEGIA.md y las plantillas."</i></div></div>
+<div class="paso"><div class="num">5</div><div>Corre <code>publicar.yml</code> en modo <b>verificar</b> y luego <b>simular</b>. Cuando todo salga en verde, programa un primer post de prueba.</div></div>
+<div class="paso"><div class="num">6</div><div>Le pide a Claude que <b>cree las rutinas</b> de la sección 8, puede copiar los textos de este PDF y cambiar el nombre de la marca, y que le haga el primer plan semanal.</div></div>
+<div class="paso"><div class="num">7</div><div>La primera semana revisa todo antes de que salga. Después solo lee los resúmenes y corrige con mensajes cortos como "se ve muy IA", "usa mis colores" o "no pongas el logo siempre". Cada corrección se vuelve regla.</div></div>
+
+<h2 class="salto">11. Problemas comunes y su solución</h2>
+<table>
+<tr><th style="width:34%">Problema</th><th>Solución</th></tr>
+<tr><td>LinkedIn deja de publicar</td><td>El token venció (60 días). Se renueva en Token Generator y se actualiza el Secret.</td></tr>
+<tr><td>Instagram dice "media not ready" o no publica el video</td><td>El video aún se procesa; el script debe esperar y reintentar. Revisa que el MP4 sea H.264, 1080×1920 y de menos de 90 s.</td></tr>
+<tr><td>Un reel tiene 0 alcance aunque se publicó bien</td><td>Instagram no lo repartió. Revisa <i>Configuración → Estado de la cuenta</i>, evita reels muy largos y republica una versión más corta con otra portada.</td></tr>
+<tr><td>Los carruseles no llegan a nadie en Instagram (cuenta nueva)</td><td>Con pocos seguidores, Instagram sí reparte reels pero no carruseles. Lleva los carruseles a Facebook y LinkedIn, y la misma idea a Instagram como reel.</td></tr>
+<tr><td>Las imágenes salen con letra genérica</td><td>Carga el HTML como archivo (<code>file://</code>), no como texto suelto.</td></tr>
+<tr><td>"git push" rechazado</td><td>El robot subió registros mientras tanto: <code>git pull --rebase</code> y vuelve a subir.</td></tr>
+<tr><td>Se publicó algo dos veces</td><td>Asegura que <code>publicados.json</code> se guarde aunque falle una red, y que el workflow tenga <code>concurrency</code> para que no corran dos a la vez.</td></tr>
+</table>
+
+<h2>12. Checklist final</h2>
+<ul style="list-style:none;margin-left:0">
+<li>☐ Repositorio propio (público) con la estructura de la sección 3</li>
+<li>☐ ESTRATEGIA.md con público, colores, logo, tono y referencias</li>
+<li>☐ Archivo de datos verificados</li>
+<li>☐ App de Meta + token de página en Secrets</li>
+<li>☐ App de LinkedIn + tokens en Secrets + recordatorio de vencimiento</li>
+<li>☐ publicar.yml probado en modo verificar y simular</li>
+<li>☐ metricas.yml corriendo cada mañana</li>
+<li>☐ Plantillas de imagen y de reel con tu marca</li>
+<li>☐ Rutinas: revisión diaria, plan semanal (y grupo y marca personal si aplica)</li>
+<li>☐ Regla escrita: anuncios nunca se activan sin tu "sí" por escrito</li>
+</ul>
+<div class="caja" style="margin-top:16px"><b>La clave no es la tecnología, es el ciclo:</b> crear, publicar, medir, aprender y ajustar, todos los días. Claude hace el trabajo pesado; tú aportas el criterio con correcciones cortas. En 3 o 4 semanas el sistema ya "sabe" qué funciona para tu marca.</div>
+
+</body></html>
