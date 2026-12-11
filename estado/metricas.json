@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-10T13:40:45+00:00",
+  "actualizado": "2026-12-11T06:48:19+00:00",
   "publicaciones": {
     "2026-10-19-sabias-carga-prueba": {
       "tipo": "imagen",
@@ -2189,18 +2189,53 @@
         "like_count": 0,
         "media_product_type": "REELS",
         "permalink": "https://www.instagram.com/reel/Dgv0V6hTzg1/",
-        "reach": 22,
+        "reach": 23,
         "saved": 0,
         "shares": 0,
-        "views": 25,
-        "ig_reels_avg_watch_time": 10026,
-        "ig_reels_video_view_total_time": 230620
+        "views": 26,
+        "ig_reels_avg_watch_time": 9709,
+        "ig_reels_video_view_total_time": 233036
       },
       "facebook": {
         "reacciones": 0,
         "comentarios": 0,
         "compartidos": 0,
         "permalink": "/reel/1732157888345147/"
+      }
+    },
+    "2026-12-10-carrusel-tope-12h": {
+      "tipo": "carrusel",
+      "fecha": "2026-12-10T13:00:00-06:00",
+      "tema": "Temporada alta, sin pasarte de 12 horas. ✅",
+      "facebook": {
+        "reacciones": 0,
+        "comentarios": 0,
+        "compartidos": 0,
+        "permalink": "https://www.facebook.com/122098590447512173/posts/122123259135512173"
+      }
+    },
+    "2026-12-10-reel-maximo-extra": {
+      "tipo": "reel",
+      "fecha": "2026-12-10T18:00:00-06:00",
+      "tema": "$2,250 de horas extra antes. Hoy, el máximo legal es $1,875. 💸",
+      "instagram": {
+        "id": "18112388645212523",
+        "comments_count": 0,
+        "like_count": 0,
+        "media_product_type": "REELS",
+        "permalink": "https://www.instagram.com/reel/DgyZIqJMGir/",
+        "reach": 0,
+        "saved": 0,
+        "shares": 0,
+        "views": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      },
+      "facebook": {
+        "reacciones": 0,
+        "comentarios": 0,
+        "compartidos": 0,
+        "permalink": "/reel/2188484555103158/"
       }
     }
   }

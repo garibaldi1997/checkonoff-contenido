@@ -1,8 +1,8 @@
 # Aprendizajes automáticos
-_Actualizado: 10/12/2026 07:43 CDMX · 100 posts con más de 24 h (historias excluidas)._
+_Actualizado: 11/12/2026 00:50 CDMX · 101 posts con más de 24 h (historias excluidas)._
 
 ## Seguidores
-- **checkonoff** (2026-12-10): Instagram 2 (+2 desde 2026-10-15), Facebook 0 (+0)
+- **checkonoff** (2026-12-11): Instagram 2 (+2 desde 2026-10-15), Facebook 0 (+0)
 
 ## Mejores 3 (repetir el patrón: formato, tipo de gancho, hora)
 - **Tu cocinero se quedó 13 horas el sábado, y eso te puede salir caro. 👨‍🍳** · reel · viernes 18:00 · alcance 143, vistas 166, guardados 0, compartidos 0, comentarios 0
@@ -17,14 +17,14 @@ _Actualizado: 10/12/2026 07:43 CDMX · 100 posts con más de 24 h (historias exc
 ### Por formato
 | | posts | alcance prom. | puntaje prom. |
 |---|---|---|---|
-| reel | 42 | 22 | 0.3 |
+| reel | 43 | 22 | 0.3 |
 | carrusel | 41 | 5 | 0.4 |
 | imagen | 17 | 1 | 0.0 |
 
 ### Por horario
 | | posts | alcance prom. | puntaje prom. |
 |---|---|---|---|
-| tarde (16–19) | 43 | 21 | 0.3 |
+| tarde (16–19) | 44 | 21 | 0.3 |
 | mediodía (12–15) | 46 | 4 | 0.3 |
 | noche (20–5) | 3 | 2 | 1.3 |
 | mañana (6–11) | 8 | 1 | 0.0 |
@@ -34,7 +34,7 @@ _Actualizado: 10/12/2026 07:43 CDMX · 100 posts con más de 24 h (historias exc
 |---|---|---|---|
 | sábado | 8 | 18 | 0.1 |
 | viernes | 15 | 17 | 0.4 |
-| miércoles | 20 | 14 | 0.8 |
+| miércoles | 21 | 14 | 0.7 |
 | lunes | 13 | 12 | 0.1 |
 | martes | 16 | 7 | 0.3 |
 | jueves | 23 | 7 | 0.0 |
