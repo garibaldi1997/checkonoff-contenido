@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-11T13:40:36+00:00",
+  "actualizado": "2026-12-12T06:46:09+00:00",
   "publicaciones": {
     "2026-10-19-sabias-carga-prueba": {
       "tipo": "imagen",
@@ -61,10 +61,10 @@
         "like_count": 0,
         "media_product_type": "FEED",
         "permalink": "https://www.instagram.com/p/DefWoq4GAXB/",
-        "reach": 52,
+        "reach": 53,
         "saved": 0,
         "shares": 1,
-        "views": 67
+        "views": 70
       },
       "facebook": {
         "reacciones": 0,
@@ -2224,18 +2224,42 @@
         "like_count": 0,
         "media_product_type": "REELS",
         "permalink": "https://www.instagram.com/reel/DgyZIqJMGir/",
-        "reach": 0,
+        "reach": 1,
         "saved": 0,
         "shares": 0,
-        "views": 0,
-        "ig_reels_avg_watch_time": 0,
-        "ig_reels_video_view_total_time": 0
+        "views": 1,
+        "ig_reels_avg_watch_time": 465,
+        "ig_reels_video_view_total_time": 465
       },
       "facebook": {
         "reacciones": 0,
         "comentarios": 0,
         "compartidos": 0,
         "permalink": "/reel/2188484555103158/"
+      }
+    },
+    "2026-12-11-reel-checador-recibo": {
+      "tipo": "reel",
+      "fecha": "2026-12-11T18:00:00-06:00",
+      "tema": "Tu checador dice 12 horas. Tu recibo dice 8. ¿Quién tiene razón? 🤔",
+      "instagram": {
+        "id": "17889116472510912",
+        "comments_count": 0,
+        "like_count": 1,
+        "media_product_type": "REELS",
+        "permalink": "https://www.instagram.com/reel/Dg09_eORM6T/",
+        "reach": 82,
+        "saved": 1,
+        "shares": 0,
+        "views": 93,
+        "ig_reels_avg_watch_time": 11263,
+        "ig_reels_video_view_total_time": 923627
+      },
+      "facebook": {
+        "reacciones": 0,
+        "comentarios": 0,
+        "compartidos": 0,
+        "permalink": "/reel/3217402075132211/"
       }
     }
   }
