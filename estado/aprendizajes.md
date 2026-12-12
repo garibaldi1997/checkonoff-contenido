@@ -1,5 +1,5 @@
 # Aprendizajes automáticos
-_Actualizado: 12/12/2026 00:49 CDMX · 103 posts con más de 24 h (historias excluidas)._
+_Actualizado: 12/12/2026 07:43 CDMX · 103 posts con más de 24 h (historias excluidas)._
 
 ## Seguidores
 - **checkonoff** (2026-12-12): Instagram 2 (+2 desde 2026-10-15), Facebook 0 (+0)
