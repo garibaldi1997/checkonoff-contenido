@@ -401,3 +401,8 @@ Cada pieza lleva su propia escena en pantalla; los bucles van en texto grande y 
 | Mié 16 | vibrante | sello | Su turno es mixto de 7.5 horas. La ley dice que es nocturno. ¿Quién tiene razón? | hombre |
 | Jue 17 | papel | lista | Luis checó el 26 de diciembre. En nómina, estaba de vacaciones. ¿Quién tiene razón? | mujer |
 | Vie 18 | noche | palabra | Le pagaste las 13 horas completas. Aun así, incumples. ¿Cómo puede ser? | hombre |
+
+### Marca personal · semana 51 (13/12/2026)
+- Series fijas corregidas: cartel con marcatexto el miércoles 16 (fórmula completa: mirada de médico → escena → tres "Quizá…" → "Las empresas necesitan resultados, por supuesto. Pero…" con arts. 66 y 68 LFT → remate → pregunta) y nota a mano el viernes 18 ("Antes de vacaciones").
+- Se quitó el "adivina el dato" del miércoles porque repetía el tema del reel (turno mixto/nocturno) y del borrador de Innova-Tec del jueves.
+- Comparativa cartel vs. demás: la API no devuelve reacciones de LinkedIn personal; pedir capturas al dueño para medirlo. Semana 50 sin datos.

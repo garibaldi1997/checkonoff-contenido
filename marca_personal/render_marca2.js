@@ -529,7 +529,7 @@ P.humor_huella = `<div style="position:absolute;inset:0;background:#fff"></div>
  <div style="position:absolute;left:0;right:0;top:70px;text-align:center;font-size:430px;line-height:1">😐</div>
  <div style="position:absolute;left:40px;bottom:40px;font-size:58px;font-weight:800;color:#fff;-webkit-text-stroke:8px #0F1E36;paint-order:stroke fill">Jurídico en 2027:</div></div>
 ${firma(true)}`;
-// Viernes 18/12 · Cartel con marcatexto (arts. 66 y 68 LFT)
+// Miércoles 16/12 · Cartel con marcatexto (arts. 66 y 68 LFT)
 P.cartel_pagar = `<style>${NUN}</style><div style="position:absolute;inset:0;background:#FBF7EE"></div>
 <div style="position:absolute;left:50px;right:50px;top:170px;text-align:center;font-family:NU;font-weight:900;color:#111;letter-spacing:-.03em">
  <div style="font-size:66px;line-height:1.05;white-space:nowrap">Pagar las horas extra</div>
@@ -542,6 +542,24 @@ P.cartel_pagar = `<style>${NUN}</style><div style="position:absolute;inset:0;bac
 </div>
 ${rayas(14, 290, '#F06B7A', 0)}${rayas(976, 590, '#F06B7A', 180)}${rayas(14, 790, '#F5C518', 0)}${rayas(976, 960, '#F5C518', 180)}
 ${firma(true)}`;
+
+// Viernes 18/12 · Nota a mano: antes de vacaciones (reglas STPS del registro desde 01/01/2027)
+P.nota_vacaciones = `<style>${MANO}</style><div style="position:absolute;inset:0;background:#EFE9DD"></div>
+<div style="position:absolute;left:40px;top:50px;width:1040px;height:1300px;background:#FBF8F1;box-shadow:0 20px 60px rgba(60,40,10,.18);transform:rotate(-2.2deg);transform-origin:0 0">
+ <div style="position:absolute;left:60px;right:60px;top:70px;height:120px;border:2px solid #9a9488;display:flex">
+  <div style="width:220px;border-right:2px solid #9a9488;display:grid;place-items:center;font-size:30px;letter-spacing:.14em;color:#6d675c">ASUNTO:</div>
+  <div style="flex:1;display:flex;align-items:center;padding-left:34px;font-family:Mano;font-size:56px;color:#1d2433">${hl('ANTES DE VACACIONES')}</div></div>
+ <div style="position:absolute;left:60px;right:60px;top:190px;bottom:60px;border:2px solid #9a9488;border-top:0"></div>
+ <div style="position:absolute;left:100px;right:90px;top:240px;font-family:Mano;color:#1d2433;font-size:58px;line-height:1.28">
+  Antes de cerrar el año,<br>${hl('cuatro preguntas para el líder.', '#F7A1AC')}
+  <div style="margin-top:44px;font-size:48px;line-height:1.25">
+   <div>${flecha}${hl('¿Quién cubre el 24 y el 31?')}<div style="font-size:36px;margin:4px 0 22px 58px;color:#3a4152">Que nadie doble turno por cubrir.</div></div>
+   <div>${flecha}${hl('¿Ya saben qué días descansan?')}<div style="font-size:36px;margin:4px 0 22px 58px;color:#3a4152">Avísalo por escrito, no en el pasillo.</div></div>
+   <div>${flecha}${hl('¿Alguien no ha descansado?')}<div style="font-size:36px;margin:4px 0 22px 58px;color:#3a4152">Descansar también es prevención.</div></div>
+   <div>${flecha}${hl('¿Tu registro llega listo a enero?')}<div style="font-size:36px;margin:4px 0 0 58px;color:#3a4152">Las reglas de la STPS aplican desde el 1/01/2027.</div></div>
+  </div></div>
+ <div style="position:absolute;right:110px;bottom:110px;font-family:Mano;font-size:46px;color:#1d2433;padding:14px 34px;border:3px solid #F06B7A;border-radius:50%;transform:rotate(-6deg)">Dr. Garibaldi Corona</div>
+</div>`;
 
 (async () => {
   const OUT = path.join(D, 'out2'); fs.mkdirSync(OUT, { recursive: true });
