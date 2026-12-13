@@ -1,0 +1,120 @@
+{
+ "voz": "voz/s51-mar-falta",
+ "salida": "contenido/checkonoff/2026-12-15-reel-falta-sin-checar",
+ "estilo": "claro",
+ "claves": [
+  "falta",
+  "registros",
+  "justificación"
+ ],
+ "escenas": [
+  {
+   "fx": "numero",
+   "w": "el",
+   "antes": "El sistema dice",
+   "valor": "Falta",
+   "despues": "su jefe dice que sí vino 🤔",
+   "y": 620,
+   "size": 230
+  },
+  {
+   "fx": "palabra",
+   "w": "quién",
+   "texto": "¿Quién tiene<br>razón?"
+  },
+  {
+   "fx": "chat",
+   "w": "mira",
+   "nombre": "Jefe de tienda",
+   "avatar": "🏪",
+   "msgs": [
+    [
+     "el",
+     "Pedro sí vino el lunes, abrió la tienda conmigo",
+     "9:05 a. m."
+    ],
+    [
+     "yo",
+     "En el sistema no tiene ninguna checada 😬",
+     "9:07 a. m."
+    ]
+   ]
+  },
+  {
+   "fx": "numero",
+   "w": "cero",
+   "antes": "Registros",
+   "valor": "0",
+   "despues": "pero 8 horas trabajadas",
+   "y": 620,
+   "size": 300
+  },
+  {
+   "fx": "palabra",
+   "w": "descuenta",
+   "texto": "¿Se le<br>descuenta<br>el día?",
+   "size": 140
+  },
+  {
+   "fx": "sello",
+   "w": "evidencia",
+   "texto": "Con evidencia, no",
+   "size": 84
+  },
+  {
+   "fx": "palabra",
+   "w": "alertas",
+   "texto": "Pagar sin registro<br>también es alerta ⚠️",
+   "size": 96
+  },
+  {
+   "fx": "palabra",
+   "w": "entonces",
+   "texto": "¿Entonces<br>qué hacer?"
+  },
+  {
+   "fx": "nota",
+   "w": "primero",
+   "titulo": "Justificación de incidencia",
+   "ts": 56,
+   "size": 84,
+   "lineas": [
+    "Olvidó checar",
+    "Firma: Pedro",
+    "Firma: su jefe"
+   ],
+   "marca": [
+    0
+   ]
+  },
+  {
+   "fx": "lista",
+   "w": "reglamento",
+   "items": [
+    [
+     "Reglamento interior",
+     "✓"
+    ],
+    [
+     "Aviso a RRHH en 30 min",
+     "✓"
+    ]
+   ],
+   "size": 60
+  },
+  {
+   "fx": "palabra",
+   "w": "checkonoff",
+   "texto": "Ves el mismo día<br>quién no checó",
+   "sub": "Con CheckONOFF",
+   "size": 110
+  },
+  {
+   "fx": "cierre",
+   "w": "escríbenos",
+   "cta": "GUÍA",
+   "ctaVerbo": "Escríbenos",
+   "linea": "al WhatsApp +52 440 180 2213"
+  }
+ ]
+}

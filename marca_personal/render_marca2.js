@@ -495,6 +495,54 @@ P.nota_quincena = `<style>${MANO}</style><div style="position:absolute;inset:0;b
  <div style="position:absolute;right:110px;bottom:110px;font-family:Mano;font-size:46px;color:#1d2433;padding:14px 34px;border:3px solid #F06B7A;border-radius:50%;transform:rotate(-6deg)">Dr. Garibaldi Corona</div>
 </div>`;
 
+// ---------- Semana 51 ----------
+// Lunes 14/12 · Mito sin foto (art. 132 fr. XXXIV LFT; casos difíciles del registro)
+P.mito_directivo = `<div style="position:absolute;inset:0;background:${K.bg}"></div>
+<div style="position:absolute;left:60px;top:60px;background:${K.r};color:#fff;font-weight:800;font-size:26px;letter-spacing:.1em;padding:10px 20px;border-radius:12px">MITO DE RRHH</div>
+<div class="up" style="position:absolute;left:60px;right:60px;top:170px;font-size:72px;text-decoration:line-through;text-decoration-color:${K.r}cc;text-decoration-thickness:5px;color:#C9D3E2">“Los gerentes no tienen que checar”</div>
+<div style="position:absolute;left:60px;top:500px;background:${K.t};color:${K.bg};font-weight:800;font-size:26px;letter-spacing:.1em;padding:10px 20px;border-radius:12px">LO QUE CONVIENE SABER</div>
+<div style="position:absolute;left:60px;right:60px;top:580px;display:flex;flex-direction:column;gap:26px">${[['📋', 'Registro de la jornada de cada trabajador', 'art. 132 fr. XXXIV LFT, reglas desde 01/01/2027'], ['👔', 'Con contrato laboral y horario', 'lo más prudente es que también registre'], ['⚖️', 'Sin registro, la empresa pierde su prueba', 'en una demanda por horas extra o despido'], ['👀', 'El equipo lo nota', '“si el jefe no checa, ¿por qué yo sí?”']].map(([e, t, d]) => `<div style="display:flex;gap:22px;align-items:center"><div style="width:84px;height:84px;border-radius:24px;background:${K.bg2};display:grid;place-items:center;font-size:44px;flex:none">${e}</div><div><div style="font-size:36px;font-weight:800">${t}</div><div style="font-size:26px;color:${K.s}">${d}</div></div></div>`).join('')}</div>
+${firma()}`;
+// Martes 15/12 · Comparativa: cuando alguien olvida checar
+const malo51 = [['❌', 'Marcar falta automática', 'aunque haya prueba de que vino'], ['✍️', 'Llenarlo a mano después', 'sin firma ni respaldo'], ['🤷', 'Pagar “por si acaso”', 'días sin registro = alerta'], ['🔁', 'Dejarlo pasar cada semana', 'sin regla en el reglamento']];
+const bueno51 = [['⏰', 'Aviso a RRHH en 30 min', 'regla clara en el reglamento interior'], ['🖊️', 'Justificación de incidencia', 'firmada por la persona y su jefe'], ['📂', 'Evidencia guardada', 'junto al registro de ese día'], ['📈', 'Reincidencia con consecuencia', 'prevista en el reglamento']];
+P.info_olvido = `<div class="up" style="position:absolute;left:60px;right:60px;top:60px;font-size:58px;text-align:center">Olvidó checar:<br><span class="or" style="font-size:80px">¿y ahora qué?</span></div>
+<div style="position:absolute;left:60px;right:60px;top:330px;text-align:center;font-size:30px;color:${K.s};line-height:1.35">Si hay evidencia de que sí trabajó, no se descuenta.<br>Pero tampoco se paga sin dejar constancia.</div>
+<div style="position:absolute;left:180px;right:180px;top:440px;height:3px;background:${K.o}"></div>
+<div class="up" style="position:absolute;left:60px;top:480px;font-size:30px"><span class="rd">✕ Lo que complica</span></div>
+<div class="up" style="position:absolute;left:570px;top:480px;font-size:30px"><span class="ac">✓ Lo que protege</span></div>
+${col(malo51, K.r, 60)}${col(bueno51, K.t, 570)}
+<div style="position:absolute;left:540px;top:490px;width:2px;height:640px;background:rgba(255,255,255,.15)"></div>
+${firma()}`;
+// Miércoles 16/12 · Adivina el dato (arts. 60 y 61 LFT)
+P.dato_jornada = `<div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 55% at 50% 0%,#1d3a66,${K.bg})"></div>
+<div style="position:absolute;left:60px;top:60px;background:${K.o};color:${K.bg};font-weight:800;font-size:26px;letter-spacing:.1em;padding:10px 20px;border-radius:12px">ADIVINA EL DATO</div>
+<div class="up" style="position:absolute;left:60px;right:60px;top:170px;font-size:66px">Turno de <span class="or" style="white-space:nowrap">4:00 p. m.</span> a <span class="or" style="white-space:nowrap">11:30 p. m.</span><br>¿Qué jornada es?</div>
+${opc('A', 'Diurna', 60)}${opc('B', 'Mixta', 390)}${opc('C', 'Nocturna', 720)}
+<div style="position:absolute;left:60px;right:60px;top:1080px;text-align:center;font-size:34px;font-weight:700;color:${K.t}">Responde con A, B o C 👇 · la respuesta va al final del post</div>
+${firma()}`;
+// Jueves 17/12 · Jueves de realidad con humor (aviso de privacidad del checador)
+P.humor_huella = `<div style="position:absolute;inset:0;background:#fff"></div>
+<div style="position:absolute;left:60px;right:60px;top:60px;color:#0F1E36;font-size:42px;font-weight:600;line-height:1.38">
+— Sistemas: Ya pusimos checador con huella.<br>— Jurídico: ¿Y el aviso de privacidad?<br>— Sistemas: ¿El qué?<br>— Jurídico: …</div>
+<div style="position:absolute;left:60px;right:60px;top:440px;bottom:150px;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#FFE9A8,#F5B841)">
+ <div style="position:absolute;left:0;right:0;top:70px;text-align:center;font-size:430px;line-height:1">😐</div>
+ <div style="position:absolute;left:40px;bottom:40px;font-size:58px;font-weight:800;color:#fff;-webkit-text-stroke:8px #0F1E36;paint-order:stroke fill">Jurídico en 2027:</div></div>
+${firma(true)}`;
+// Viernes 18/12 · Cartel con marcatexto (arts. 66 y 68 LFT)
+P.cartel_pagar = `<style>${NUN}</style><div style="position:absolute;inset:0;background:#FBF7EE"></div>
+<div style="position:absolute;left:50px;right:50px;top:170px;text-align:center;font-family:NU;font-weight:900;color:#111;letter-spacing:-.03em">
+ <div style="font-size:66px;line-height:1.05;white-space:nowrap">Pagar las horas extra</div>
+ <div style="font-size:84px;line-height:1.15;margin-top:6px;white-space:nowrap">${mk('no corrige el exceso.')}</div>
+ <div style="font-size:58px;line-height:1.3;margin-top:26px;white-space:nowrap">Solo lo deja</div>
+ <div style="font-size:58px;line-height:1.3;white-space:nowrap">${mk('por escrito.', '#F7A1AC')}</div>
+ <div style="font-family:IT;font-weight:500;font-size:42px;letter-spacing:-.01em;line-height:1.25;color:#2b2b2b;margin-top:56px">Máximo 4 horas extra al día.<br>Jornada + extra: máximo 12 horas.${subr(520)}</div>
+ <div style="margin-top:84px;display:inline-block;background:#FFE36E;border-radius:70px;padding:8px 50px;white-space:nowrap;font-size:66px">Planear el turno</div>
+ <div style="font-size:48px;line-height:1.15;margin-top:24px">cuesta menos que corregirlo.${subr(420)}</div>
+</div>
+${rayas(14, 290, '#F06B7A', 0)}${rayas(976, 590, '#F06B7A', 180)}${rayas(14, 790, '#F5C518', 0)}${rayas(976, 960, '#F5C518', 180)}
+${firma(true)}`;
+
 (async () => {
   const OUT = path.join(D, 'out2'); fs.mkdirSync(OUT, { recursive: true });
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 1080, height: 1350 } });

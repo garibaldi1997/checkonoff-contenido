@@ -1,0 +1,109 @@
+{
+ "voz": "voz/s51-mie-mixto",
+ "salida": "contenido/checkonoff/2026-12-16-reel-turno-mixto-nocturno",
+ "estilo": "vibrante",
+ "claves": [
+  "nocturna",
+  "mixta",
+  "extra"
+ ],
+ "escenas": [
+  {
+   "fx": "numero",
+   "w": "su",
+   "antes": "Turno mixto de",
+   "valor": "7.5 h",
+   "despues": "la ley dice: nocturno 🤔",
+   "y": 620,
+   "size": 250
+  },
+  {
+   "fx": "palabra",
+   "w": "quién",
+   "texto": "¿Quién tiene<br>razón?"
+  },
+  {
+   "fx": "palabra",
+   "w": "mira",
+   "texto": "Mira este<br>turno 🍽️"
+  },
+  {
+   "fx": "numero",
+   "w": "entrada",
+   "antes": "Entra 4:00 p. m. · sale",
+   "valor": "11:30",
+   "despues": "de la noche 🌙",
+   "y": 620,
+   "size": 250
+  },
+  {
+   "fx": "numero",
+   "w": "siete",
+   "n": 1,
+   "antes": "En total",
+   "valor": "7.5 h",
+   "despues": "de 4 p. m. a 11:30 p. m.",
+   "y": 620,
+   "size": 260
+  },
+  {
+   "fx": "palabra",
+   "w": "parece",
+   "texto": "¿Jornada<br>mixta?",
+   "size": 160
+  },
+  {
+   "fx": "palabra",
+   "w": "dice",
+   "texto": "¿Y qué dice<br>la ley?",
+   "n": 1
+  },
+  {
+   "fx": "numero",
+   "w": "nocturna",
+   "antes": "Jornada nocturna",
+   "valor": "20 a 6",
+   "despues": "de 8 p. m. a 6 a. m. (art. 60)",
+   "y": 620,
+   "size": 220
+  },
+  {
+   "fx": "numero",
+   "w": "aquí",
+   "antes": "Horas nocturnas",
+   "valor": "3.5 h",
+   "despues": "de 20:00 a 23:30",
+   "y": 620,
+   "size": 260
+  },
+  {
+   "fx": "sello",
+   "w": "considera",
+   "texto": "Nocturna",
+   "size": 130
+  },
+  {
+   "fx": "numero",
+   "w": "máximo",
+   "antes": "Máximo nocturno",
+   "valor": "7 h",
+   "despues": "sobra ½ h extra diaria",
+   "y": 620,
+   "size": 260
+  },
+  {
+   "fx": "palabra",
+   "w": "checkonoff",
+   "texto": "Ves el tipo de jornada<br>de cada persona",
+   "sub": "Con CheckONOFF",
+   "size": 90
+  },
+  {
+   "fx": "cierre",
+   "w": "escríbenos",
+   "cta": "GUÍA",
+   "ctaVerbo": "Escríbenos",
+   "linea": "al WhatsApp +52 440 180 2213"
+  }
+ ]
+}

@@ -385,3 +385,19 @@ Cada pieza lleva su propia escena en pantalla; los bucles van en texto grande y 
 | Mié 9 | vibrante | número + nota + lista | 13 h en el turno de la posada; la ley ya no deja pasar de 12 | hombre |
 | Jue 10 | papel | número + lista | $2,250 antes; hoy el máximo legal es $1,875 | mujer |
 | Vie 11 | noche | número + nota + palabra | Tu checador dice 12 h, tu recibo dice 8 | hombre |
+
+## Aprendizajes semana 50 (07–11/12/2026)
+1. **La voz de hombre ganó con claridad**: los 3 reels con voz de hombre alcanzaron 4, 23 y 103 personas; los 2 con voz de mujer, 1 y 1 (retención 0.5–0.7 s). La semana 51 sigue alternando, pero los reels de voz de mujer llevan el gancho más fuerte de la semana y una cifra en el cuadro 1.
+2. **Formato ganador: “dos números que no cuadran + pregunta”** (“Tu checador dice 12 h. Tu recibo dice 8.”): 103 de alcance, 117 vistas, 11.3 s de retención y el primer guardado. Semana 51: los 5 ganchos usan este molde (horario 8 h / checador 9 h, falta / sí vino, mixto / nocturno, checó / vacaciones, 13 h pagadas / incumple).
+3. **≤ 45 s se mantiene**: los 5 reels de la semana 50 midieron 42–44 s.
+4. **Carruseles solo en Facebook y LinkedIn: 0 reacciones** en los dos. Falta la respuesta del dueño sobre subirlos también a Instagram.
+5. **Seguidores sin cambio** (IG 2, FB 0): el alcance viene de reels mostrados a no seguidores.
+
+### Plan semana 51 (14–18/12/2026)
+| Día | Estilo | Formato | Gancho | Voz |
+|---|---|---|---|---|
+| Lun 14 | linea | número | Tu horario dice 8 horas. Tu checador dice 9. ¿Quién tiene razón? | hombre |
+| Mar 15 | claro | chat | El sistema dice falta. Su jefe dice que sí vino. ¿Quién tiene razón? | mujer |
+| Mié 16 | vibrante | sello | Su turno es mixto de 7.5 horas. La ley dice que es nocturno. ¿Quién tiene razón? | hombre |
+| Jue 17 | papel | lista | Luis checó el 26 de diciembre. En nómina, estaba de vacaciones. ¿Quién tiene razón? | mujer |
+| Vie 18 | noche | palabra | Le pagaste las 13 horas completas. Aun así, incumples. ¿Cómo puede ser? | hombre |

@@ -1,0 +1,116 @@
+{
+ "voz": "voz/s51-vie-13h",
+ "salida": "contenido/checkonoff/2026-12-18-reel-13-horas-pagadas",
+ "estilo": "noche",
+ "claves": [
+  "horas",
+  "pagar",
+  "exceso"
+ ],
+ "escenas": [
+  {
+   "fx": "numero",
+   "w": "le",
+   "antes": "Le pagaste las",
+   "valor": "13 h",
+   "despues": "y aun así incumples 🤔",
+   "y": 620,
+   "size": 280
+  },
+  {
+   "fx": "palabra",
+   "w": "cómo",
+   "texto": "¿Cómo puede<br>ser?"
+  },
+  {
+   "fx": "palabra",
+   "w": "navidad",
+   "texto": "La semana antes<br>de Navidad 🎄",
+   "size": 120
+  },
+  {
+   "fx": "nota",
+   "w": "entrada",
+   "titulo": "Checadas · viernes",
+   "size": 96,
+   "lineas": [
+    "Entrada 8:00",
+    "Salida 21:00",
+    "13 horas"
+   ],
+   "marca": [
+    2
+   ]
+  },
+  {
+   "fx": "lista",
+   "w": "pagadas",
+   "items": [
+    [
+     "Dobles pagadas",
+     "✓"
+    ],
+    [
+     "Triples pagadas",
+     "✓"
+    ]
+   ],
+   "size": 64
+  },
+  {
+   "fx": "palabra",
+   "w": "dónde",
+   "texto": "¿Dónde está<br>el problema?",
+   "size": 150
+  },
+  {
+   "fx": "palabra",
+   "w": "mayo",
+   "texto": "Desde<br>mayo 📅",
+   "size": 170
+  },
+  {
+   "fx": "numero",
+   "w": "doce",
+   "antes": "Jornada + extra, máximo",
+   "valor": "12 h",
+   "despues": "en un día (art. 68 LFT)",
+   "y": 620,
+   "size": 260
+  },
+  {
+   "fx": "numero",
+   "w": "cuatro",
+   "antes": "Horas extra, máximo",
+   "valor": "4 h",
+   "despues": "al día (art. 66 LFT)",
+   "y": 620,
+   "size": 260
+  },
+  {
+   "fx": "palabra",
+   "w": "aquí",
+   "texto": "Aquí son<br>5 😬"
+  },
+  {
+   "fx": "palabra",
+   "w": "corrige",
+   "texto": "Pagar no<br>corrige<br>el exceso",
+   "size": 150
+  },
+  {
+   "fx": "palabra",
+   "w": "checkonoff",
+   "texto": "Ves quién va a pasar<br>de 12 h, antes",
+   "sub": "Con CheckONOFF",
+   "size": 100
+  },
+  {
+   "fx": "cierre",
+   "w": "escríbenos",
+   "cta": "GUÍA",
+   "ctaVerbo": "Escríbenos",
+   "linea": "al WhatsApp +52 440 180 2213"
+  }
+ ]
+}

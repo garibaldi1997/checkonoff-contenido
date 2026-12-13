@@ -145,10 +145,43 @@ ${[[2026,48,45,42,[]],[2027,46,45,42,[1]],[2028,44,44,42,[1,2]],[2029,42,42,42,[
 <div style="display:flex;align-items:center;gap:16px"><div style="background:#fff;border-radius:16px;padding:6px"><img src="${U('innovatec/logo.png')}" style="height:64px;display:block"></div><div class="h" style="font-size:38px">INNOVA-TEC <span style="color:${AM}">MÉXICO</span><div style="font-family:IT;font-weight:500;font-size:17px;opacity:.8;margin-top:4px;letter-spacing:0">Innova-Tec Industrial y Comercial de México, S.A. de C.V.</div></div></div>
 <div style="font-size:20px;font-weight:600;opacity:.9;text-align:right">Fuente: DOF 01/05/2026<br>arts. 59, 60 y 61 LFT</div></div></div></body></html>`;
 
+// ---------- Semana 51 ----------
+const chats51 = [['Pastelería Centro','¿Todavía reciben pedidos para el 24?','IA','#3981C3'],['Taller Norte','¿Abren el 26 de diciembre?','IA','#3981C3'],['Cliente nuevo','Quiero una cotización grande','Persona','#EC6544'],['Hotel Plaza','¿Hay habitaciones para el 31?','IA','#3981C3'],['Pedido #522','¿Ya salió mi pedido?','IA','#3981C3']];
+S['w51a'] = () => head(1080,1350,GR) + `
+<div style="position:absolute;left:80px;top:150px;width:470px">
+<div class="h" style="font-size:80px;color:${NV}">Tu equipo se va de vacaciones. <span style="color:${AM}">Tu WhatsApp, no.</span></div>
+<div class="h" style="font-size:38px;margin-top:30px;line-height:1.18">Dieloxia contesta tu WhatsApp en segundos, de día y de noche.</div>
+<div style="font-size:28px;line-height:1.4;margin-top:26px;color:#3a4160">Cuando un cliente necesita a una persona, te avisa y alguien de tu equipo toma la conversación.</div>
+<div style="margin-top:34px;display:inline-block;background:${AZ};color:#fff;font-weight:800;font-size:28px;padding:14px 26px;border-radius:14px">Dieloxia</div></div>
+<div style="position:absolute;right:70px;top:150px"><div class="tel"><div class="pant"><div class="bar" style="background:#075E54">Chats · 24 de diciembre</div>
+<div style="padding:8px 20px">${chats51.map(([n,m,q,c])=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid #eee"><div style="display:flex;gap:12px;align-items:center"><div style="width:44px;height:44px;border-radius:50%;background:#E6EEF6;display:grid;place-items:center;font-weight:800;color:${NV}">${n[0]}</div><div><div style="font-weight:800;font-size:18px">${n}</div><div style="font-size:15px;color:#666;max-width:220px">${m}</div></div></div><div style="font-size:14px;font-weight:800;color:#fff;background:${c};border-radius:20px;padding:6px 12px">${q}</div></div>`).join('')}
+<div style="margin-top:20px;background:#F3F6FA;border-radius:16px;padding:16px;font-size:18px"><div style="display:flex;justify-content:space-between"><span>Respondidos por IA</span><b>4</b></div><div style="display:flex;justify-content:space-between;margin-top:6px"><span>Pasados a tu equipo</span><b style="color:${AM}">1</b></div></div></div></div></div></div>
+<div style="position:absolute;left:80px;right:80px;bottom:190px;font-size:26px;color:#3a4160">Escríbenos al WhatsApp <b style="color:${NV}">+52 33 3021 3199</b></div>` + marca + `</body></html>`;
+const turno = (n,h,noc,tipo,max,on) => `<div style="display:grid;grid-template-columns:1.2fr 1.3fr 1fr 1.2fr;gap:8px;align-items:center;border-top:1px solid rgba(255,255,255,.15);padding:18px 0;font-size:26px"><div style="font-weight:800">${n}</div><div>${h}</div><div style="text-align:center">${noc}</div><div style="text-align:center;font-weight:800;${on?`background:${AM};border-radius:10px;padding:8px 0`:''}">${tipo}<div style="font-size:18px;font-weight:600;opacity:.9">máx. ${max}</div></div></div>`;
+S['w51b'] = () => head(1080,1920,NV) + `
+<div style="position:absolute;inset:0;padding:70px;color:#fff">
+<div style="display:inline-block;background:${AM};color:#fff;font-weight:800;font-size:24px;letter-spacing:.08em;padding:10px 22px;border-radius:30px">GUÍA PRÁCTICA · TIPOS DE JORNADA</div>
+<div class="h" style="font-size:80px;margin-top:30px">¿Tu turno es <span style="color:${AM}">mixto o nocturno?</span></div>
+<div style="font-size:28px;line-height:1.4;margin-top:22px;opacity:.95">De eso depende cuántas horas ordinarias caben en el día, y desde cuándo hay horas extra.</div>
+<div style="font-weight:800;font-size:34px;margin:40px 0 20px;text-align:center">Lo que dice la ley:</div>
+${punto(1,'Diurna: de 6:00 a 20:00','Máximo 8 horas al día (arts. 60 y 61).')}
+${punto(2,'Nocturna: de 20:00 a 6:00','Máximo 7 horas al día.')}
+${punto(3,'Mixta: abarca las dos','Con menos de 3.5 h nocturnas; si son 3.5 h o más, ya es nocturna. Máximo 7.5 h.')}
+<div class="h" style="font-size:44px;margin:30px 0 18px;color:${AM}">Tres turnos de ejemplo</div>
+<div style="background:rgba(57,129,195,.25);border-radius:22px;padding:14px 22px">
+<div style="display:grid;grid-template-columns:1.2fr 1.3fr 1fr 1.2fr;gap:8px;font-size:22px;font-weight:700;opacity:.8;padding:10px 0"><span>Turno</span><span>Horario</span><span style="text-align:center">Horas noct.</span><span style="text-align:center">Jornada</span></div>
+${turno('Mañana','7:00 – 15:00','0 h','Diurna','8 h',false)}
+${turno('Tarde','14:00 – 21:30','1.5 h','Mixta','7.5 h',false)}
+${turno('Tarde-noche','16:00 – 23:30','3.5 h','Nocturna','7 h',true)}</div>
+<div style="font-size:24px;line-height:1.4;margin-top:18px;opacity:.95"><b style="color:${AM}">En naranja:</b> parece mixto, pero con 3.5 h nocturnas es nocturno. Sus 7.5 h ya traen media hora extra cada día.</div>
+<div style="position:absolute;left:70px;right:70px;bottom:60px;border-top:2px solid rgba(255,255,255,.35);padding-top:24px;display:flex;justify-content:space-between;align-items:flex-end">
+<div style="display:flex;align-items:center;gap:16px"><div style="background:#fff;border-radius:16px;padding:6px"><img src="${U('innovatec/logo.png')}" style="height:64px;display:block"></div><div class="h" style="font-size:38px">INNOVA-TEC <span style="color:${AM}">MÉXICO</span><div style="font-family:IT;font-weight:600;font-size:20px;margin-top:6px;opacity:.9">WhatsApp +52 33 3021 3199</div></div></div>
+<div style="font-size:20px;font-weight:600;opacity:.9;text-align:right">Fuente: DOF 01/05/2026<br>arts. 60 y 61 LFT</div></div></div></body></html>`;
+
 (async () => {
   const b = await chromium.launch(); const dir = path.join(R,'innovatec','out2'); fs.mkdirSync(dir,{recursive:true});
   for (const k of (process.argv[2]?process.argv.slice(2):Object.keys(S))) {
-    const h = (k==='info'||k==='w47b'||k==='w49b')?1920:1350; const pg = await b.newPage({viewport:{width:1080,height:h}});
+    const h = (k==='info'||k==='w47b'||k==='w49b'||k==='w51b')?1920:1350; const pg = await b.newPage({viewport:{width:1080,height:h}});
     const f=path.join(dir,k+'.html'); fs.writeFileSync(f,S[k]()); await pg.goto('file://'+f,{waitUntil:'load'}); await pg.evaluate(()=>document.fonts.ready); await pg.waitForTimeout(400);
     await pg.screenshot({path:path.join(dir,k+'.jpg'),type:'jpeg',quality:92}); await pg.close(); console.log('ok',k);
   }

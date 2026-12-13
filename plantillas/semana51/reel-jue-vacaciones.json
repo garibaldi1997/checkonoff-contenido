@@ -1,0 +1,114 @@
+{
+ "voz": "voz/s51-jue-vacaciones",
+ "salida": "contenido/checkonoff/2026-12-17-reel-checo-en-vacaciones",
+ "estilo": "papel",
+ "claves": [
+  "vacaciones",
+  "registro",
+  "checadas"
+ ],
+ "escenas": [
+  {
+   "fx": "numero",
+   "w": "luis",
+   "antes": "Luis checó el",
+   "valor": "26 dic",
+   "despues": "en nómina: vacaciones 🏖️",
+   "y": 620,
+   "size": 220
+  },
+  {
+   "fx": "palabra",
+   "w": "quién",
+   "texto": "¿Quién tiene<br>razón?"
+  },
+  {
+   "fx": "palabra",
+   "w": "pasa",
+   "texto": "Pasa mucho<br>en diciembre 🎄",
+   "size": 140
+  },
+  {
+   "fx": "nota",
+   "w": "alguien",
+   "titulo": "¿Qué pasó?",
+   "lineas": [
+    "Alguien checó por él",
+    "O el registro quedó mal"
+   ],
+   "marca": [
+    0
+   ],
+   "size": 84
+  },
+  {
+   "fx": "palabra",
+   "w": "enero",
+   "texto": "Y en enero…<br>nadie sabe 🤷",
+   "size": 140
+  },
+  {
+   "fx": "palabra",
+   "w": "importa",
+   "texto": "¿Por qué<br>importa?"
+  },
+  {
+   "fx": "nota",
+   "w": "coincidir",
+   "titulo": "Tienen que coincidir",
+   "lineas": [
+    "Registro de jornada",
+    "Recibo de nómina"
+   ],
+   "marca": [
+    1
+   ],
+   "size": 84
+  },
+  {
+   "fx": "sello",
+   "w": "checadas",
+   "texto": "0 checadas",
+   "size": 120
+  },
+  {
+   "fx": "palabra",
+   "w": "trabajó",
+   "texto": "Si trabajó,<br>no fue<br>vacación",
+   "size": 140
+  },
+  {
+   "fx": "lista",
+   "w": "revisa",
+   "items": [
+    [
+     "Quién sale",
+     "✓"
+    ],
+    [
+     "Qué días",
+     "✓"
+    ],
+    [
+     "Quién cubre",
+     "✓"
+    ]
+   ],
+   "size": 64
+  },
+  {
+   "fx": "palabra",
+   "w": "checkonoff",
+   "texto": "Vacaciones<br>aprobadas en la app",
+   "sub": "Con CheckONOFF",
+   "size": 110
+  },
+  {
+   "fx": "cierre",
+   "w": "escríbenos",
+   "cta": "GUÍA",
+   "ctaVerbo": "Escríbenos",
+   "linea": "al WhatsApp +52 440 180 2213"
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "voz": "voz/s51-lun-comida",
+ "salida": "contenido/checkonoff/2026-12-14-reel-hora-de-comida",
+ "estilo": "linea",
+ "etiqueta": "HORA DE COMIDA",
+ "claves": [
+  "comida",
+  "efectivo",
+  "extra"
+ ],
+ "escenas": [
+  {
+   "fx": "numero",
+   "w": "tu",
+   "antes": "Tu horario dice",
+   "valor": "8 h",
+   "despues": "tu checador dice 9 🤔",
+   "y": 620,
+   "size": 280
+  },
+  {
+   "fx": "palabra",
+   "w": "quién",
+   "texto": "¿Quién tiene<br>razón?"
+  },
+  {
+   "fx": "palabra",
+   "w": "restaurantes",
+   "texto": "En restaurantes<br>y en obra",
+   "size": 120
+  },
+  {
+   "fx": "nota",
+   "w": "entran",
+   "titulo": "Horario",
+   "size": 96,
+   "lineas": [
+    "Entrada 8:00",
+    "Comida: 1 h",
+    "Salida 17:00"
+   ],
+   "marca": [
+    1
+   ]
+  },
+  {
+   "fx": "lista",
+   "w": "si",
+   "items": [
+    [
+     "8 h de trabajo",
+     "✓"
+    ],
+    [
+     "1 h fuera de la jornada",
+     "✓"
+    ]
+   ],
+   "size": 58
+  },
+  {
+   "fx": "palabra",
+   "w": "pero",
+   "texto": "¿Y si no<br>pueden salir?",
+   "size": 130
+  },
+  {
+   "fx": "sello",
+   "w": "comen",
+   "texto": "Cuenta como trabajo",
+   "size": 76
+  },
+  {
+   "fx": "palabra",
+   "w": "efectivo",
+   "texto": "Tiempo<br>efectivo ⏱️",
+   "size": 150
+  },
+  {
+   "fx": "palabra",
+   "w": "cambia",
+   "texto": "Y eso lo<br>cambia todo",
+   "size": 150
+  },
+  {
+   "fx": "numero",
+   "w": "nueve",
+   "antes": "Son",
+   "valor": "9 h",
+   "despues": "de trabajo: 1 es extra",
+   "y": 620,
+   "size": 260,
+   "n": 1
+  },
+  {
+   "fx": "nota",
+   "w": "artículo",
+   "titulo": "Art. 64 LFT",
+   "size": 70,
+   "lineas": [
+    "Si no puede salir a comer,",
+    "es tiempo efectivo"
+   ],
+   "marca": [
+    1
+   ]
+  },
+  {
+   "fx": "palabra",
+   "w": "checkonoff",
+   "texto": "Ves si salieron a comer,<br>día por día",
+   "sub": "Con CheckONOFF",
+   "size": 90
+  },
+  {
+   "fx": "cierre",
+   "w": "escríbenos",
+   "cta": "GUÍA",
+   "ctaVerbo": "Escríbenos",
+   "linea": "al WhatsApp +52 440 180 2213"
+  }
+ ]
+}
