@@ -1,5 +1,5 @@
 # Aprendizajes automáticos
-_Actualizado: 12/12/2026 07:43 CDMX · 103 posts con más de 24 h (historias excluidas)._
+_Actualizado: 12/12/2026 23:25 CDMX · 104 posts con más de 24 h (historias excluidas)._
 
 ## Seguidores
 - **checkonoff** (2026-12-12): Instagram 2 (+2 desde 2026-10-15), Facebook 0 (+0)
@@ -17,14 +17,14 @@ _Actualizado: 12/12/2026 07:43 CDMX · 103 posts con más de 24 h (historias exc
 ### Por formato
 | | posts | alcance prom. | puntaje prom. |
 |---|---|---|---|
-| reel | 44 | 21 | 0.3 |
+| reel | 45 | 23 | 0.4 |
 | carrusel | 42 | 5 | 0.4 |
 | imagen | 17 | 1 | 0.0 |
 
 ### Por horario
 | | posts | alcance prom. | puntaje prom. |
 |---|---|---|---|
-| tarde (16–19) | 45 | 21 | 0.3 |
+| tarde (16–19) | 46 | 23 | 0.4 |
 | mediodía (12–15) | 47 | 4 | 0.3 |
 | noche (20–5) | 3 | 2 | 1.3 |
 | mañana (6–11) | 8 | 1 | 0.0 |
@@ -32,8 +32,8 @@ _Actualizado: 12/12/2026 07:43 CDMX · 103 posts con más de 24 h (historias exc
 ### Por día
 | | posts | alcance prom. | puntaje prom. |
 |---|---|---|---|
+| viernes | 16 | 23 | 0.7 |
 | sábado | 8 | 18 | 0.1 |
-| viernes | 15 | 17 | 0.4 |
 | miércoles | 21 | 14 | 0.7 |
 | lunes | 13 | 12 | 0.1 |
 | martes | 16 | 7 | 0.3 |
