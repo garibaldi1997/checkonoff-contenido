@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-14T13:40:31+00:00",
+  "actualizado": "2026-12-15T10:58:58+00:00",
   "publicaciones": {
     "2026-10-19-sabias-carga-prueba": {
       "tipo": "imagen",
@@ -2260,6 +2260,30 @@
         "comentarios": 0,
         "compartidos": 0,
         "permalink": "/reel/3217402075132211/"
+      }
+    },
+    "2026-12-14-reel-hora-de-comida": {
+      "tipo": "reel",
+      "fecha": "2026-12-14T18:00:00-06:00",
+      "tema": "Tu horario dice 8 horas. Tu checador dice 9. ¿Quién tiene razón? 🤔",
+      "instagram": {
+        "id": "18111609209640857",
+        "comments_count": 0,
+        "like_count": 0,
+        "media_product_type": "REELS",
+        "permalink": "https://www.instagram.com/reel/Dg8sRxxR2Uo/",
+        "reach": 11,
+        "saved": 0,
+        "shares": 0,
+        "views": 15,
+        "ig_reels_avg_watch_time": 27595,
+        "ig_reels_video_view_total_time": 303554
+      },
+      "facebook": {
+        "reacciones": 0,
+        "comentarios": 0,
+        "compartidos": 0,
+        "permalink": "/reel/1689027269388033/"
       }
     }
   }
