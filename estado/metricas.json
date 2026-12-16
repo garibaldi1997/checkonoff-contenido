@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-15T13:40:26+00:00",
+  "actualizado": "2026-12-16T06:47:14+00:00",
   "publicaciones": {
     "2026-10-19-sabias-carga-prueba": {
       "tipo": "imagen",
@@ -2272,18 +2272,53 @@
         "like_count": 0,
         "media_product_type": "REELS",
         "permalink": "https://www.instagram.com/reel/Dg8sRxxR2Uo/",
-        "reach": 11,
+        "reach": 22,
         "saved": 0,
         "shares": 0,
-        "views": 16,
-        "ig_reels_avg_watch_time": 27595,
-        "ig_reels_video_view_total_time": 303554
+        "views": 28,
+        "ig_reels_avg_watch_time": 18985,
+        "ig_reels_video_view_total_time": 436670
       },
       "facebook": {
         "reacciones": 0,
         "comentarios": 0,
         "compartidos": 0,
         "permalink": "/reel/1689027269388033/"
+      }
+    },
+    "2026-12-15-carrusel-terror-vacaciones": {
+      "tipo": "carrusel",
+      "fecha": "2026-12-15T13:00:00-06:00",
+      "tema": "Historias de terror de las vacaciones de diciembre 👻",
+      "facebook": {
+        "reacciones": 0,
+        "comentarios": 0,
+        "compartidos": 0,
+        "permalink": "https://www.facebook.com/122098590447512173/posts/122124468609512173"
+      }
+    },
+    "2026-12-15-reel-falta-sin-checar": {
+      "tipo": "reel",
+      "fecha": "2026-12-15T18:00:00-06:00",
+      "tema": "El sistema dice falta. Su jefe dice que sí vino. ¿Quién tiene razón? 🤔",
+      "instagram": {
+        "id": "18404910391165122",
+        "comments_count": 0,
+        "like_count": 0,
+        "media_product_type": "REELS",
+        "permalink": "https://www.instagram.com/reel/Dg_RE5VCTVl/",
+        "reach": 2,
+        "saved": 0,
+        "shares": 0,
+        "views": 2,
+        "ig_reels_avg_watch_time": 5476,
+        "ig_reels_video_view_total_time": 10952
+      },
+      "facebook": {
+        "reacciones": 0,
+        "comentarios": 0,
+        "compartidos": 0,
+        "permalink": "/reel/1208953668492792/"
       }
     }
   }
