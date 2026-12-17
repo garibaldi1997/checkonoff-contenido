@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-16T21:55:23+00:00",
+  "actualizado": "2026-12-17T13:40:46+00:00",
   "publicaciones": {
     "2026-10-19-sabias-carga-prueba": {
       "tipo": "imagen",
@@ -803,10 +803,10 @@
         "like_count": 0,
         "media_product_type": "FEED",
         "permalink": "https://www.instagram.com/p/De2eXEHl_uW/",
-        "reach": 2,
+        "reach": 3,
         "saved": 0,
         "shares": 0,
-        "views": 4
+        "views": 5
       },
       "facebook": {
         "reacciones": 0,
@@ -2307,18 +2307,42 @@
         "like_count": 0,
         "media_product_type": "REELS",
         "permalink": "https://www.instagram.com/reel/Dg_RE5VCTVl/",
-        "reach": 5,
+        "reach": 6,
         "saved": 0,
         "shares": 0,
-        "views": 6,
-        "ig_reels_avg_watch_time": 14481,
-        "ig_reels_video_view_total_time": 72408
+        "views": 7,
+        "ig_reels_avg_watch_time": 12357,
+        "ig_reels_video_view_total_time": 74145
       },
       "facebook": {
         "reacciones": 0,
         "comentarios": 0,
         "compartidos": 0,
         "permalink": "/reel/1208953668492792/"
+      }
+    },
+    "2026-12-16-reel-turno-mixto-nocturno": {
+      "tipo": "reel",
+      "fecha": "2026-12-16T18:00:00-06:00",
+      "tema": "Su turno es mixto de 7.5 horas. La ley dice que es nocturno. ¿Quién tiene razón? 🤔",
+      "instagram": {
+        "id": "18105429740649590",
+        "comments_count": 0,
+        "like_count": 0,
+        "media_product_type": "REELS",
+        "permalink": "https://www.instagram.com/reel/DhB19eUBOPE/",
+        "reach": 10,
+        "saved": 0,
+        "shares": 0,
+        "views": 10,
+        "ig_reels_avg_watch_time": 3354,
+        "ig_reels_video_view_total_time": 33546
+      },
+      "facebook": {
+        "reacciones": 0,
+        "comentarios": 0,
+        "compartidos": 0,
+        "permalink": "/reel/1196698729715147/"
       }
     }
   }
