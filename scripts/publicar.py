@@ -396,6 +396,10 @@ def main():
                 print(f"  ✅ publicado ({pid})")
                 guardar(PUBLICADOS, publicados)
             except (ErrorMeta, ErrorLinkedIn) as err:
+                if isinstance(err, ErrorLinkedIn) and ("EXPIRED_ACCESS_TOKEN" in str(err) or "INVALID_ACCESS_TOKEN" in str(err)):
+                    # Token vencido: solo el dueño lo renueva. Se avisa sin marcar la corrida en rojo cada 15 min.
+                    print(f"  ⏸️ token de LinkedIn de '{nombre}' vencido: renovarlo en linkedin.com/developers y en GitHub Secrets")
+                    continue
                 fallos += 1
                 print(f"  ❌ {err}")
         if not hecho:
