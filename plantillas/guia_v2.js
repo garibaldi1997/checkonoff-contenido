@@ -88,7 +88,7 @@ const ic = (n, s = 40, c) => svg(s, s, ICONS[n](c), '0 0 40 40');
 /* ---------- Bloques ---------- */
 let pageNo = 0;
 const brand = (dark) => `<div class="brand ${dark ? 'dk' : ''}"><img src="${LOGO}">CheckONOFF</div>`;
-const page = (body, cls = '', foot = true) => { pageNo++; return `<section class="pg ${cls}">${body}${foot ? `<div class="foot"><span>Guía RRHH · Jornada de 40 horas · Basada en el DOF del 1/05/2026</span><span>checkonoff.mx · ${pageNo}</span></div>` : ''}</section>`; };
+const page = (body, cls = '', foot = true) => { pageNo++; return `<section class="pg ${cls}">${body}${foot ? `<div class="foot"><span>Guía RRHH · Jornada de 40 horas · Actualizada: diciembre 2026 (DOF 16/12/2026)</span><span>checkonoff.mx · ${pageNo}</span></div>` : ''}</section>`; };
 const head = (num, kicker, title, color = GREEN) => `<div class="top">${brand()}<div class="pill" style="background:${color}">${num ? num + ' · ' : ''}${kicker}</div></div><h2>${title}</h2>`;
 const chk = (items, icon = 'check') => `<ul class="chk">${items.map(t => `<li>${ic(icon, 22)}<div>${t}</div></li>`).join('')}</ul>`;
 const box = (items) => `<ul class="box">${items.map(t => `<li><span></span><div>${t}</div></li>`).join('')}</ul>`;
@@ -108,7 +108,7 @@ P.push(page(`
   <p class="lead">Reglas nuevas de horas extra, tipos de jornada, registro electrónico obligatorio, multas, CFDI de nómina, ejemplos de bien y mal, y un plan año por año.</p>
   <div class="cv-photo" style="background-image:url(${PH_COVER})"><div class="cv-badge">${svg(64, 64, reloj(32, 32, 30, 8, 0))}<div><b>De 48 a 40 h</b><span>2027 – 2030 · sin bajar salarios</span></div></div></div>
   <div class="cv-steps">${[['48 h', '2026'], ['46 h', '2027'], ['44 h', '2028'], ['42 h', '2029'], ['40 h', '2030']].map(([h, y], i) => `<div class="${i === 4 ? 'last' : ''}"><b>${h}</b><span>${y}</span></div>`).join('')}</div>
-  <div class="cv-foot">Basada en el decreto de reforma a la Ley Federal del Trabajo publicado en el DOF el 1 de mayo de 2026</div>`, 'cover', false));
+  <div class="cv-foot">Basada en la reforma a la LFT (DOF 1/05/2026) · Actualizada: diciembre 2026 con las reglas de la STPS (DOF 16/12/2026)</div>`, 'cover', false));
 
 /* 2 · En 1 minuto */
 P.push(page(`${head('', 'Resumen', 'La reforma en 1 minuto')}
@@ -123,8 +123,8 @@ P.push(page(`${head('', 'Resumen', 'La reforma en 1 minuto')}
       .map(([n, t, c]) => `<div class="kpi" style="border-top:6px solid ${c}"><b style="color:${c}">${n}</b><p>${t}</p></div>`).join('')}
   </div>
   <div class="hero2"><span class="hav">💡</span>
-    <div><b>Lo más importante no es trabajar menos horas: es poder demostrar cada hora.</b><p>La ley ahora obliga a registrar la jornada de forma electrónica. Sin registro, la empresa no tiene cómo defenderse en una inspección o una demanda.</p></div></div>
-  ${nota('<b>Aviso:</b> esta guía es informativa y no sustituye la asesoría de tu abogado laboral o tu contador. Las reglas de la STPS sobre el registro electrónico aún no se publican.', 'warn')}`));
+    <div><b>Lo más importante no es trabajar menos horas: es poder demostrar cada hora.</b><p>La ley obliga a registrar la jornada de forma electrónica, de forma gradual según el tamaño de la empresa. Sin registro, la empresa no tiene cómo defenderse en una inspección o una demanda.</p></div></div>
+  ${nota('<b>Aviso:</b> esta guía es informativa y no sustituye la asesoría de tu abogado laboral o tu contador. Las reglas de la STPS sobre el registro electrónico se publicaron en el DOF el 16/12/2026.', 'warn')}`));
 
 /* 3 · Constitución vs LFT + calendario */
 P.push(page(`${head('01', 'Qué cambió', 'Constitución, LFT y calendario 2026-2030')}
@@ -141,8 +141,8 @@ P.push(page(`${head('01', 'Qué cambió', 'Constitución, LFT y calendario 2026-
     ['2028', '<b>44 h</b>', '10 h', '4 h', '14 h', '58 h'], ['2029', '<b>42 h</b>', '11 h', '4 h', '15 h', '57 h'],
     { cls: 'hl', c: ['2030', '<b>40 h</b>', '12 h', '4 h', '16 h', '56 h'] }], 'center')}
   ${nota('<b>Ojo:</b> los límites diarios no cambian con los años: 8 h diurna, 7 nocturna y 7.5 mixta (art. 61) y nunca más de 12 h totales en un día (art. 68). Los "7.66 h por día" que circulan en redes son promedios, no límites legales.')}
-  ${escena({ skin: 2, shirt: BLUE, helmet: true, mood: 'neutral' }, { skin: 0, hair: '#5A3A22', shirt: GREEN, long: true, mood: 'smile' }, ['¿Entonces en 2026', 'no cambia nada?'], ['Sí cambia: desde el 1 de mayo', 'hay nuevos topes de horas', 'extra y el registro electrónico.'], true, 58)}
-  ${nota('<b>Fechas clave:</b> vigencia 1/05/2026 · ajuste mayo-diciembre 2026 · cada reducción el 1 de enero · reglas de la STPS del registro electrónico desde el 1/01/2027 · nunca se reduce el salario (transitorio séptimo).', 'blue')}`));
+  ${escena({ skin: 2, shirt: BLUE, helmet: true, mood: 'neutral' }, { skin: 0, hair: '#5A3A22', shirt: GREEN, long: true, mood: 'smile' }, ['¿Entonces en 2026', 'no cambia nada?'], ['Sí cambia: desde el 1 de mayo', 'hay nuevos topes de horas', 'extra; el registro electrónico', 'llega por etapas (2027-2030).'], true, 58)}
+  ${nota('<b>Fechas clave:</b> vigencia 1/05/2026 · ajuste mayo-diciembre 2026 · cada reducción el 1 de enero · reglas de la STPS del registro electrónico (DOF 16/12/2026) vigentes desde el 1/01/2027 · registro obligatorio: 251 o más trabajadores desde el 1/05/2027, 51 a 250 desde el 1/01/2029, 11 a 50 desde el 1/01/2030; micro (1 a 10) exentas · nunca se reduce el salario (transitorio séptimo).', 'blue')}`));
 
 /* 4 · Tipos de jornada */
 P.push(page(`${head('02', 'Tipos de jornada', 'Diurna, nocturna y mixta: los máximos legales')}
@@ -268,12 +268,13 @@ P.push(page(`${head('08', 'Costos', 'Cada año, la hora extra sale más cara')}
 P.push(page(`${head('09', 'Nueva obligación', 'Registro electrónico de jornada', BLUE)}
   <div class="quote">"Registrar de manera electrónica la jornada laboral de cada persona trabajadora, incluyendo el horario de inicio y finalización; así como proporcionarlo a la autoridad cuando se le requiera." <span>— Art. 132, fracción XXXIV, LFT</span></div>
   <div class="grid4">
-    ${[['📅', 'Desde 2027', 'Las reglas de la STPS (alcance y excepciones) entran en vigor el 1 de enero de 2027. La obligación ya está en la ley.'],
+    ${[['📅', '¿Cuándo te toca?', 'Reglas STPS (DOF 16/12/2026). 251+ trabajadores: 1/05/2027. 51 a 250: 1/01/2029. 11 a 50: 1/01/2030. 1 a 10: exentas.'],
        ['🤝', 'Prueba plena', 'El registro hace prueba plena si se acredita que fue acordado entre la empresa y el trabajador.'],
        ['🛡️', 'Tu defensa', 'En una demanda por jornada u horas extra, la empresa es quien debe probar los horarios (arts. 784 y 804).'],
        ['🔍', 'Inspección', 'La STPS lo usará para verificar que se cumpla la jornada de 40 horas.']]
       .map(([e, t, d]) => `<div class="card"><span class="e">${e}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}
   </div>
+  <p class="p xs"><b>Qué debe registrar, según las disposiciones de la STPS:</b> fecha y hora de inicio y fin de la jornada, horas ordinarias y extraordinarias, incidencias y, en su caso, descansos. No se exige una marca, software ni dispositivo específico.</p>
   <h4>¿Y si no cumplo? Multa del art. 994, fr. IV Bis</h4>
   <div class="fine"><div><small>MÍNIMA · 250 UMA</small><b>$29,327.50</b></div><div class="mx"><small>MÁXIMA · 5,000 UMA</small><b>$586,550</b></div></div>
   <p class="p xs">Importes con la UMA 2026. Además: demandas laborales que no puedes defender y cuestionamientos del SAT a la nómina.</p>
@@ -298,17 +299,17 @@ P.push(page(`${head('10', 'Cumplimiento', 'Las 3 capas que te protegen', BLUE)}
 /* 13 · Quién, directivos, olvidos */
 P.push(page(`${head('11', 'Casos difíciles', '¿Quién debe registrarse y qué hago si no lo hace?')}
   <div class="two">
-    <div class="card g">${ic('check', 30)}<h3>Sí deben registrarse</h3><p>Todo trabajador con jornada sujeta al control del patrón: operativos, administrativos, supervisores, gerentes, personal de confianza y directivos con contrato y horario.</p></div>
-    <div class="card r">${ic('x', 30)}<h3>Generalmente no</h3><p>Socios, accionistas, administradores únicos, prestadores de servicios independientes y personas sin relación laboral subordinada.</p></div>
+    <div class="card g">${ic('check', 30)}<h3>Sí deben registrarse</h3><p>Todo trabajador con jornada sujeta al control del patrón: operativos, administrativos y supervisores con horario.</p></div>
+    <div class="card r">${ic('x', 30)}<h3>Exceptuados</h3><p>Según las disposiciones de la STPS, cierto personal de confianza con autonomía para organizar su tiempo. Tampoco socios, prestadores independientes ni quien no tiene relación subordinada.</p></div>
   </div>
-  <p class="p xs">Es la interpretación más extendida; la STPS definirá el alcance y las excepciones en sus reglas.</p>
+  <p class="p xs">Revisa el texto del DOF del 16/12/2026 con tu abogado para ubicar a cada puesto de confianza.</p>
   <h4>"El director no quiere checar"</h4>
-  <p class="p sm">Si tiene contrato y horario, está obligado. Sin su registro, una inspección puede multar a la empresa y, si un día demanda, la empresa no tendrá con qué probar su horario. Explícale que el registro <b>protege a la empresa</b>, no es desconfianza.</p>
-  ${escena({ skin: 1, hair: '#24170F', shirt: '#FFFFFF', tie: true, mood: 'neutral' }, { skin: 0, hair: '#5A3A22', shirt: GREEN, long: true, mood: 'smile' }, ['Yo soy director,', 'yo no checo.'], ['Con contrato y horario', 'estás obligado. Te protege', 'a ti y a la empresa.'])}
+  <p class="p sm">Si organiza su propio tiempo con autonomía, puede quedar exceptuado del registro. Aun así, documentar su horario protege a la empresa: si un día demanda, la empresa tendrá con qué probar su jornada. Explícale que el registro <b>protege a la empresa</b>, no es desconfianza.</p>
+  ${escena({ skin: 1, hair: '#24170F', shirt: '#FFFFFF', tie: true, mood: 'neutral' }, { skin: 0, hair: '#5A3A22', shirt: GREEN, long: true, mood: 'smile' }, ['Yo soy director,', 'yo no checo.'], ['Quizá no te obliga,', 'pero registrar tu horario', 'te protege a ti y a la empresa.'])}
   <h4>"Siempre se le olvida checar"</h4>
   ${bienMal('Formato de "justificación de incidencia" firmado por el trabajador y su jefe, el mismo día. La nómina queda respaldada.', 'Dejar el hueco en blanco, llenarlo a mano sin respaldo o descontar el día aunque sí trabajó.')}
   <h4>Plan para blindar a la empresa</h4>
-  ${box(['<b>Reglamento interior:</b> registro obligatorio para todos los niveles, qué hacer si se olvida (ej. avisar a RRHH en los primeros 30 min) y consecuencias de la reincidencia (las suspensiones sin goce son de máximo 8 días, art. 423).', '<b>Contratos:</b> cláusula de obligación de usar el sistema de control de asistencia.', '<b>Bitácora:</b> toda corrección con evidencia y firma.'])}`));
+  ${box(['<b>Reglamento interior:</b> quién registra (y qué puestos de confianza quedan fuera), qué hacer si se olvida (ej. avisar a RRHH en los primeros 30 min) y consecuencias de la reincidencia (las suspensiones sin goce son de máximo 8 días, art. 423).', '<b>Contratos:</b> cláusula de obligación de usar el sistema de control de asistencia.', '<b>Bitácora:</b> toda corrección con evidencia y firma.'])}`));
 
 /* 14 · Registro ↔ CFDI */
 P.push(page(`${head('12', 'Nómina', 'Que tu registro y tu CFDI digan lo mismo', BLUE)}
@@ -354,7 +355,7 @@ const errores = [
   ['Registrar 40 h y trabajar 48', 'Simulación de horarios: nulidad de registros y sanciones.'],
   ['No firmar el acuerdo del registro', 'Sin acuerdo, el registro pierde su fuerza de prueba plena.'],
   ['Corregir checadas borrando el original', 'Toda corrección debe dejar rastro y justificación.'],
-  ['Esperar a 2030 para actuar', 'El registro y los topes de horas extra ya aplican; la jornada baja desde 2027.'],
+  ['Esperar a 2030 para actuar', 'Los topes de horas extra ya aplican y la jornada baja desde 2027; el registro electrónico llega según tu tamaño (2027 a 2030).'],
 ];
 P.push(page(`${head('14', 'Errores comunes', '12 errores de RRHH que te pueden costar caro', RED)}
   <div class="errs">${errores.map(([e, f], i) => `<div><span>${String(i + 1).padStart(2, '0')}</span><div><b>${ic('x', 18)} ${e}</b><p>${ic('check', 18)} ${f}</p></div></div>`).join('')}</div>`));
