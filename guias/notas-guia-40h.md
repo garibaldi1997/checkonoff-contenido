@@ -313,3 +313,31 @@ Máximo absoluto en 2030: 56 h a la semana (coincide con el boletín de la STPS)
 - Tipos de jornada (art. 60): diurna 6:00-20:00; nocturna 20:00-6:00; mixta con periodo nocturno < 3.5 h (si es mayor, se considera nocturna). "Vespertina" no es categoría legal.
 - Sección de errores comunes de RRHH.
 - (Esperando más imágenes del usuario.)
+
+## 13. ACTUALIZACIÓN · Disposiciones de la STPS para el registro electrónico de la jornada (DOF 16/12/2026)
+Fuentes: comunicado oficial STPS (boletín 136/2026, gob.mx/stps) y cobertura de prensa del 16-17/12/2026 (TaxToday México, Informador, Cadena Política, Zócalo, Fiscoclic). **No se pudo leer el texto del DOF directamente**: lo marcado con (prensa) debe confirmarse en el DOF antes de usarlo como dato duro.
+
+**Verificado en el comunicado oficial de la STPS:**
+- Publicadas en el DOF el 16/12/2026. Fundamento: art. 132 fr. XXXIV LFT y transitorios del decreto del 01/05/2026.
+- Las disposiciones **entran en vigor el 01/01/2027**, pero la obligación de usar el registro electrónico es **gradual por tamaño de empresa**:
+  | Empresa | Trabajadores | Obligatorio desde |
+  |---|---|---|
+  | Grande | 251 o más | **1 de mayo de 2027** |
+  | Mediana | 51 a 250 | **1 de enero de 2029** |
+  | Pequeña | 11 a 50 | **1 de enero de 2030** |
+  | Micro | 1 a 10 | Exenta (puede hacerlo voluntariamente) (prensa) |
+- El sistema debe registrar: fecha y hora de inicio y conclusión de la jornada, horas ordinarias y extraordinarias, incidencias y, en su caso, periodos de descanso.
+- No se impone marca, software ni dispositivo específico.
+
+**Solo en prensa (confirmar en el DOF):**
+- Personal de confianza / directivo exceptuado del control digital; algunas notas lo condicionan a tener "autonomía efectiva" para organizar su tiempo; otras listan directores, gerentes, administradores, auditores y supervisores de área. → NO afirmar que "todos, incluidos gerentes, deben checar". Decir: "las reglas exceptúan a cierto personal de confianza con autonomía para organizar su tiempo".
+- Requisitos técnicos: autenticidad e inalterabilidad de los datos, identificación individual de cada persona (con CURP y puesto), mecanismo alterno ante fallas de luz o red, respaldo y seguridad, reportes exportables (JSON, CSV o PDF).
+- El trabajador puede consultar sus registros y tiene 15 días para pedir que se corrijan inconsistencias.
+- Conservación: durante la relación laboral y hasta un año después de que termine.
+- Las empresas deberán actualizar contratos.
+
+**Lo que NO cambia:** la reducción de jornada (46 h en 2027, etc.), los topes de horas extra (arts. 66 y 68), la jornada diaria (art. 61) y la multa de 250 a 5,000 UMA (art. 994 fr. IV Bis) siguen igual que en el decreto del 01/05/2026. Aunque una empresa mediana o pequeña aún no esté obligada al registro electrónico, sí debe respetar desde ya los topes de jornada y de horas extra, y necesita poder demostrarlos.
+
+**Reglas de redacción desde el 19/12/2026:**
+- Ya NO decir "el registro electrónico es obligatorio desde el 1 de enero de 2027" sin matizar. Decir: "las reglas entran en vigor el 1 de enero de 2027; las empresas de 251 o más trabajadores deben tenerlo desde el 1 de mayo de 2027, las medianas desde 2029 y las pequeñas desde 2030".
+- Ángulo de venta: grandes empresas → "te quedan 4 meses"; medianas y pequeñas → "la reducción de jornada sí te aplica desde el 1 de enero: mide hoy para no pagar horas extra de más, y llega listo a tu fecha".
