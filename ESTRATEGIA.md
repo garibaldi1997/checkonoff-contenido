@@ -406,3 +406,11 @@ Cada pieza lleva su propia escena en pantalla; los bucles van en texto grande y 
 - Series fijas corregidas: cartel con marcatexto el miércoles 16 (fórmula completa: mirada de médico → escena → tres "Quizá…" → "Las empresas necesitan resultados, por supuesto. Pero…" con arts. 66 y 68 LFT → remate → pregunta) y nota a mano el viernes 18 ("Antes de vacaciones").
 - Se quitó el "adivina el dato" del miércoles porque repetía el tema del reel (turno mixto/nocturno) y del borrador de Innova-Tec del jueves.
 - Comparativa cartel vs. demás: la API no devuelve reacciones de LinkedIn personal; pedir capturas al dueño para medirlo. Semana 50 sin datos.
+
+## ⚠️ Actualización legal 19/12/2026 · reglas STPS del registro electrónico (DOF 16/12/2026)
+Ver `guias/notas-guia-40h.md` §13. Desde hoy, todo contenido (reels, carruseles, LinkedIn, grupo, bot, anuncios):
+- NO decir "registro electrónico obligatorio desde el 1 de enero de 2027". Las reglas entran en vigor el 1/01/2027, pero la obligación es por tamaño: 251+ trabajadores desde el 1/05/2027 · 51-250 desde el 1/01/2029 · 11-50 desde el 1/01/2030 · micro (1-10) exentas.
+- NO decir que gerentes/personal de confianza "deben checar": las reglas exceptúan a cierto personal de confianza con autonomía para organizar su tiempo. Sí se puede recomendar documentar su horario como protección.
+- Lo que SÍ aplica a todas desde el 1/01/2027: jornada de 46 h y topes de horas extra. Ángulo de venta: "aunque tu fecha del registro sea 2029 o 2030, la reducción de jornada te cuesta desde enero: mide hoy".
+- Para grandes empresas: urgencia real ("te quedan 4 meses: 1 de mayo de 2027").
+- Anuncios pausados de campana/anuncios/*.json usan el mensaje viejo: reescribirlos antes de reactivar cualquier campaña.
