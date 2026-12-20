@@ -178,10 +178,39 @@ ${turno('Tarde-noche','16:00 – 23:30','3.5 h','Nocturna','7 h',true)}</div>
 <div style="display:flex;align-items:center;gap:16px"><div style="background:#fff;border-radius:16px;padding:6px"><img src="${U('innovatec/logo.png')}" style="height:64px;display:block"></div><div class="h" style="font-size:38px">INNOVA-TEC <span style="color:${AM}">MÉXICO</span><div style="font-family:IT;font-weight:600;font-size:20px;margin-top:6px;opacity:.9">WhatsApp +52 33 3021 3199</div></div></div>
 <div style="font-size:20px;font-weight:600;opacity:.9;text-align:right">Fuente: DOF 01/05/2026<br>arts. 60 y 61 LFT</div></div></div></body></html>`;
 
+// ---------- Semana 52 ----------
+const sem52 = [['Ana R.','45.5 h','#1E9A0B','✓'],['Luis M.','46 h','#1E9A0B','✓'],['Karla P.','48 h','#EC6544','+2 h'],['Jorge S.','44 h','#1E9A0B','✓'],['Pedro V.','47.5 h','#EC6544','+1.5 h']];
+S['w52a'] = () => head(1080,1350,GR) + `
+<div style="position:absolute;left:80px;top:150px;width:470px">
+<div class="h" style="font-size:80px;color:${NV}">En enero la semana baja a <span style="color:${AM}">46 horas.</span></div>
+<div class="h" style="font-size:38px;margin-top:30px;line-height:1.18">CheckONOFF te muestra quién pasa del tope, persona por persona.</div>
+<div style="font-size:28px;line-height:1.4;margin-top:26px;color:#3a4160">Aplica a todas las empresas desde el 1 de enero de 2027, sin importar su tamaño.</div>
+<div style="margin-top:34px;display:inline-block;background:${AZ};color:#fff;font-weight:800;font-size:28px;padding:14px 26px;border-radius:14px">CheckONOFF</div></div>
+<div style="position:absolute;right:70px;top:150px"><div class="tel"><div class="pant"><div class="bar" style="background:#1E9A0B">Semana 1 · enero 2027</div>
+<div style="padding:8px 20px">${sem52.map(([n,h,c,e])=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid #eee"><div style="display:flex;gap:12px;align-items:center"><div style="width:44px;height:44px;border-radius:50%;background:#E6EEF6;display:grid;place-items:center;font-weight:800;color:${NV}">${n[0]}</div><div><div style="font-weight:800;font-size:18px">${n}</div><div style="font-size:15px;color:#666">Turno diurno · ${h}</div></div></div><div style="font-size:14px;font-weight:800;color:#fff;background:${c};border-radius:20px;padding:6px 12px">${e}</div></div>`).join('')}
+<div style="margin-top:20px;background:#FDEEE9;border-radius:16px;padding:16px;font-size:18px;color:${AM};font-weight:700">⚠️ 2 personas pasan de 46 h: esas horas ya son extra</div></div></div></div></div>
+<div style="position:absolute;left:80px;right:80px;bottom:190px;font-size:26px;color:#3a4160">Escríbenos al WhatsApp <b style="color:${NV}">+52 33 3021 3199</b></div>` + marca + `</body></html>`;
+const tam52 = (a,b,c,on) => `<div style="display:grid;grid-template-columns:1fr 1.3fr 1.1fr;gap:8px;align-items:center;border-top:1px solid rgba(255,255,255,.15);padding:20px 0;font-size:28px"><div style="font-weight:800">${a}</div><div>${b}</div><div style="text-align:center;font-weight:800;${on?`background:${AM};border-radius:10px;padding:8px 0`:''}">${c}</div></div>`;
+S['w52b'] = () => head(1080,1920,NV) + `
+<div style="position:absolute;inset:0;padding:70px;color:#fff">
+<div style="display:inline-block;background:${AM};color:#fff;font-weight:800;font-size:24px;letter-spacing:.08em;padding:10px 22px;border-radius:30px">GUÍA PRÁCTICA · REGISTRO DE JORNADA</div>
+<div class="h" style="font-size:80px;margin-top:30px">¿Cuándo te toca el <span style="color:${AM}">registro electrónico?</span></div>
+<div style="font-size:28px;line-height:1.4;margin-top:22px;opacity:.95">La STPS publicó las reglas en el DOF el 16 de diciembre de 2026. Entran en vigor el 1 de enero de 2027, pero la obligación va por tamaño de empresa.</div>
+<div style="background:rgba(57,129,195,.25);border-radius:22px;padding:14px 22px;margin-top:36px">
+<div style="display:grid;grid-template-columns:1fr 1.3fr 1.1fr;gap:8px;font-size:22px;font-weight:700;opacity:.8;padding:10px 0"><span>Empresa</span><span>Trabajadores</span><span style="text-align:center">Obligatorio desde</span></div>
+${tam52('Grande','251 o más','1 may 2027',true)}${tam52('Mediana','51 a 250','1 ene 2029',false)}${tam52('Pequeña','11 a 50','1 ene 2030',false)}${tam52('Micro','1 a 10','Exenta',false)}</div>
+<div class="h" style="font-size:44px;margin:44px 0 18px;color:${AM}">Lo que sí aplica a todas en enero</div>
+${punto(1,'Semana diurna de 46 horas','Desde el 1 de enero de 2027 (art. 59). Lo que pase de ahí es tiempo extra.')}
+${punto(2,'Topes de horas extra','Máximo 4 h al día, en máximo 4 días; hasta 9 h dobles a la semana (arts. 66 y 68).')}
+${punto(3,'Máximo 12 horas en un día','Jornada más horas extra, sin excepción (art. 68).')}
+<div style="position:absolute;left:70px;right:70px;bottom:60px;border-top:2px solid rgba(255,255,255,.35);padding-top:24px;display:flex;justify-content:space-between;align-items:flex-end">
+<div style="display:flex;align-items:center;gap:16px"><div style="background:#fff;border-radius:16px;padding:6px"><img src="${U('innovatec/logo.png')}" style="height:64px;display:block"></div><div class="h" style="font-size:38px">INNOVA-TEC <span style="color:${AM}">MÉXICO</span><div style="font-family:IT;font-weight:600;font-size:20px;margin-top:6px;opacity:.9">WhatsApp +52 33 3021 3199</div></div></div>
+<div style="font-size:20px;font-weight:600;opacity:.9;text-align:right">Fuente: STPS, DOF 16/12/2026<br>arts. 59, 66 y 68 LFT</div></div></div></body></html>`;
+
 (async () => {
   const b = await chromium.launch(); const dir = path.join(R,'innovatec','out2'); fs.mkdirSync(dir,{recursive:true});
   for (const k of (process.argv[2]?process.argv.slice(2):Object.keys(S))) {
-    const h = (k==='info'||k==='w47b'||k==='w49b'||k==='w51b')?1920:1350; const pg = await b.newPage({viewport:{width:1080,height:h}});
+    const h = (k==='info'||k==='w47b'||k==='w49b'||k==='w51b'||k==='w52b')?1920:1350; const pg = await b.newPage({viewport:{width:1080,height:h}});
     const f=path.join(dir,k+'.html'); fs.writeFileSync(f,S[k]()); await pg.goto('file://'+f,{waitUntil:'load'}); await pg.evaluate(()=>document.fonts.ready); await pg.waitForTimeout(400);
     await pg.screenshot({path:path.join(dir,k+'.jpg'),type:'jpeg',quality:92}); await pg.close(); console.log('ok',k);
   }
