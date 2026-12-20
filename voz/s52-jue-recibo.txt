@@ -1,0 +1,12 @@
+#voz es-MX-DaliaNeural +6%
+El checador dice doce horas. El recibo de nómina dice cero horas extra. ¿Quién tiene razón?
+Pasa en la semana de Navidad, con la tienda llena.
+Entrada a las ocho, salida a las ocho de la noche.
+En el recibo: jornada diurna, sin horas extra.
+Las dos cosas no pueden ser ciertas.
+Si se trabajaron doce horas, cuatro son extra y se pagan.
+Si no se pagan, es una omisión de pago.
+Y puede afectar el ISR y el salario base del Seguro Social.
+En una revisión, la diferencia se ve de inmediato.
+CheckONOFF cruza las checadas con la prenómina.
+Escríbenos GUÍA al WhatsApp.
