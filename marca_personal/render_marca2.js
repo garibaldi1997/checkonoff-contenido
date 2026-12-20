@@ -561,6 +561,64 @@ P.nota_vacaciones = `<style>${MANO}</style><div style="position:absolute;inset:0
  <div style="position:absolute;right:110px;bottom:110px;font-family:Mano;font-size:46px;color:#1d2433;padding:14px 34px;border:3px solid #F06B7A;border-radius:50%;transform:rotate(-6deg)">Dr. Garibaldi Corona</div>
 </div>`;
 
+// ===== Semana 52 (21–25/12/2026) · reglas STPS del registro (DOF 16/12/2026) =====
+// Lunes 21/12 · Cartel con marcatexto: el registro tiene calendario, la jornada no
+P.cartel_calendario = `<style>${NUN}</style><div style="position:absolute;inset:0;background:#FBF7EE"></div>
+<div style="position:absolute;left:50px;right:50px;top:150px;text-align:center;font-family:NU;font-weight:900;color:#111;letter-spacing:-.03em">
+ <div style="font-size:66px;line-height:1.05;white-space:nowrap">El registro electrónico</div>
+ <div style="font-size:84px;line-height:1.15;margin-top:6px;white-space:nowrap">${mk('tiene calendario.')}</div>
+ <div style="font-size:58px;line-height:1.3;margin-top:26px;white-space:nowrap">La jornada de 46 horas</div>
+ <div style="font-size:58px;line-height:1.3;white-space:nowrap">${mk('empieza el 1 de enero.', '#F7A1AC')}</div>
+ <div style="font-family:IT;font-weight:500;font-size:38px;letter-spacing:-.01em;line-height:1.4;color:#2b2b2b;margin-top:50px">251 o más personas: mayo de 2027<br>51 a 250: enero de 2029 · 11 a 50: enero de 2030${subr(560)}</div>
+ <div style="margin-top:70px;display:inline-block;background:#FFE36E;border-radius:70px;padding:8px 50px;white-space:nowrap;font-size:66px">Medir desde hoy</div>
+ <div style="font-size:48px;line-height:1.15;margin-top:24px">te deja llegar listo a tu fecha.${subr(440)}</div>
+</div>
+${rayas(14, 270, '#F06B7A', 0)}${rayas(976, 570, '#F06B7A', 180)}${rayas(14, 790, '#F5C518', 0)}${rayas(976, 960, '#F5C518', 180)}
+${firma(true)}`;
+// Martes 22/12 · Adivina el dato (calendario del registro por tamaño)
+P.dato_tamano = `<div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 55% at 50% 0%,#1d3a66,${K.bg})"></div>
+<div style="position:absolute;left:60px;top:60px;background:${K.o};color:${K.bg};font-weight:800;font-size:26px;letter-spacing:.1em;padding:10px 20px;border-radius:12px">ADIVINA EL DATO</div>
+<div class="up" style="position:absolute;left:60px;right:60px;top:170px;font-size:64px">Empresa de <span class="or">80 personas</span>.<br>¿Desde cuándo debe usar el registro electrónico?</div>
+${opc('A', 'Mayo<br>2027', 60)}${opc('B', 'Enero<br>2029', 390)}${opc('C', 'Enero<br>2030', 720)}
+<div style="position:absolute;left:60px;right:60px;top:1080px;text-align:center;font-size:34px;font-weight:700;color:${K.t}">Responde con A, B o C 👇 · la respuesta va al final del post</div>
+${firma()}`;
+// Miércoles 23/12 · Comparativa: qué cambia el 1 de enero y qué tiene calendario
+const ya52 = [['🕐', 'Semana diurna de 46 h', 'para todas las empresas, desde el 1/01/2027'], ['⏱️', 'Topes de horas extra', 'máx. 4 h al día, 4 días; 9 h dobles a la semana'], ['🛑', 'Máximo 12 h al día', 'jornada + extra (art. 68)'], ['🌙', 'Mixta y nocturna', 'siguen en 45 h y 42 h en 2027']];
+const cal52 = [['🏢', '251 o más personas', 'registro desde el 1/05/2027'], ['🏬', '51 a 250 personas', 'registro desde el 1/01/2029'], ['🏪', '11 a 50 personas', 'registro desde el 1/01/2030'], ['🧑‍🔧', '1 a 10 personas', 'exentas (pueden hacerlo voluntariamente)']];
+P.info_enero = `<div class="up" style="position:absolute;left:60px;right:60px;top:60px;font-size:58px;text-align:center">Enero 2027:<br><span class="or" style="font-size:80px">¿qué te toca?</span></div>
+<div style="position:absolute;left:60px;right:60px;top:330px;text-align:center;font-size:30px;color:${K.s};line-height:1.35">Las reglas de la STPS salieron en el DOF el 16/12/2026.<br>El registro va por tamaño. La jornada, no.</div>
+<div style="position:absolute;left:180px;right:180px;top:440px;height:3px;background:${K.o}"></div>
+<div class="up" style="position:absolute;left:60px;top:480px;font-size:30px"><span class="ac">✓ Para todos en enero</span></div>
+<div class="up" style="position:absolute;left:570px;top:480px;font-size:30px"><span class="or">📅 Registro por tamaño</span></div>
+${col(ya52, K.t, 60)}${col(cal52, K.o, 570)}
+<div style="position:absolute;left:540px;top:490px;width:2px;height:640px;background:rgba(255,255,255,.15)"></div>
+${firma()}`;
+// Jueves 24/12 · Jueves de realidad con humor (la jornada sí llega en enero)
+P.humor_2029 = `<div style="position:absolute;inset:0;background:#fff"></div>
+<div style="position:absolute;left:60px;right:60px;top:60px;color:#0F1E36;font-size:42px;font-weight:600;line-height:1.38">
+— Dirección: El registro nos toca hasta 2029. Relájate.<br>— RRHH: ¿Y la semana de 46 horas?<br>— Dirección: ¿Esa también es en 2029?<br>— RRHH: Es el 1 de enero.</div>
+<div style="position:absolute;left:60px;right:60px;top:440px;bottom:150px;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#BDF3EE,#2EC4B6)">
+ <div style="position:absolute;left:0;right:0;top:70px;text-align:center;font-size:430px;line-height:1">😶</div>
+ <div style="position:absolute;left:40px;bottom:40px;font-size:58px;font-weight:800;color:#fff;-webkit-text-stroke:8px #0F1E36;paint-order:stroke fill">Dirección el 2 de enero:</div></div>
+${firma(true)}`;
+// Viernes 25/12 · Nota a mano: para el 4 de enero
+P.nota_enero = `<style>${MANO}</style><div style="position:absolute;inset:0;background:#EFE9DD"></div>
+<div style="position:absolute;left:40px;top:50px;width:1040px;height:1300px;background:#FBF8F1;box-shadow:0 20px 60px rgba(60,40,10,.18);transform:rotate(-2.2deg);transform-origin:0 0">
+ <div style="position:absolute;left:60px;right:60px;top:70px;height:120px;border:2px solid #9a9488;display:flex">
+  <div style="width:220px;border-right:2px solid #9a9488;display:grid;place-items:center;font-size:30px;letter-spacing:.14em;color:#6d675c">ASUNTO:</div>
+  <div style="flex:1;display:flex;align-items:center;padding-left:34px;font-family:Mano;font-size:56px;color:#1d2433">${hl('PARA EL 4 DE ENERO')}</div></div>
+ <div style="position:absolute;left:60px;right:60px;top:190px;bottom:60px;border:2px solid #9a9488;border-top:0"></div>
+ <div style="position:absolute;left:100px;right:90px;top:240px;font-family:Mano;color:#1d2433;font-size:58px;line-height:1.28">
+  Hoy toca descansar.<br>${hl('El lunes 4, tres preguntas:', '#F7A1AC')}
+  <div style="margin-top:44px;font-size:48px;line-height:1.25">
+   <div>${flecha}${hl('¿Tu turno diurno suma 46 h?')}<div style="font-size:36px;margin:4px 0 22px 58px;color:#3a4152">Lo que pase de ahí ya es tiempo extra.</div></div>
+   <div>${flecha}${hl('¿Cuántas personas tienes?')}<div style="font-size:36px;margin:4px 0 22px 58px;color:#3a4152">Eso define cuándo te toca el registro.</div></div>
+   <div>${flecha}${hl('¿Las extra caben en 4 días?')}<div style="font-size:36px;margin:4px 0 22px 58px;color:#3a4152">Máximo 4 h al día, máximo 4 días.</div></div>
+  </div>
+  <div style="margin-top:40px;font-size:54px">Feliz Navidad 🎄</div></div>
+ <div style="position:absolute;right:110px;bottom:110px;font-family:Mano;font-size:46px;color:#1d2433;padding:14px 34px;border:3px solid #F06B7A;border-radius:50%;transform:rotate(-6deg)">Dr. Garibaldi Corona</div>
+</div>`;
+
 (async () => {
   const OUT = path.join(D, 'out2'); fs.mkdirSync(OUT, { recursive: true });
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 1080, height: 1350 } });
