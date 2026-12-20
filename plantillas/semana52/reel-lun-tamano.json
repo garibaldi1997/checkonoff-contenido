@@ -1,0 +1,110 @@
+{
+ "voz": "voz/s52-lun-tamano",
+ "salida": "contenido/checkonoff/2026-12-21-reel-registro-por-tamano",
+ "estilo": "claro",
+ "claves": [
+  "registro",
+  "jornada",
+  "enero"
+ ],
+ "escenas": [
+  {
+   "fx": "numero",
+   "w": "tu",
+   "antes": "80 personas: registro en",
+   "valor": "2029",
+   "despues": "¿y enero no te cambia nada? 🤔",
+   "y": 620,
+   "size": 260
+  },
+  {
+   "fx": "palabra",
+   "w": "entonces",
+   "texto": "¿Enero no te<br>cambia nada?",
+   "size": 130
+  },
+  {
+   "fx": "palabra",
+   "w": "diario",
+   "texto": "Ya salió<br>en el DOF 📰",
+   "size": 140
+  },
+  {
+   "fx": "numero",
+   "w": "empresas",
+   "antes": "251 o más personas",
+   "valor": "Mayo 2027",
+   "despues": "registro electrónico",
+   "y": 620,
+   "size": 170
+  },
+  {
+   "fx": "numero",
+   "w": "uno",
+   "antes": "51 a 250 personas",
+   "valor": "2029",
+   "despues": "1 de enero",
+   "y": 620,
+   "size": 260
+  },
+  {
+   "fx": "numero",
+   "w": "once",
+   "antes": "11 a 50 personas",
+   "valor": "2030",
+   "despues": "1 de enero",
+   "y": 620,
+   "size": 260
+  },
+  {
+   "fx": "sello",
+   "w": "espera",
+   "texto": "La jornada no espera",
+   "size": 80
+  },
+  {
+   "fx": "numero",
+   "w": "primero",
+   "antes": "Desde el 1 de enero",
+   "valor": "46 h",
+   "despues": "a la semana, para todas",
+   "y": 620,
+   "size": 280
+  },
+  {
+   "fx": "lista",
+   "w": "topes",
+   "items": [
+    [
+     "Máx. 4 h extra al día",
+     "✓"
+    ],
+    [
+     "Máx. 12 h en un día",
+     "✓"
+    ]
+   ],
+   "size": 60
+  },
+  {
+   "fx": "palabra",
+   "w": "demostrar",
+   "texto": "Sin medir,<br>no lo demuestras",
+   "size": 120
+  },
+  {
+   "fx": "palabra",
+   "w": "checkonoff",
+   "texto": "Mides hoy y llegas<br>listo a tu fecha",
+   "sub": "Con CheckONOFF",
+   "size": 100
+  },
+  {
+   "fx": "cierre",
+   "w": "escríbenos",
+   "cta": "GUÍA",
+   "ctaVerbo": "Escríbenos",
+   "linea": "al WhatsApp +52 440 180 2213"
+  }
+ ]
+}

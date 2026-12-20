@@ -1,0 +1,118 @@
+{
+ "voz": "voz/s52-jue-recibo",
+ "salida": "contenido/checkonoff/2026-12-24-reel-checador-vs-recibo",
+ "estilo": "noche",
+ "claves": [
+  "recibo",
+  "horas",
+  "extra"
+ ],
+ "escenas": [
+  {
+   "fx": "numero",
+   "w": "el",
+   "antes": "El checador dice",
+   "valor": "12 h",
+   "despues": "el recibo: 0 h extra 🤔",
+   "y": 620,
+   "size": 280
+  },
+  {
+   "fx": "palabra",
+   "w": "quién",
+   "texto": "¿Quién tiene<br>razón?"
+  },
+  {
+   "fx": "palabra",
+   "w": "navidad",
+   "texto": "Semana de<br>Navidad 🎄",
+   "size": 130
+  },
+  {
+   "fx": "nota",
+   "w": "entrada",
+   "titulo": "Checadas · martes",
+   "size": 96,
+   "lineas": [
+    "Entrada 8:00",
+    "Salida 20:00",
+    "12 horas"
+   ],
+   "marca": [
+    2
+   ]
+  },
+  {
+   "fx": "lista",
+   "w": "recibo",
+   "n": 1,
+   "items": [
+    [
+     "Jornada diurna",
+     "✓"
+    ],
+    [
+     "Horas extra: 0",
+     "✓"
+    ]
+   ],
+   "size": 64
+  },
+  {
+   "fx": "palabra",
+   "w": "cosas",
+   "texto": "Las dos no pueden<br>ser ciertas",
+   "size": 110
+  },
+  {
+   "fx": "numero",
+   "w": "cuatro",
+   "antes": "12 h trabajadas:",
+   "valor": "4 h",
+   "despues": "son extra y se pagan",
+   "y": 620,
+   "size": 280
+  },
+  {
+   "fx": "sello",
+   "w": "omisión",
+   "texto": "Omisión de pago",
+   "size": 90
+  },
+  {
+   "fx": "lista",
+   "w": "afectar",
+   "items": [
+    [
+     "ISR",
+     "⚠️"
+    ],
+    [
+     "Salario base del IMSS",
+     "⚠️"
+    ]
+   ],
+   "size": 64
+  },
+  {
+   "fx": "palabra",
+   "w": "revisión",
+   "texto": "En una revisión,<br>se ve de inmediato",
+   "size": 100
+  },
+  {
+   "fx": "palabra",
+   "w": "checkonoff",
+   "texto": "Cruza checadas<br>con la prenómina",
+   "sub": "Con CheckONOFF",
+   "size": 110
+  },
+  {
+   "fx": "cierre",
+   "w": "escríbenos",
+   "cta": "GUÍA",
+   "ctaVerbo": "Escríbenos",
+   "linea": "al WhatsApp +52 440 180 2213"
+  }
+ ]
+}

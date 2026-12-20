@@ -1,0 +1,113 @@
+{
+ "voz": "voz/s52-mie-dosextra",
+ "salida": "contenido/checkonoff/2026-12-23-reel-dos-horas-extra",
+ "estilo": "linea",
+ "claves": [
+  "horas",
+  "extra",
+  "días"
+ ],
+ "escenas": [
+  {
+   "fx": "numero",
+   "w": "solo",
+   "antes": "Solo",
+   "valor": "2 h",
+   "despues": "extra al día… y aun así incumples 🤔",
+   "y": 620,
+   "size": 300
+  },
+  {
+   "fx": "palabra",
+   "w": "cómo",
+   "texto": "¿Cómo?",
+   "size": 200
+  },
+  {
+   "fx": "palabra",
+   "w": "última",
+   "texto": "Última semana<br>del año 📦",
+   "size": 120
+  },
+  {
+   "fx": "dialogo",
+   "w": "gerente",
+   "lineas": [
+    {
+     "quien": "J",
+     "t": 11.7,
+     "texto": "Dos horas extra diarias, de lunes a sábado."
+    },
+    {
+     "quien": "D",
+     "t": 16.0,
+     "texto": "Son 12 horas extra en la semana 😬"
+    }
+   ]
+  },
+  {
+   "fx": "numero",
+   "w": "cuatro",
+   "antes": "Horas extra, máximo",
+   "valor": "4 días",
+   "despues": "por semana (art. 66 LFT)",
+   "y": 620,
+   "size": 230
+  },
+  {
+   "fx": "palabra",
+   "w": "aquí",
+   "texto": "Aquí son<br>6 😬"
+  },
+  {
+   "fx": "numero",
+   "w": "nueve",
+   "antes": "Horas dobles, máximo",
+   "valor": "9 h",
+   "despues": "a la semana",
+   "y": 620,
+   "size": 280
+  },
+  {
+   "fx": "lista",
+   "w": "otras",
+   "items": [
+    [
+     "9 h dobles",
+     "✓"
+    ],
+    [
+     "3 h triples",
+     "⚠️"
+    ]
+   ],
+   "size": 64
+  },
+  {
+   "fx": "palabra",
+   "w": "pagar",
+   "texto": "Pagar no<br>lo arregla",
+   "size": 150
+  },
+  {
+   "fx": "sello",
+   "w": "repartir",
+   "texto": "Repartir sí",
+   "size": 110
+  },
+  {
+   "fx": "palabra",
+   "w": "checkonoff",
+   "texto": "Te avisa antes del<br>5.º día con extra",
+   "sub": "Con CheckONOFF",
+   "size": 100
+  },
+  {
+   "fx": "cierre",
+   "w": "escríbenos",
+   "cta": "GUÍA",
+   "ctaVerbo": "Escríbenos",
+   "linea": "al WhatsApp +52 440 180 2213"
+  }
+ ]
+}

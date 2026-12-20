@@ -1,0 +1,105 @@
+{
+ "voz": "voz/s52-vie-enero",
+ "salida": "contenido/checkonoff/2026-12-25-reel-mismo-horario-enero",
+ "estilo": "vibrante",
+ "claves": [
+  "horas",
+  "enero",
+  "extra"
+ ],
+ "escenas": [
+  {
+   "fx": "palabra",
+   "w": "mismo",
+   "texto": "Mismo horario.<br>Mismo sueldo.<br>¿Más horas extra? 🤔",
+   "size": 105
+  },
+  {
+   "fx": "palabra",
+   "w": "cómo",
+   "texto": "¿Cómo?",
+   "size": 200
+  },
+  {
+   "fx": "lista",
+   "w": "equipo",
+   "items": [
+    [
+     "Lunes a sábado",
+     "✓"
+    ],
+    [
+     "8 horas al día",
+     "✓"
+    ]
+   ],
+   "size": 64
+  },
+  {
+   "fx": "numero",
+   "w": "son",
+   "antes": "Total",
+   "valor": "48 h",
+   "despues": "a la semana",
+   "y": 620,
+   "size": 300
+  },
+  {
+   "fx": "numero",
+   "w": "máximo",
+   "antes": "Desde el 1 de enero, máximo",
+   "valor": "46 h",
+   "despues": "a la semana",
+   "y": 620,
+   "size": 300
+  },
+  {
+   "fx": "palabra",
+   "w": "esas",
+   "texto": "2 horas de más<br>= horas extra",
+   "size": 120
+  },
+  {
+   "fx": "palabra",
+   "w": "dobles",
+   "texto": "Dobles,<br>cada semana 💸",
+   "size": 130
+  },
+  {
+   "fx": "sello",
+   "w": "todas",
+   "texto": "Todas las empresas",
+   "size": 84
+  },
+  {
+   "fx": "palabra",
+   "w": "calendario",
+   "texto": "El registro tiene<br>otro calendario.<br>La jornada, no.",
+   "size": 90
+  },
+  {
+   "fx": "numero",
+   "w": "lunes",
+   "n": 1,
+   "antes": "Revisa tus horarios antes del lunes",
+   "valor": "4",
+   "despues": "de enero 📅",
+   "y": 620,
+   "size": 320
+  },
+  {
+   "fx": "palabra",
+   "w": "checkonoff",
+   "texto": "Ves quién pasa<br>de 46 h",
+   "sub": "Con CheckONOFF",
+   "size": 120
+  },
+  {
+   "fx": "cierre",
+   "w": "escríbenos",
+   "cta": "GUÍA",
+   "ctaVerbo": "Escríbenos",
+   "linea": "al WhatsApp +52 440 180 2213"
+  }
+ ]
+}

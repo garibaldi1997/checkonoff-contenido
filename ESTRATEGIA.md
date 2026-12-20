@@ -414,3 +414,31 @@ Ver `guias/notas-guia-40h.md` §13. Desde hoy, todo contenido (reels, carruseles
 - Lo que SÍ aplica a todas desde el 1/01/2027: jornada de 46 h y topes de horas extra. Ángulo de venta: "aunque tu fecha del registro sea 2029 o 2030, la reducción de jornada te cuesta desde enero: mide hoy".
 - Para grandes empresas: urgencia real ("te quedan 4 meses: 1 de mayo de 2027").
 - Anuncios pausados de campana/anuncios/*.json usan el mensaje viejo: reescribirlos antes de reactivar cualquier campaña.
+
+## Aprendizajes semana 51 (14–18/12/2026)
+| Día | Reel | Estilo · voz | Alcance IG | Vistas | Retención | Guardados |
+|---|---|---|---|---|---|---|
+| Lun 14 | hora de comida | linea · hombre | 22 | 28 | 19.0 s | 0 |
+| Mar 15 | falta sin checar | claro · mujer | 6 | 7 | 12.4 s | 0 |
+| Mié 16 | turno mixto/nocturno | vibrante · hombre | 12 | 13 | 3.2 s | 0 |
+| Jue 17 | checó en vacaciones | papel · mujer | 1 | 1 | 6.1 s | 0 |
+| Vie 18 | 13 h pagadas | noche · hombre | 111 | 123 | 9.0 s | 1 |
+1. **Viernes + “dos datos que no cuadran + pregunta” = los dos mejores reels de la historia** (11/12: 103; 18/12: 111). Semana 52: los 5 ganchos siguen el molde y el viernes 25 se publica aunque sea Navidad.
+2. **La voz de hombre sigue ganando en alcance** (22, 12 y 111 contra 6 y 1). Se mantiene la alternancia por regla, pero los temas más fuertes van en lunes, miércoles y viernes con voz de hombre.
+3. **Mejor retención: 19 s** en el reel de la hora de comida (art. 64), un caso cotidiano con una regla poco conocida. Ese tema no se repite en la semana 52 para no gastarlo; el jueves usa otro “dos datos” cotidiano (checador vs. recibo).
+4. **El sello del miércoles (vibrante) retuvo solo 3.2 s**: el gancho de tipo de jornada es técnico. Mejor arrancar con una consecuencia de dinero u horas.
+5. **Carruseles (FB + LinkedIn): 0 reacciones y 0 compartidos otra vez.** Siguen solo en FB/LI mientras el dueño no decida si suben a Instagram.
+6. **LinkedIn personal no salió del 14 al 18/12** (token vencido). publicar.yml ya lo marca como ⏸️ sin fallar la corrida (100 de 100 corridas en verde desde el 18/12).
+7. **Seguidores sin cambio** (IG 2, FB 0 al 20/12).
+
+### Plan semana 52 (21–25/12/2026) · tema fuerte: calendario del registro por tamaño + semana de 46 h para todas
+| Día | Estilo | Formato | Gancho | Voz |
+|---|---|---|---|---|
+| Lun 21 | claro | número | Tu empresa tiene 80 personas. El registro te toca hasta 2029. ¿Entonces enero no te cambia nada? | hombre |
+| Mar 22 | papel | chat | Tu turno de día baja a 46 horas en enero. Tu turno de noche, no. ¿Por qué solo uno? | mujer |
+| Mié 23 | linea | diálogo | Solo 2 horas extra al día. Todas pagadas. Y aun así incumples. ¿Cómo? | hombre |
+| Jue 24 | noche | nota | El checador dice 12 horas. El recibo dice cero horas extra. ¿Quién tiene razón? | mujer |
+| Vie 25 | vibrante | palabra | Mismo horario que en 2026. Mismo sueldo. Y en enero ya pagas horas extra. ¿Cómo? | hombre |
+- Carruseles (FB + LI, 13:00): mar 22 “Historias de terror: edición fin de año”; jue 24 “¿Cuándo te toca el registro?” en 4 pasos.
+- Navidad: no hay datos sobre el 25 de diciembre en las notas de la guía, así que no se dice nada legal sobre ese día. El reel del 25 habla del 1 de enero.
+- LinkedIn personal (7:40): cartel lun · adivina el dato mar · comparativa mié · humor jue · nota a mano vie. El token personal sigue vencido; se programan igual.
