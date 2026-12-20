@@ -1,0 +1,12 @@
+#voz es-MX-DaliaNeural +6%
+Tu turno de día baja a cuarenta y seis horas en enero. Tu turno de noche, no. ¿Por qué solo uno?
+Pasa en una planta con tres turnos.
+La ley baja la semana poco a poco, hasta cuarenta horas en dos mil treinta.
+Pero cada turno ya tenía su máximo diario.
+Nocturno: siete horas al día, cuarenta y dos a la semana.
+Mixto: siete y media, cuarenta y cinco a la semana.
+Por eso en enero solo cambia el diurno.
+El mixto cambia en dos mil veintiocho. El nocturno, hasta dos mil treinta.
+Tres turnos, tres cuentas distintas.
+CheckONOFF calcula cada turno con su propio tope.
+Escríbenos GUÍA al WhatsApp.
