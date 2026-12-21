@@ -1,15 +1,15 @@
 {
- "revisado": "2026-12-14T09:59:02+00:00",
+ "revisado": "2026-12-21T01:14:36+00:00",
  "cuentas": {
   "runahr": {
-   "seguidores": 234684,
-   "publicaciones": 2539,
-   "mediana": 87.5
+   "seguidores": 234588,
+   "publicaciones": 2546,
+   "mediana": 148.0
   },
   "workymx": {
-   "seguidores": 4026,
-   "publicaciones": 1506,
-   "mediana": 10.0
+   "seguidores": 4024,
+   "publicaciones": 1513,
+   "mediana": 11.0
   },
   "buk.mx": {
    "seguidores": 507,
@@ -17,12 +17,12 @@
    "mediana": 92.0
   },
   "bizneohr": {
-   "seguidores": 682,
-   "publicaciones": 43,
+   "seguidores": 691,
+   "publicaciones": 45,
    "mediana": 8.0
   },
   "emprendedormx": {
-   "seguidores": 5831,
+   "seguidores": 5826,
    "publicaciones": 217,
    "mediana": 181.0
   }
@@ -30,62 +30,40 @@
  "destacados": [
   {
    "cuenta": "runahr",
-   "seguidores": 234684,
-   "veces_promedio": 105.2,
+   "seguidores": 234588,
+   "veces_promedio": 67.1,
    "tipo": "REELS",
-   "likes": 9109,
-   "comentarios": 31,
+   "likes": 9823,
+   "comentarios": 36,
    "fecha": "2026-11-25",
    "enlace": "https://www.instagram.com/reel/DgJTR_VB2c1/",
    "texto": "Mi mente ya está en la posada y mi calendario sigue insistiendo en que tenemos un proyecto pendiente. 🎄\n\n#Humor #VidaGodin #Viral #Navidad #RunaHR"
   },
   {
    "cuenta": "runahr",
-   "seguidores": 234684,
-   "veces_promedio": 21.2,
+   "seguidores": 234588,
+   "veces_promedio": 15.2,
    "tipo": "REELS",
-   "likes": 1825,
-   "comentarios": 11,
-   "fecha": "2026-11-22",
-   "enlace": "https://www.instagram.com/reel/DgDnUImBdL8/",
-   "texto": "La empresa planeando 2027 y tú viendo cómo llegar al lunes. \n\n#RunaHR #Humor #rrhh #worklife"
-  },
-  {
-   "cuenta": "runahr",
-   "seguidores": 234684,
-   "veces_promedio": 18.0,
-   "tipo": "FEED",
-   "likes": 1509,
-   "comentarios": 22,
-   "fecha": "2026-12-10",
-   "enlace": "https://www.instagram.com/p/Dgx6Lsqleya/",
-   "texto": "Seamos honestos: todos hemos sido al menos uno de estos en la fiesta navideña. 🎉 ¿Cuál te tocó este año? \n\n#RunaHR #posadas #coworkers #rrhh"
-  },
-  {
-   "cuenta": "runahr",
-   "seguidores": 234684,
-   "veces_promedio": 17.8,
-   "tipo": "REELS",
-   "likes": 1534,
-   "comentarios": 7,
+   "likes": 2226,
+   "comentarios": 9,
    "fecha": "2026-12-11",
    "enlace": "https://www.instagram.com/reel/Dg0e_JYB8wy/",
    "texto": "Yo no digo nada, pero mi cara ya opinó por mí. 😶\n\n#RunaHR #RRHH #Humor #godin"
   },
   {
    "cuenta": "runahr",
-   "seguidores": 234684,
-   "veces_promedio": 14.6,
-   "tipo": "REELS",
-   "likes": 1258,
-   "comentarios": 7,
-   "fecha": "2026-12-01",
-   "enlace": "https://www.instagram.com/reel/DgbMMC3BhAB/",
-   "texto": "Santa, este año no quiero regalos, quiero depósitos en mi cuenta. 🎄\n\n #RunaHR #Aguinaldo #NavidadGodin #HumorDeOficina"
+   "seguidores": 234588,
+   "veces_promedio": 14.7,
+   "tipo": "FEED",
+   "likes": 2072,
+   "comentarios": 34,
+   "fecha": "2026-12-10",
+   "enlace": "https://www.instagram.com/p/Dgx6Lsqleya/",
+   "texto": "Seamos honestos: todos hemos sido al menos uno de estos en la fiesta navideña. 🎉 ¿Cuál te tocó este año? \n\n#RunaHR #posadas #coworkers #rrhh"
   },
   {
    "cuenta": "bizneohr",
-   "seguidores": 682,
+   "seguidores": 691,
    "veces_promedio": 9.9,
    "tipo": "REELS",
    "likes": 52,
@@ -95,9 +73,20 @@
    "texto": "Summer mode: ON ☀️\nWe are so ready for the #BizneoSummerParty2026 and as always, we showed up and did it big 🎉\nGood music, even better people, and the best vibes of the year.\nThis is just the beginning… something special is coming 👀\n\n#teambizneo #LifeAtBizneo"
   },
   {
+   "cuenta": "runahr",
+   "seguidores": 234588,
+   "veces_promedio": 8.7,
+   "tipo": "REELS",
+   "likes": 1267,
+   "comentarios": 7,
+   "fecha": "2026-12-01",
+   "enlace": "https://www.instagram.com/reel/DgbMMC3BhAB/",
+   "texto": "Santa, este año no quiero regalos, quiero depósitos en mi cuenta. 🎄\n\n #RunaHR #Aguinaldo #NavidadGodin #HumorDeOficina"
+  },
+  {
    "cuenta": "workymx",
-   "seguidores": 4026,
-   "veces_promedio": 8.9,
+   "seguidores": 4024,
+   "veces_promedio": 8.1,
    "tipo": "FEED",
    "likes": 71,
    "comentarios": 6,
@@ -107,8 +96,8 @@
   },
   {
    "cuenta": "workymx",
-   "seguidores": 4026,
-   "veces_promedio": 8.3,
+   "seguidores": 4024,
+   "veces_promedio": 7.5,
    "tipo": "FEED",
    "likes": 62,
    "comentarios": 7,
@@ -118,7 +107,7 @@
   },
   {
    "cuenta": "bizneohr",
-   "seguidores": 682,
+   "seguidores": 691,
    "veces_promedio": 7.5,
    "tipo": "REELS",
    "likes": 51,
@@ -128,19 +117,8 @@
    "texto": "The most anticipated awards of the year... and the most fun. 🏆\n\nAt the #BizneoSummerParty2026, we also had our very own awards ceremony: the #BizneoTeamAwards2026 🎬✨\n\nBig categories, lots of applause, and a few faces that definitely weren’t expecting to hear their names... 👀😂\n\n#TeamBizneo #LifeAtBiz"
   },
   {
-   "cuenta": "runahr",
-   "seguidores": 234684,
-   "veces_promedio": 6.6,
-   "tipo": "REELS",
-   "likes": 568,
-   "comentarios": 2,
-   "fecha": "2026-11-20",
-   "enlace": "https://www.instagram.com/reel/Df-u007hvWD/",
-   "texto": "Viernes: pendientes cerrados, batería al 1%. 🪫🫠\n\nMándaselo a quien hoy sale en modo ahorro de energía.\n\n#RunaHR #VidaLaboral #Viernes"
-  },
-  {
    "cuenta": "bizneohr",
-   "seguidores": 682,
+   "seguidores": 691,
    "veces_promedio": 6.4,
    "tipo": "FEED",
    "likes": 45,
@@ -151,69 +129,47 @@
   },
   {
    "cuenta": "runahr",
-   "seguidores": 234684,
-   "veces_promedio": 4.2,
+   "seguidores": 234588,
+   "veces_promedio": 5.9,
    "tipo": "REELS",
-   "likes": 359,
-   "comentarios": 3,
-   "fecha": "2026-12-04",
-   "enlace": "https://www.instagram.com/reel/Dgi1CrtRx_Y/",
-   "texto": "Los jefes tienen un sexto sentido para detectar cuando ya guardaste tus cosas. \n\n#RunaHR #Humor #Jefes #VidaGodin"
-  },
-  {
-   "cuenta": "runahr",
-   "seguidores": 234684,
-   "veces_promedio": 4.1,
-   "tipo": "REELS",
-   "likes": 358,
-   "comentarios": 1,
-   "fecha": "2026-11-19",
-   "enlace": "https://www.instagram.com/reel/Df5w_cGhSgS/",
-   "texto": "Tantos años preparándonos para competir con la inteligencia artificial y nunca vimos venir a la verdadera competencia. \n\n#RunaHR #robertpattinson #IA #humordeoficina #vidagodin"
-  },
-  {
-   "cuenta": "runahr",
-   "seguidores": 234684,
-   "veces_promedio": 3.9,
-   "tipo": "FEED",
-   "likes": 313,
-   "comentarios": 8,
-   "fecha": "2026-12-09",
-   "enlace": "https://www.instagram.com/p/DgtROK-w35n/",
-   "texto": "¿Cuántas te han pasado? \nSé honesto, aquí nadie juzga.\n\nSi fueron más de 3… no es normal, aunque lo parezca.\n\n💬 Comenta tu número\n🔁 Compártelo con quien lo necesita\n\n#RunaHR #RRHH #CulturaLaboral #RecursosHumanos"
+   "likes": 861,
+   "comentarios": 4,
+   "fecha": "2026-12-16",
+   "enlace": "https://www.instagram.com/reel/DhBW8aXhRXL/",
+   "texto": "Nadie sabe de dónde sale tanta energía a las 6 de la tarde, pero ahí está. 🐕\n\n#runahr #humorlaboral #rrhh #godinez"
   },
   {
    "cuenta": "workymx",
-   "seguidores": 4026,
+   "seguidores": 4024,
    "veces_promedio": 3.5,
+   "tipo": "FEED",
+   "likes": 33,
+   "comentarios": 2,
+   "fecha": "2026-12-14",
+   "enlace": "https://www.instagram.com/p/Dg8h_6UoUFj/",
+   "texto": "Seis meses de Co-Worky. Así cerramos 2026 en la mesa correcta\n\nCon los aliados que este año decidieron construir con nosotros. Sin agenda, sin presentaciones. Una cena entre amigos donde cada silla tenía su nombre.\n\nHablamos de lo que nos dejó este año, de lo que soñamos para 2027 y de cómo seguir s"
+  },
+  {
+   "cuenta": "runahr",
+   "seguidores": 234588,
+   "veces_promedio": 3.3,
+   "tipo": "FEED",
+   "likes": 479,
+   "comentarios": 5,
+   "fecha": "2026-12-14",
+   "enlace": "https://www.instagram.com/p/Dg8NUBrw4Wu/",
+   "texto": "¿Ya pensaste en alguien? Ahora piensa en esto: ¿alguien le ha puesto un alto?\n\nUn compañero tóxico desgasta a todo el equipo, y cuando nadie hace nada, el mensaje es que \"aquí se vale\". \n\nLíderes: atender estas conductas a tiempo también es cuidar a su gente. 💜\n\nCuéntanos sin nombres 🤫 ¿cuál de esta"
+  },
+  {
+   "cuenta": "workymx",
+   "seguidores": 4024,
+   "veces_promedio": 3.2,
    "tipo": "FEED",
    "likes": 8,
    "comentarios": 9,
    "fecha": "2026-11-26",
    "enlace": "https://www.instagram.com/p/DgOINflF3pG/",
    "texto": "La STPS llega por la jornada 40. Esto presentas si tienes Worky.\n\nLa diferencia entre improvisar y estar listo es que tu sistema ya registró, cruzó y almacenó todo antes de que llegara la autoridad.\n\nAutomatiza el registro y blinda tu operación. Desliza para ver cómo.\n🔗 Escribenos por Dm para gendar"
-  },
-  {
-   "cuenta": "runahr",
-   "seguidores": 234684,
-   "veces_promedio": 3.1,
-   "tipo": "REELS",
-   "likes": 275,
-   "comentarios": 0,
-   "fecha": "2026-11-30",
-   "enlace": "https://www.instagram.com/reel/DgYnsoGxNg0/",
-   "texto": "Mientras la gráfica vaya para arriba, yo también voy a sonreír.\n\n#RunaHR #HumorDeOficina #VidaGodin #KPIs"
-  },
-  {
-   "cuenta": "workymx",
-   "seguidores": 4026,
-   "veces_promedio": 3.1,
-   "tipo": "FEED",
-   "likes": 22,
-   "comentarios": 3,
-   "fecha": "2026-10-28",
-   "enlace": "https://www.instagram.com/p/DfDdYgLlKVq/",
-   "texto": "Así vivimos la conversación que toda empresa en México debería tener.\n\nEsta mañana en Monterrey abrimos la pregunta que define el 2027:\n\n40 horas: ¿costo o ventaja competitiva?\n\nCon Álvaro García (Grupo Prodensa / INDEX), Karem Barraza (Goodyear), Daniela Pisanty y Francisco Udave (Santamarina + Ste"
   }
  ],
  "fallas": [
