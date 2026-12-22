@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-22T13:40:33+00:00",
+  "actualizado": "2026-12-22T20:01:27+00:00",
   "publicaciones": {
     "2026-10-19-sabias-carga-prueba": {
       "tipo": "imagen",
@@ -2426,6 +2426,17 @@
         "comentarios": 0,
         "compartidos": 0,
         "permalink": "/reel/1056883744125701/"
+      }
+    },
+    "2026-12-22-carrusel-terror-fin-de-ano": {
+      "tipo": "carrusel",
+      "fecha": "2026-12-22T13:00:00-06:00",
+      "tema": "👻 Historias de terror de la quincena: edición fin de año.",
+      "facebook": {
+        "reacciones": 0,
+        "comentarios": 0,
+        "compartidos": 0,
+        "permalink": "https://www.facebook.com/122098590447512173/posts/122126369361512173"
       }
     }
   }
