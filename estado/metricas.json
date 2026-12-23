@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-22T20:01:27+00:00",
+  "actualizado": "2026-12-23T13:40:34+00:00",
   "publicaciones": {
     "2026-10-19-sabias-carga-prueba": {
       "tipo": "imagen",
@@ -2437,6 +2437,30 @@
         "comentarios": 0,
         "compartidos": 0,
         "permalink": "https://www.facebook.com/122098590447512173/posts/122126369361512173"
+      }
+    },
+    "2026-12-22-reel-turno-de-noche": {
+      "tipo": "reel",
+      "fecha": "2026-12-22T18:00:00-06:00",
+      "tema": "Tu turno de día baja a 46 horas en enero. Tu turno de noche, no. ¿Por qué solo uno? 🤔",
+      "instagram": {
+        "id": "18105253748436527",
+        "comments_count": 0,
+        "like_count": 0,
+        "media_product_type": "REELS",
+        "permalink": "https://www.instagram.com/reel/DhRSu03gcOW/",
+        "reach": 0,
+        "saved": 0,
+        "shares": 0,
+        "views": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      },
+      "facebook": {
+        "reacciones": 0,
+        "comentarios": 0,
+        "compartidos": 0,
+        "permalink": "/reel/2960759590990501/"
       }
     }
   }
