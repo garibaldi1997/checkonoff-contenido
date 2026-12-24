@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-23T19:42:07+00:00",
+  "actualizado": "2026-12-24T13:40:35+00:00",
   "publicaciones": {
     "2026-10-19-sabias-carga-prueba": {
       "tipo": "imagen",
@@ -2452,15 +2452,39 @@
         "reach": 0,
         "saved": 0,
         "shares": 0,
-        "views": 0,
-        "ig_reels_avg_watch_time": 0,
-        "ig_reels_video_view_total_time": 0
+        "views": 1,
+        "ig_reels_avg_watch_time": 1095,
+        "ig_reels_video_view_total_time": 1095
       },
       "facebook": {
         "reacciones": 0,
         "comentarios": 0,
         "compartidos": 0,
         "permalink": "/reel/2960759590990501/"
+      }
+    },
+    "2026-12-23-reel-dos-horas-extra": {
+      "tipo": "reel",
+      "fecha": "2026-12-23T18:00:00-06:00",
+      "tema": "Solo 2 horas extra al día. Todas pagadas. Y aun así incumples. ¿Cómo? 🤔",
+      "instagram": {
+        "id": "18387901627242042",
+        "comments_count": 0,
+        "like_count": 0,
+        "media_product_type": "REELS",
+        "permalink": "https://www.instagram.com/reel/DhT3gUSxGOo/",
+        "reach": 2,
+        "saved": 0,
+        "shares": 0,
+        "views": 2,
+        "ig_reels_avg_watch_time": 2075,
+        "ig_reels_video_view_total_time": 4151
+      },
+      "facebook": {
+        "reacciones": 0,
+        "comentarios": 0,
+        "compartidos": 0,
+        "permalink": "/reel/1715127229964665/"
       }
     }
   }
