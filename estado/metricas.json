@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-24T13:40:35+00:00",
+  "actualizado": "2026-12-24T19:39:57+00:00",
   "publicaciones": {
     "2026-10-19-sabias-carga-prueba": {
       "tipo": "imagen",
@@ -2485,6 +2485,17 @@
         "comentarios": 0,
         "compartidos": 0,
         "permalink": "/reel/1715127229964665/"
+      }
+    },
+    "2026-12-24-carrusel-cuando-te-toca": {
+      "tipo": "carrusel",
+      "fecha": "2026-12-24T13:00:00-06:00",
+      "tema": "¿Cuándo te toca el registro electrónico de jornada? 📅",
+      "facebook": {
+        "reacciones": 0,
+        "comentarios": 0,
+        "compartidos": 0,
+        "permalink": "https://www.facebook.com/122098590447512173/posts/122126892183512173"
       }
     }
   }
