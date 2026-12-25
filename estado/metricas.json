@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-24T19:39:57+00:00",
+  "actualizado": "2026-12-25T13:40:32+00:00",
   "publicaciones": {
     "2026-10-19-sabias-carga-prueba": {
       "tipo": "imagen",
@@ -2496,6 +2496,30 @@
         "comentarios": 0,
         "compartidos": 0,
         "permalink": "https://www.facebook.com/122098590447512173/posts/122126892183512173"
+      }
+    },
+    "2026-12-24-reel-checador-vs-recibo": {
+      "tipo": "reel",
+      "fecha": "2026-12-24T18:00:00-06:00",
+      "tema": "El checador dice 12 horas. El recibo de nómina dice cero horas extra. ¿Quién tiene razón? ",
+      "instagram": {
+        "id": "18101242475156390",
+        "comments_count": 0,
+        "like_count": 0,
+        "media_product_type": "REELS",
+        "permalink": "https://www.instagram.com/reel/DhWcPojqVWg/",
+        "reach": 17,
+        "saved": 0,
+        "shares": 0,
+        "views": 15,
+        "ig_reels_avg_watch_time": 2633,
+        "ig_reels_video_view_total_time": 39502
+      },
+      "facebook": {
+        "reacciones": 0,
+        "comentarios": 0,
+        "compartidos": 0,
+        "permalink": "/reel/1496877421973120/"
       }
     }
   }
