@@ -1,5 +1,5 @@
 # Aprendizajes automáticos
-_Actualizado: 25/12/2026 07:42 CDMX · 115 posts con más de 24 h (historias excluidas)._
+_Actualizado: 25/12/2026 13:31 CDMX · 116 posts con más de 24 h (historias excluidas)._
 
 ## Seguidores
 - **checkonoff** (2026-12-25): Instagram 2 (+2 desde 2026-10-15), Facebook 0 (+0)
@@ -10,22 +10,22 @@ _Actualizado: 25/12/2026 07:42 CDMX · 115 posts con más de 24 h (historias exc
 - **Sábado, 11 de la noche: llegan fotos de la libreta de asistencia por WhatsApp. 📸** · reel · sábado 18:00 · alcance 124, vistas 138, guardados 0, compartidos 0, comentarios 0
 
 ## Peores 3 (no repetir ese gancho/formato/hora tal cual)
-- **Cierra 2026 con tu registro de jornada listo. ✅** · carrusel · jueves 13:00 · alcance 0, puntaje 0
 - **👻 Historias de terror de la quincena: edición fin de año.** · carrusel · martes 13:00 · alcance 0, puntaje 0
 - **Tu turno de día baja a 46 horas en enero. Tu turno de noche, no. ¿Por qué solo uno? 🤔** · reel · martes 18:00 · alcance 0, puntaje 0
+- **¿Cuándo te toca el registro electrónico de jornada? 📅** · carrusel · jueves 13:00 · alcance 0, puntaje 0
 
 ### Por formato
 | | posts | alcance prom. | puntaje prom. |
 |---|---|---|---|
 | reel | 53 | 23 | 0.4 |
-| carrusel | 45 | 4 | 0.4 |
+| carrusel | 46 | 4 | 0.3 |
 | imagen | 17 | 1 | 0.0 |
 
 ### Por horario
 | | posts | alcance prom. | puntaje prom. |
 |---|---|---|---|
 | tarde (16–19) | 54 | 22 | 0.4 |
-| mediodía (12–15) | 50 | 4 | 0.2 |
+| mediodía (12–15) | 51 | 4 | 0.2 |
 | noche (20–5) | 3 | 2 | 1.3 |
 | mañana (6–11) | 8 | 1 | 0.0 |
 
@@ -37,7 +37,7 @@ _Actualizado: 25/12/2026 07:42 CDMX · 115 posts con más de 24 h (historias exc
 | miércoles | 23 | 14 | 0.7 |
 | lunes | 15 | 13 | 0.1 |
 | martes | 20 | 6 | 0.2 |
-| jueves | 27 | 6 | 0.0 |
+| jueves | 28 | 6 | 0.0 |
 | domingo | 5 | 2 | 0.0 |
 
 ## Reglas para el siguiente post
