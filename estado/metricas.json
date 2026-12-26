@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-25T19:27:43+00:00",
+  "actualizado": "2026-12-26T13:40:33+00:00",
   "publicaciones": {
     "2026-10-19-sabias-carga-prueba": {
       "tipo": "imagen",
@@ -2508,18 +2508,42 @@
         "like_count": 0,
         "media_product_type": "REELS",
         "permalink": "https://www.instagram.com/reel/DhWcPojqVWg/",
-        "reach": 18,
+        "reach": 19,
         "saved": 0,
         "shares": 0,
         "views": 17,
-        "ig_reels_avg_watch_time": 2747,
-        "ig_reels_video_view_total_time": 43967
+        "ig_reels_avg_watch_time": 2629,
+        "ig_reels_video_view_total_time": 44698
       },
       "facebook": {
         "reacciones": 0,
         "comentarios": 0,
         "compartidos": 0,
         "permalink": "/reel/1496877421973120/"
+      }
+    },
+    "2026-12-25-reel-mismo-horario-enero": {
+      "tipo": "reel",
+      "fecha": "2026-12-25T18:00:00-06:00",
+      "tema": "Mismo horario que en 2026. Mismo sueldo. Y en enero ya pagas horas extra. ¿Cómo? 🤔",
+      "instagram": {
+        "id": "18242597071319832",
+        "comments_count": 0,
+        "like_count": 0,
+        "media_product_type": "REELS",
+        "permalink": "https://www.instagram.com/reel/DhZBEUYhwhc/",
+        "reach": 11,
+        "saved": 0,
+        "shares": 0,
+        "views": 10,
+        "ig_reels_avg_watch_time": 2398,
+        "ig_reels_video_view_total_time": 23988
+      },
+      "facebook": {
+        "reacciones": 0,
+        "comentarios": 0,
+        "compartidos": 0,
+        "permalink": "/reel/1191467370578416/"
       }
     }
   }
