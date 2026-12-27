@@ -24,5 +24,11 @@ Reemplaza a `plantillas/efectos` para todos los reels nuevos de CheckONOFF. GSAP
 - La pantalla del producto va plana y legible, no inclinada en 3D.
 - **Variedad:** no repetir la metáfora de otro reel. Ideas: reloj gigante que aplasta el horario, báscula checador contra recibo, calendario que se deshoja, fila de camiones, dominó de retardos, rompecabezas de turnos.
 
+## Personas reales (regla del dueño, 27/12/2026)
+- `recortar.py foto.jpg gente/<n>.png` recorta a la persona; `await M.gente('./gente/<n>.png', alto)` la pone de pie en el mundo 3D, con sombra.
+- **La persona real protagoniza** (gancho, dolor y cierre); los objetos 3D explican la cuenta. Los muñecos quedan solo para multitudes, nunca como protagonistas.
+- Foto nueva siempre: `scripts/fotos.py revisar` y `usar`. Personas mexicanas o latinas, en su lugar de trabajo.
+- La cara no se deforma ni se edita; se mueve el recorte completo. No se le inventa nombre, cargo ni testimonio.
+
 ## Licencias
 Three.js: MIT. GSAP: licencia estándar gratuita. Remotion y el programa HyperFrames NO se usan para producir (Remotion cobra a empresas de más de 3 personas y HyperFrames manda datos de uso); solo se aplican sus reglas.

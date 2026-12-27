@@ -47,6 +47,14 @@ export async function mundo({ fov = 30 } = {}) {
     g.computeBoundingBox(); const b = g.boundingBox; g.translate(-(b.min.x + b.max.x) / 2, -b.min.y, -prof / 2);
     const m = new THREE.Mesh(g, mat(c, { roughness: .32 })); m.castShadow = m.receiveShadow = true; const G = new THREE.Group(); G.add(m); G.ancho = b.max.x - b.min.x; s.add(G); return G;
   }
+  // persona REAL: recorte de foto (recortar.py) de pie en el mundo 3D, con sombra; el origen queda en la base
+  async function gente(url, alto) {
+    const tx = await new THREE.TextureLoader().loadAsync(url); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
+    const w = alto * tx.image.width / tx.image.height, g = new THREE.PlaneGeometry(w, alto); g.translate(0, alto / 2, 0);
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: tx, transparent: true, alphaTest: .04, side: THREE.DoubleSide, fog: false })); m.castShadow = true;
+    m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tx, alphaTest: .5, side: THREE.DoubleSide });
+    const G = new THREE.Group(); G.add(m); G.ancho = w; s.add(G); return G;
+  }
   const gC = new THREE.CapsuleGeometry(.36, .52, 8, 20), gH = new THREE.SphereGeometry(.31, 24, 18), gP = new THREE.SphereGeometry(.335, 24, 14, 0, Math.PI * 2, 0, Math.PI * .5), gO = new THREE.SphereGeometry(.042, 8, 8), gB = new THREE.CapsuleGeometry(.1, .38, 6, 10), gS = new THREE.TorusGeometry(.075, .016, 6, 14, Math.PI);
   const PIEL = ['#C98B62', '#A9693F', '#E0AC82', '#8A5532', '#BE7E52'], ROPA = [C.verde, C.navy, '#FFFFFF', '#5B7BD8', '#8FD3AE'], PELO = ['#1d1512', '#2b1c14', '#120f12', '#4a3020'];
   function persona(i) {
@@ -71,7 +79,7 @@ export async function mundo({ fov = 30 } = {}) {
     cam.position.set(ojo.x, ojo.y, ojo.z); cam.lookAt(mira.x, mira.y, mira.z); cam.rotateZ(ojo.giro); r.render(s, cam);
   }
   const v = new THREE.Vector3(), aPantalla = (x, y, z) => { cam.updateMatrixWorld(); v.set(x, y, z).project(cam); return [(v.x + 1) * 540, (1 - v.y) * 960]; };
-  return { s, cam, ojo, mira, amb, color, lote, bloque, bloqueRect, texto3d, persona, mat, dibuja, aPantalla };
+  return { s, cam, ojo, mira, amb, color, lote, bloque, bloqueRect, texto3d, persona, gente, mat, dibuja, aPantalla };
 }
 
 const marca = (linea, k) => { let on = false; return linea.trim().split(' ').map(w => { const ab = w.includes('*') && !on, n = (w.match(/\*/g) || []).length; if (ab) on = true; const h = `<${on ? 'b' : 'i'}>${w.replace(/\*/g, '')}</${on ? 'b' : 'i'}>`; if ((ab && n === 2) || (!ab && n === 1)) on = false; return h; }).join(' '); };

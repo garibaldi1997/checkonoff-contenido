@@ -484,3 +484,6 @@ Todos los reels en formato v3 (`plantillas/motion/`), 18:00.
 - **Innova-Tec (borradores por aprobar):** mar 29 Dieloxia en día festivo; jue 31 los 4 datos que pide la STPS.
 - **Grupo:** lun dato de ley (59 h) · mié plantilla de aviso de cambio de horario · vie pregunta del turno mixto (respuesta el lunes 4: 45 horas, porque el turno de 2:00 p. m. a 9:30 p. m. tiene 1.5 h nocturnas).
 - Imágenes de la semana: `node plantillas/semana53/render_imagenes.js`.
+
+### Personas reales + 3D (pedido del dueño, 27/12/2026)
+Le gustó el 3D, pero pidió no perder la esencia de personas reales. **Todo reel v3 lleva al menos una persona real** (foto recortada, mexicana o latina, nunca repetida) en el gancho y en otra escena; el 3D explica la cuenta. Los carruseles alternan: de los 2 de la semana, al menos 1 lleva persona real. Cómo se hace: `plantillas/motion/README.md`.
