@@ -477,7 +477,7 @@ Todos los reels en formato v3 (`plantillas/motion/`), 18:00.
 | Mar 29 | v3 · báscula | comparación | Dos sucursales y una sola fecha para el registro | mujer |
 | Mié 30 | v3 · dominó | cadena | Diez minutos que tiran todo lo demás | hombre |
 | Jue 31 | v3 · escalera | recorrido | De 48 a 40 horas, un escalón por año | mujer |
-| Vie 1 | v3 · persona sola en la planta | historia | Una persona sola en la planta | hombre |
+| Vie 1 | v3 · barra de chocolate de 48 cuadros | historia | "Desde hoy, tu turno de día trabaja 2 horas menos. Y le pagas exactamente lo mismo. ¿Por qué?" | hombre |
 (El texto final de cada gancho está en `calendario.json`.)
 - **Carruseles (FB + LI, 13:00):** mar 29 “Historias de terror: edición prenómina”; jue 31 “El primer día de alguien nuevo” en 4 pasos. Diseño nuevo: objeto grande, texto grande, sin emojis como dibujo, serie abajo y logo solo en la última lámina.
 - **LinkedIn personal (7:40):** lun cartel (comida, arts. 63 y 64) · mar adivina el dato (59 horas) · mié comparativa (dos semanas de 46 h) · jue humor (el propósito) · vie nota a mano (tres propósitos). Se programan aunque el token siga vencido.
