@@ -442,3 +442,11 @@ Ver `guias/notas-guia-40h.md` §13. Desde hoy, todo contenido (reels, carruseles
 - Carruseles (FB + LI, 13:00): mar 22 “Historias de terror: edición fin de año”; jue 24 “¿Cuándo te toca el registro?” en 4 pasos.
 - Navidad: no hay datos sobre el 25 de diciembre en las notas de la guía, así que no se dice nada legal sobre ese día. El reel del 25 habla del 1 de enero.
 - LinkedIn personal (7:40): cartel lun · adivina el dato mar · comparativa mié · humor jue · nota a mano vie. El token personal sigue vencido; se programan igual.
+
+## Reels v3: movimiento 3D (pedido del dueño, 27/12/2026)
+El dueño mandó un video con 6 skills de animación (LottieFiles, Three.js, Remotion, GSAP, HyperFrames, Impeccable) y pidió usarlas para mejorar el contenido.
+- **Diagnóstico de lo anterior:** texto casi quieto sobre fondo oscuro, frases encimadas en los cambios, emojis como dibujo, 1 s de silencio entre frases.
+- **Desde el 28/12/2026 TODOS los reels de CheckONOFF se hacen con `plantillas/motion/`** (leer su README antes de empezar). `plantillas/efectos` queda solo como respaldo si el motor nuevo falla.
+- Se mantienen: guion de 8 piezas, molde "dos datos que no cuadran", ≤ 45 s (mejor 35–40), logo solo al cierre, voces de Edge, reglas legales de §13 de las notas.
+- Cada reel lleva su propia metáfora física; no se cambia solo el texto de otro reel.
+- **Medición:** comparar alcance y retención de los reels v3 contra el promedio de las semanas 51 y 52 (sin contar el 24 y 25/12 por festivos). No dar por ganador el formato con menos de 5 reels medidos.

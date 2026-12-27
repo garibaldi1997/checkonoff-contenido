@@ -1,0 +1,13 @@
+<!doctype html><html lang="es"><head><link rel="icon" href="data:,"><meta charset="utf-8"><style>
+@font-face{font-family:NU;font-weight:900;src:url(lib/nunito_900.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1330}
+#gl,#dom{position:absolute;inset:0;width:1080px;height:1920px}#dom{font-family:NU;font-weight:900}
+.titulo,.sub{position:absolute;text-align:center;line-height:1.02;letter-spacing:-.015em}
+.titulo i,.titulo b,.sub i,.sub b{display:inline-block;font-style:normal;font-weight:900}.titulo b{color:var(--k,#EE4037)}
+.sub{left:90px;width:900px;top:1284px;font-size:64px;line-height:1}.sub>div{display:inline-block;padding:16px 34px 20px;border-radius:26px}.sub b{color:var(--k)}
+.neg{--k:#0B1330;z-index:3}
+</style><script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script><script src="lib/gsap.min.js"></script></head>
+<body><canvas id="gl" width="1080" height="1920"></canvas><div id="dom"></div>
+<script type="module">
+try{const m=await import('./reels/'+new URLSearchParams(location.search).get('r')+'.js');await document.fonts.load('900 60px NU');const x=await m.default();window.render=t=>{x.tl.seek(t,true);x.dibuja();x.cuadro&&x.cuadro(t);};window.INFO={dur:x.dur,sfx:x.sfx};window.LISTO=1}catch(e){window.ERROR=String(e&&e.stack||e)}
+</script></body></html>
