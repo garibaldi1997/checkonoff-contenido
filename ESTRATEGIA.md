@@ -450,3 +450,37 @@ El dueño mandó un video con 6 skills de animación (LottieFiles, Three.js, Rem
 - Se mantienen: guion de 8 piezas, molde "dos datos que no cuadran", ≤ 45 s (mejor 35–40), logo solo al cierre, voces de Edge, reglas legales de §13 de las notas.
 - Cada reel lleva su propia metáfora física; no se cambia solo el texto de otro reel.
 - **Medición:** comparar alcance y retención de los reels v3 contra el promedio de las semanas 51 y 52 (sin contar el 24 y 25/12 por festivos). No dar por ganador el formato con menos de 5 reels medidos.
+
+## Aprendizajes semana 52 (21–25/12/2026)
+| Día | Reel | Estilo · formato · voz | Alcance IG | Vistas | Retención | Guardados |
+|---|---|---|---|---|---|---|
+| Lun 21 | registro por tamaño | claro · número · hombre | 8 | 13 | 7.5 s | 0 |
+| Mar 22 | turno de noche | papel · chat · mujer | 0 | 1 | 1.1 s | 0 |
+| Mié 23 | dos horas extra | linea · diálogo · hombre | 2 | 2 | 2.1 s | 0 |
+| Jue 24 | checador vs. recibo | noche · nota · mujer | 19 | 17 | 2.6 s | 0 |
+| Vie 25 | mismo horario | vibrante · palabra · hombre | 12 | 12 | 2.4 s | 0 |
+1. **Semana floja: 8 de alcance promedio y 3.1 s de retención** (semana 51: 30 y 9.9 s). Navidad pudo influir, pero lunes a miércoles ya venían bajos. Con números tan chicos no se puede culpar a un solo factor.
+2. **El molde “dos datos que no cuadran” no garantiza alcance.** El viernes 25 lo usó y llegó a 12 (11/12: 103; 18/12: 111). La ventaja del viernes queda por confirmar el 1 de enero, que también es festivo.
+3. **La voz no explica la diferencia:** hombre 8, 2 y 12; mujer 0 y 19. Se deja de asignar el tema fuerte por voz.
+4. **La gente se va en los primeros 3 segundos** en 4 de 5 reels. Es lo que el formato v3 debe mejorar: la retención manda sobre el alcance al compararlo.
+5. **Carruseles (FB + LinkedIn):** 0 reacciones y 0 compartidos en Facebook en los dos. LinkedIn no da métricas aquí.
+6. **Seguidores sin cambio** al 27/12: IG 2, FB 0.
+7. **Tokens de LinkedIn:** el personal sigue vencido y el de la página de CheckONOFF (también lo usan Dieloxia e Innova-Tec) venció entre el 26/12 a las 12:01 y el 27/12 en la mañana. Instagram y Facebook no dependen de él. Las 100 corridas más recientes de publicar.yml terminaron en verde.
+
+**Base para medir los reels v3** (semanas 51 y 52 sin 24 y 25/12, 8 reels): alcance promedio 20, retención promedio 7.6 s. El reel del 18/12 (111) sube mucho ese promedio: la mediana de alcance es 7.
+
+### Plan semana 53 (28/12/2026–01/01/2027) · tema fuerte: la primera semana de 46 horas
+Todos los reels en formato v3 (`plantillas/motion/`), 18:00.
+| Día | Estilo | Formato | Gancho | Voz |
+|---|---|---|---|---|
+| Lun 28 | v3 · bloques 3D | cuenta | 60 horas extra a la semana y nadie trabajó más. ¿Cómo? | hombre |
+| Mar 29 | v3 · báscula | comparación | Dos sucursales y una sola fecha para el registro | mujer |
+| Mié 30 | v3 · dominó | cadena | Diez minutos que tiran todo lo demás | hombre |
+| Jue 31 | v3 · escalera | recorrido | De 48 a 40 horas, un escalón por año | mujer |
+| Vie 1 | v3 · persona sola en la planta | historia | Una persona sola en la planta | hombre |
+(El texto final de cada gancho está en `calendario.json`.)
+- **Carruseles (FB + LI, 13:00):** mar 29 “Historias de terror: edición prenómina”; jue 31 “El primer día de alguien nuevo” en 4 pasos. Diseño nuevo: objeto grande, texto grande, sin emojis como dibujo, serie abajo y logo solo en la última lámina.
+- **LinkedIn personal (7:40):** lun cartel (comida, arts. 63 y 64) · mar adivina el dato (59 horas) · mié comparativa (dos semanas de 46 h) · jue humor (el propósito) · vie nota a mano (tres propósitos). Se programan aunque el token siga vencido.
+- **Innova-Tec (borradores por aprobar):** mar 29 Dieloxia en día festivo; jue 31 los 4 datos que pide la STPS.
+- **Grupo:** lun dato de ley (59 h) · mié plantilla de aviso de cambio de horario · vie pregunta del turno mixto (respuesta el lunes 4: 45 horas, porque el turno de 2:00 p. m. a 9:30 p. m. tiene 1.5 h nocturnas).
+- Imágenes de la semana: `node plantillas/semana53/render_imagenes.js`.

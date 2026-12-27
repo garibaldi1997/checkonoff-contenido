@@ -1,0 +1,23 @@
+{
+ "semana": 53,
+ "mensajes": [
+  {
+   "fecha": "2026-12-28",
+   "tipo": "texto",
+   "tema": "Dato de ley: máximo total de horas a la semana en 2027 (59)",
+   "texto": "⚖️ *Dato de ley del lunes*\n\nEn 2027, una persona con jornada diurna puede trabajar *hasta 59 horas a la semana*, contando todo el tiempo extra que permite la ley:\n\n• *46* horas ordinarias (art. 59 LFT)\n• *9* horas extra dobles (art. 66)\n• *4* horas extra triples (art. 68)\n\nEn 2026 el máximo es de 61, así que tu margen baja 2 horas por persona.\n\nY hay tres límites que también se revisan:\n• Máximo *4 horas extra al día*\n• Máximo *4 días* con horas extra a la semana\n• Ningún día de más de *12 horas*, sumando jornada y extra\n\n¿Alguien de tu equipo pasó de 59 horas en diciembre? 👇"
+  },
+  {
+   "fecha": "2026-12-30",
+   "tipo": "texto",
+   "tema": "Plantilla: aviso de cambio de horario por la semana de 46 horas",
+   "texto": "📝 *Plantilla del miércoles: aviso de cambio de horario*\n\nPara copiar, ajustar y entregar antes del lunes 4 de enero:\n\n———\n*Asunto:* Ajuste de horario a partir del 1 de enero de 2027\n\nEstimado(a) *[nombre]*:\n\nDesde el 1 de enero de 2027 la jornada diurna máxima es de *46 horas a la semana* (art. 59 de la Ley Federal del Trabajo). Tu nuevo horario será:\n\n• Lunes a viernes: de *[hora]* a *[hora]*\n• Sábado: de *[hora]* a *[hora]*\n• Día de descanso: *[día]*\n\nEste ajuste *no reduce tu salario ni tus prestaciones*. El tiempo extra solo se trabaja con autorización previa de *[nombre del jefe]*.\n\nFecha y firma de enterado(a): ____________\n———\n\n📌 Antes de entregarlo, revisa que ningún día ordinario pase de *8 horas* (art. 61) y consulta con tu abogado si también debes actualizar el contrato.\n\n¿Ya avisaron en tu empresa? 👇"
+  },
+  {
+   "fecha": "2027-01-01",
+   "tipo": "texto",
+   "tema": "Año nuevo + pregunta: tope semanal del turno mixto en 2027",
+   "texto": "🎉 *Feliz 2027 a toda la comunidad*\n\nDesde hoy la semana diurna es de 46 horas. Les dejo una pregunta para el café:\n\nUna persona trabaja de lunes a sábado, de *2:00 p. m. a 9:30 p. m.* ¿Cuál es su máximo de horas ordinarias a la semana en 2027?\n\nA) 46 horas\nB) 45 horas\nC) 42 horas\n\nResponde con la letra. El lunes les compartimos la respuesta y el porqué. ¡Buen descanso! 👇"
+  }
+ ]
+}
