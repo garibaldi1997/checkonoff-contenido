@@ -40,6 +40,7 @@ export async function mundo({ fov = 30 } = {}) {
     const it = Array.from({ length: n }, (_, i) => ({ x: 0, y: 0, z: 0, s: 0, rx: 0, ry: 0, rz: 0, c: colores ? colores(i) : null }));
     s.add(m); lotes.push([m, it]); return it;
   }
+  const bloqueRect = (w, h, p, r = .07) => new RoundedBoxGeometry(w, h, p, 4, Math.min(r, p * .45));
   const bloque = (t = .72) => new RoundedBoxGeometry(t, t, t, 4, t * .16);
   function texto3d(str, alto, prof, c) {
     const g = new TextGeometry(str, { font, size: alto, depth: prof, curveSegments: 8, bevelEnabled: true, bevelThickness: alto * .07, bevelSize: alto * .045, bevelSegments: 5 });
@@ -70,7 +71,7 @@ export async function mundo({ fov = 30 } = {}) {
     cam.position.set(ojo.x, ojo.y, ojo.z); cam.lookAt(mira.x, mira.y, mira.z); cam.rotateZ(ojo.giro); r.render(s, cam);
   }
   const v = new THREE.Vector3(), aPantalla = (x, y, z) => { cam.updateMatrixWorld(); v.set(x, y, z).project(cam); return [(v.x + 1) * 540, (1 - v.y) * 960]; };
-  return { s, cam, ojo, mira, amb, color, lote, bloque, texto3d, persona, mat, dibuja, aPantalla };
+  return { s, cam, ojo, mira, amb, color, lote, bloque, bloqueRect, texto3d, persona, mat, dibuja, aPantalla };
 }
 
 const marca = (linea, k) => { let on = false; return linea.trim().split(' ').map(w => { const ab = w.includes('*') && !on, n = (w.match(/\*/g) || []).length; if (ab) on = true; const h = `<${on ? 'b' : 'i'}>${w.replace(/\*/g, '')}</${on ? 'b' : 'i'}>`; if ((ab && n === 2) || (!ab && n === 1)) on = false; return h; }).join(' '); };
