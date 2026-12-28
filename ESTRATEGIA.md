@@ -1,3 +1,5 @@
+> **Desde el 28/12/2026 manda `equipo/README.md`.** Los moldes creativos de este archivo (8 piezas, cierre GUÍA, hashtags fijos, todo en v3) son referencia, no obligación. Los límites legales, de fotos, de marca y de anuncios siguen vigentes.
+
 # Estrategia de contenido · CheckONOFF
 
 **Meta:** 100,000 seguidores de RRHH en Instagram y Facebook, convertidos en pruebas gratis de 14 días en checkonoff.mx.

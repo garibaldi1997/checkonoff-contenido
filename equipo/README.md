@@ -1,0 +1,32 @@
+# Equipo de contenido (desde el 28/12/2026)
+
+Pedido del dueño: "no quiero que todos sean iguales en estructura y apariencia… que no sea repetitivo y muy bot… que actúen como humanos, sean autónomos y capaces de aprender y mejorar… no necesariamente como se dio la instrucción".
+**Este archivo manda sobre los moldes viejos de ESTRATEGIA.md** (guion de 8 piezas, cierre GUÍA, bloque fijo de hashtags, un reel diario obligatorio).
+
+## Quién hace qué
+| Rol | Entrega | Cuándo |
+|---|---|---|
+| Analista de datos | qué es señal y qué es ruido, estado de las hipótesis | domingo |
+| Explorador de competencia | qué superó el promedio de su propia cuenta y por qué; huecos | domingo |
+| Investigador de algoritmos | cambios confirmados de Instagram, Facebook y LinkedIn | primer domingo del mes |
+| Director creativo | un concepto distinto por pieza, con guion completo | domingo, después de leer a los tres |
+| Gerente de contenido (sesión principal) | decide, reparte, corta lo flojo; puede publicar MENOS si no hay 5 ideas buenas | domingo |
+| Productores | cada pieza de principio a fin, en su propia copia del repo | domingo |
+| Revisor | no participó en producir; compara contra las últimas 10 piezas y regresa lo repetido, lo ilegible o lo falso | antes de programar |
+Los primeros tres trabajan sin ver lo que opinan los otros. Los reportes quedan en `reportes/`.
+
+## Libertad total en
+Formato, duración, guion, voz o silencio, tipografía, paleta, música, 3D o no, cierre, número de piezas y horario. Se puede contradecir una regla creativa vieja si se escribe por qué.
+
+## Regla antirrepetición
+Entre dos reels seguidos cambian al menos 5 de 7: formato, tipografía, paleta, colocación del texto, sonido, duración y cierre. Ningún cierre se repite en 10 piezas. "GUÍA al WhatsApp" dentro del video: máximo 1 de cada 5 y con otra redacción (el número va en el texto del post). Hashtags: 0 a 3, propios del tema. La primera línea del texto no siempre es pregunta ni lleva siempre 🤔.
+
+## Límites que NO se mueven
+- Datos legales solo de `guias/notas-guia-40h.md` (§13 incluida). Nada inventado: ni cifras, ni testimonios, ni clientes. La ficción se lee como ficción.
+- Personas reales con respeto: foto con licencia y nunca repetida; no se le cuelga a un modelo una conducta vergonzosa ni se le altera la cara.
+- La marca no menciona al dueño ni usa su voz. Sin precios. Logo nunca arriba ni durante el video.
+- Anuncios: nada se crea, activa ni se le sube dinero sin permiso escrito. Innova-Tec: solo con aprobación en el chat.
+- No copiar textos, personajes ni diseños ajenos. No comprar seguidores ni automatizar comentarios.
+
+## Cómo aprende
+`hipotesis.md`: cada apuesta con métrica y umbral escritos ANTES de publicar. `piezas.json`: etiquetas de cada pieza (apertura, persona sí/no, voz, duración, formato, paleta, cierre, hipótesis). Se evalúa a las 48 h y se decide por grupos, nunca por un solo reel. Lo que se demuestra pasa a `aprendido.md`; lo que falla también, con la razón.
