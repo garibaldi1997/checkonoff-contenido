@@ -21,6 +21,14 @@ jobs:
           META_TOKEN_CHECKONOFF: ${{ secrets.META_TOKEN_CHECKONOFF }}
           GRAPH_VERSION: ${{ vars.GRAPH_VERSION || 'v26.0' }}
         run: python scripts/radar.py
+      - name: Hojas de cuadros (temporal, no se guardan en el repo)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hojas
+          path: radar_hojas/*.jpg
+          retention-days: 1
+          if-no-files-found: ignore
       - name: Guardar
         run: |
           git config user.name "checkonoff-bot"

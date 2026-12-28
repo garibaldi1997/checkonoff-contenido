@@ -1,17 +1,22 @@
-# Cuentas públicas (empresas o creadores) que el radar revisa cada semana. Una por línea, sin @.
-# Competencia y plataformas de RRHH
-humand.co
-humandapp
+# Cuentas públicas que el radar revisa cada semana. Una por línea, sin @.
+# El explorador las cambia: fuera las que fallan o llevan 30 días sin publicar.
+# Competencia y plataformas de RRHH / nómina
 runahr
-factorialhr
-factorial.mx
 workymx
-buk.mx
-sesamehr
-bizneohr
-# Nómina, contabilidad y software para pymes en México
-contpaqi
-aspelmx
-nominax
-# Ideas de formato (negocio / pymes)
-emprendedormx
+contpaqimx
+sesamehr_la
+sesame_hr
+factorial
+buk_mx
+grupotressmx
+rankmioficial
+humand.es
+geovictoria.mexico
+# Humor de oficina
+soygodin
+memes.de.oficina
+villagodin_oficial
+# Laboral / IMSS
+tuamigoenelimss
+bpabogados.laborales
+laborumabogados
