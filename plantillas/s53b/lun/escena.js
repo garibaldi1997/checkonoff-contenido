@@ -12,7 +12,7 @@ function homo(w, h, q) { // matriz de proyeccion: rectangulo -> 4 esquinas
   return `matrix3d(${(x1 - x0 + g * x1) / w},${(y1 - y0 + g * y1) / w},0,${g / w},${(x3 - x0 + i * x3) / h},${(y3 - y0 + i * y3) / h},0,${i / h},0,0,1,0,${x0},${y0},0,1)` }
 // --- lo que se apunta: [texto, x, renglon, tamaño, inicio, duracion, color]
 const AZ = '#1b2658', RO = '#9c2415'
-const NOTAS = [['60  h extra', 190, 262, 250, -9, 0, AZ], ['30 personas', 190, 484, 225, E.treinta, .62, AZ], ['48', 190, 704, 240, E.c48, .4, AZ], ['46 h', 455, 704, 250, E.c46, .5, RO], ['vie 1 ene', 850, 640, 135, E.c46 + .55, .4, RO], ['sobran 2', 850, 752, 150, E.dos, .5, RO], ['30 × 2 = 60 h', 190, 936, 245, E.cuenta, .8, AZ], ['60 × $125', 190, 1166, 245, E.por, .55, AZ], ['= $7,500', 190, 1396, 262, E.igual, .8, RO], ['/ semana', 925, 1392, 122, E.sem, .55, AZ]]
+const NOTAS = [['60  h extra', 190, 262, 250, -9, 0, AZ], ['30 personas', 190, 484, 225, E.treinta, .62, AZ], ['48', 190, 704, 240, E.c48, .4, AZ], ['46 h', 455, 704, 250, E.c46, .5, RO], ['vie 1 ene', 850, 640, 135, E.c46 + .55, .4, RO], ['sobran 2', 850, 752, 150, E.dos, .5, RO], ['30 × 2 = 60 h', 190, 936, 245, E.cuenta, .8, AZ], ['60 × $125', 190, 1166, 245, E.por, .55, AZ], ['= $7,500', 175, 1396, 240, E.igual, .8, RO], ['/ semana', 850, 1392, 108, E.sem, .55, AZ]]
 const T = $('tinta').getContext('2d')
 function tinta(t) {
   T.clearRect(0, 0, 1310, 1575); let n = 0
@@ -46,7 +46,7 @@ for (const b of BL) { b.L.forEach((o, m) => { DIA.push(o); o.bl = b; const e = o
     P.forEach((p, i) => { const ws = p.trim().split(/\s+/).filter(Boolean); if (ws.length) { const x = document.createElement('span'); x.className = 'w'; x.textContent = ws.join(' '); if (o.gancho) x.style.fontSize = id == 'j1a' ? '108px' : '62px'; if (e.lastChild?.className == 'w') e.append(' '); e.append(x); o.w.push([x, tot == f.w.length ? f.w[n].t : f.t + f.d * n / tot]); n += ws.length } if (i < P.length - 1) e.append(document.createElement('br')) }) }
   o.a = o.gancho ? -9 : o.w[0][1]; $('textos').append(e) }); b.L.forEach((o, m) => { o.n1 = b.L[m + 1]?.a ?? 1e9; o.n2 = Math.min(b.fin, b.L[m + 2]?.a ?? 1e9) }) }
 const seg = `00:${String(Math.floor(E.colgar)).padStart(2, '0')}`
-$('cierre').innerHTML = `<div id=c1 style="font-size:42px;color:#ffc886;font-weight:500">Llamada finalizada · ${seg}</div><div id=c2 style="font-size:66px;font-weight:600;letter-spacing:-.025em;line-height:1.12;margin-top:14px;text-shadow:0 2px 26px #04070f">¿Cuántos tienes tú<br>en turno de 48?</div><div id=c3 style="font-size:66px;font-weight:600;letter-spacing:-.025em;color:#ffc886;text-shadow:0 2px 26px #04070f">Multiplícalos por 2.</div>`
+$('cierre').innerHTML = `<div id=c1 style="font-size:42px;color:#ffc886;font-weight:500">Llamada finalizada · ${seg}</div><div id=c2 style="font-size:57px;font-weight:600;letter-spacing:-.025em;line-height:1.14;margin-top:18px;white-space:nowrap;text-shadow:0 2px 26px #04070f">¿Cuántos tienes de día con 48 h?</div><div id=c3 style="font-size:57px;font-weight:600;letter-spacing:-.025em;line-height:1.14;margin-top:10px;color:#ffc886;text-shadow:0 2px 26px #04070f">Por 2: esas son tus horas<br>extra a la semana.</div>`
 const marca = document.createElement('div'); marca.id = 'marca'; marca.style.cssText += 'right:70px;top:300px'; marca.innerHTML = '<img src=logo.png>CheckONOFF'; document.body.append(marca)
 const P = $('polvo').getContext('2d'), G = $('grano').getContext('2d'), MO = (() => { const r = azar(9); return Array.from({ length: 34 }, () => [r() * 760, 620 + r() * 760, r() * 6.28, 1 + r() * 2.4, r()]) })()
 const VP = (() => { const r = azar(4); return Array.from({ length: 9 }, () => [r(), r(), r()]) })()
@@ -64,7 +64,6 @@ window.render = t => {
   for (const o of DIA) { const v = t >= o.a - .05 && t < o.n2; o.e.style.display = v ? 'block' : 'none'; if (!v) continue
     const u = sal(paso(t, o.n1 - .06, .2)), y0 = o.gancho ? 345 : o.bl.bajo, esc = mez(1, o.gancho ? .56 : 44 / o.tam, u); o.e.style.transform = `translateY(${mez(y0, o.bl.alto, u)}px) scale(${esc})`; o.e.style.opacity = mez(1, .72, u); if (o.lab) o.lab.style.opacity = .8 * (1 - u)
     for (const [x, a] of o.w) { const k = o.gancho ? 1 : sal(paso(t, a - .05, .13)); x.style.opacity = k; x.style.transform = `translateX(${(1 - k) * (o.q == 'j' ? -16 : 16)}px)` } }
-  const c = t - COLG; for (const [i, a] of [['c1', .12], ['c2', .75], ['c3', 1.5]]) { $(i).style.opacity = c > 0 ? sal(paso(c, a, .22)) : 0 } marca.style.opacity = sal(paso(c, 1.9, .3))
-  $('aviso').style.opacity = c > 0 ? 0 : .78
+  const c = t - COLG; for (const [i, a] of [['c1', .1], ['c2', .3], ['c3', .7]]) { $(i).style.opacity = c > 0 ? sal(paso(c, a, .22)) : 0 } marca.style.opacity = sal(paso(c, 1.1, .3))
   const r = azar(1 + Math.round(t * 30) * 13), im = G.createImageData(540, 960), d = new Uint32Array(im.data.buffer); let s = r() * 4294967296 >>> 0; for (let i = 0; i < d.length; i++) { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; const v = 128 + ((s & 127) - 64); d[i] = 0xff000000 | v << 16 | v << 8 | v } G.putImageData(im, 0, 0) }
 Promise.all([document.fonts.load('80px Pluma'), document.fonts.load('80px LCD'), document.fonts.load('500 60px Inter'), document.fonts.load('600 60px Inter'), document.fonts.load('400 60px Inter'), ...Object.values(imgs).map(i => i.decode())]).then(() => { window.LISTO = 1 })

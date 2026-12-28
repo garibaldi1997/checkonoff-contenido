@@ -8,9 +8,9 @@ G = [('j1a', 'j01', 0, 3, .12, 1), ('j1b', 'j01', 3, 7, .16, 1), ('d1', 'd02', 0
      ('j2a', 'j03', 0, 2, .20, .85), ('j2b', 'j03', 2, 3, .16, .95), ('d2a', 'd04', 0, 2, .46, 1), ('d2b', 'd04', 2, 7, .14, 1), ('d2c', 'd04', 7, 13, .24, 1),
      ('j3a', 'j05', 0, 3, -.13, .95), ('j3b', 'j05', 3, 5, .03, .9), ('d3a', 'd06', 0, 1, -.16, .85), ('d3b', 'd06', 1, 5, .30, 1), ('d3c', 'd06', 5, 12, .10, 1),
      ('j4', 'j07', 0, 1, .10, 1), ('d4a', 'd08', 0, 1, .52, .8), ('d4b', 'd08', 1, 6, .34, .95),
-     ('j5', 'j09', 0, 1, 1.95, .8), ('d5', 'd10', 0, 2, .52, .9), ('j6', 'j11', 0, 4, .8, .9),
+     ('j5', 'j09', 0, 1, 1.3, .8), ('d5', 'd10', 0, 2, .52, .9), ('j6', 'j11', 0, 4, .5, .9),
      ('d6a', 'd12', 0, 4, .26, 1), ('d6b', 'd12', 4, 11, .22, 1), ('d6c', 'd13', 0, 4, .42, 1), ('j7', 'j14', 0, 2, -.06, 1), ('d7', 'd15', 0, 3, .24, .95),
-     ('j8a', 'j16', 0, 1, .6, 1), ('j8b', 'j16', 1, 5, .20, 1), ('d8', 'd17', 0, 4, -.05, 1), ('j9', 'j18b', 0, 2, .34, 1)]
+     ('j8a', 'j16g', 0, 1, .6, 1), ('j8b', 'j16g', 1, 6, .20, 1), ('d8', 'd17', 0, 4, -.05, 1), ('j9', 'j18b', 0, 2, .34, 1)]
 RAP = dict(d04=1.05, d06=1.05, d12=1.07)  # ella ya trae los numeros en la cabeza
 def f(x, a, b=None, o=3): return sosfilt(butter(o, a if b is None else [a, b], 'high' if b is None else 'band', fs=SR, output='sos'), x)
 def lp(x, a, o=3): return sosfilt(butter(o, a, 'low', fs=SR, output='sos'), x)
@@ -31,13 +31,15 @@ def corte(a, W, i0, i1):
 T, fr = 0, []
 for i, (k, ar, a0, a1, esp, g) in enumerate(G):
     a, W = lee(ar, .955 if ar[0] == 'j' else 1.0); s, x0 = corte(a, W, a0, a1); T0 = T + esp
+    if k == 'j8b':  # "muévale": se apoya la primera silaba para que no suene "muevalé"
+        x = np.arange(len(s)) / SR - (W[2]['t'] + .07 - x0); s = s * np.interp(x, [-.02, .04, .16, .21, .38, .44], [1, 1.35, 1.35, .85, .85, 1])
     fr.append(dict(id=k, q=k[0], t=T0, d=len(s) / SR, s=s, g=g, w=[dict(w=w['w'], t=round(max(0, w['t'] + .07 - x0) + T0, 3)) for w in W[a0:a1]])); T = T0 + len(s) / SR
-F = {x['id']: x for x in fr}; COLGAR = T + .42; DUR = round(COLGAR + 4.2, 2); N = int(DUR * SR)
+F = {x['id']: x for x in fr}; COLGAR = T + .42; DUR = round(COLGAR + 5.1, 2); N = int(DUR * SR)
 pistas = {'j': np.zeros(N), 'd': np.zeros(N)}
 for x in fr: i = int(x['t'] * SR); s = x['s'] / (np.sqrt((x['s'] ** 2).mean()) + 1e-6) * .11 * x['g']; pistas[x['q']][i:i + len(s)] += s
 def soplo(t, d, amp, a, b, p):  # respiracion por la bocina
     n = int(d * SR); u = np.linspace(0, 1, n); s = f(rng.standard_normal(n), a, b, 2) * np.sin(np.pi * u ** .6) ** 1.6 * amp; i = int(t * SR); pistas[p][i:i + n] += s
-soplo(F['j5']['t'] - .46, .38, .022, 500, 2200, 'j'); soplo(F['j6']['t'] - .52, .4, .03, 400, 2400, 'j'); soplo(F['d2a']['t'] - .3, .24, .010, 900, 5200, 'd'); soplo(F['d3b']['t'] - .24, .2, .008, 900, 5200, 'd'); soplo(F['d6a']['t'] - .22, .2, .009, 900, 5200, 'd'); soplo(F['j8a']['t'] - .5, .36, .02, 400, 2200, 'j')
+soplo(F['j5']['t'] - .36, .3, .022, 500, 2200, 'j'); soplo(F['j6']['t'] - .4, .32, .03, 400, 2400, 'j'); soplo(F['d2a']['t'] - .3, .24, .010, 900, 5200, 'd'); soplo(F['d3b']['t'] - .24, .2, .008, 900, 5200, 'd'); soplo(F['d6a']['t'] - .22, .2, .009, 900, 5200, 'd'); soplo(F['j8a']['t'] - .5, .36, .02, 400, 2200, 'j')
 # el por telefono: banda angosta, compresion y un poco de rasposo
 j = f(pistas['j'], 300, 3700, 3); j = np.tanh(j * 9) / 6.2; j += f(j, 900, 1900, 1) * .5; j = lp(j, 4000, 3)
 linea = f(rng.standard_normal(N), 380, 3000, 2) * .0030; linea += np.sin(2 * np.pi * 60 * np.arange(N) / SR) * .0008
@@ -52,12 +54,10 @@ def pluma(t, d_, trazos, g=1):  # rasguño de la pluma, un pulso por trazo
     n = int(d_ * SR); u = np.linspace(0, 1, n); e = np.abs(np.sin(np.pi * trazos * u + .35 * np.sin(9 * u))) ** .55 * (.75 + .25 * np.sin(2 * np.pi * 37 * u * d_)); e *= np.clip(np.minimum(u, 1 - u) * 30, 0, 1)
     s = f(rng.standard_normal(n), 1700, 6200, 2) * e * .026 + lp(rng.standard_normal(n), 240) * e * .03; pon(t, s, g)
 def ini(k, i=0): return F[k]['w'][i]['t']
-E = dict(treinta=ini('d2a', 1), c48=ini('d2c', 0) + .35, tacha=ini('d3c', 2), c46=ini('d3c', 4), dos=ini('d4b', 1), cuenta=F['d4b']['t'] + F['d4b']['d'] - .2, corteP=F['d4b']['t'] + F['d4b']['d'] + .8, corteB=F['d6a']['t'] - .30, por=ini('d6b', 4), igual=ini('d6c', 1), sem=ini('d7', 2), corteA2=F['j8a']['t'] - .32, lunes=ini('d8', 2), colgar=COLGAR, fin=COLGAR + .62, dur=DUR)
+E = dict(treinta=ini('d2a', 1), c48=ini('d2c', 0) + .35, tacha=ini('d3c', 2), c46=ini('d3c', 4), dos=ini('d4b', 1), cuenta=F['d4b']['t'] + F['d4b']['d'] - .42, corteP=F['d4b']['t'] + F['d4b']['d'] + .42, corteB=F['d6a']['t'] - .30, por=ini('d6b', 4), igual=ini('d6c', 1), sem=ini('d7', 2), corteA2=F['j8a']['t'] - .32, lunes=ini('d8', 2), colgar=COLGAR, fin=COLGAR + .62, dur=DUR)
 for k, d_, n in (('treinta', .62, 8), ('c48', .4, 4), ('tacha', .2, 1), ('c46', .5, 5), ('dos', .36, 2), ('cuenta', .8, 7), ('igual', .8, 7), ('sem', .55, 6), ('lunes', .7, 7)): pluma(E[k], d_, n)
 E['teclas'] = [E['corteB'] + .28 + x for x in (0, .19, .33, .6)] + [E['por'] - .62, E['por'] - .42, E['por'] - .26, E['por'] + .15]; E['teclas'] += [E['igual'] - .28]
 for i, t in enumerate(E['teclas']): pon(t, clic(210 + 25 * (i % 3), .012), .055 if i < 8 else .085)
-# silla que cruje en el silencio; luego nada: solo la linea
-n = int(.34 * SR); u = np.arange(n) / SR; pon(E['corteP'] + .12, f(np.sign(np.sin(2 * np.pi * np.cumsum(38 + 26 * np.sin(5 * u)) / SR)) * np.sin(np.pi * u / .34) ** 2, 250, 1500, 2), .010)
 # cuelga: clic en la linea, plastico sobre la base, resorte del gancho
 pon(COLGAR - .02, f(clic(900, .006), 320, 3300), .10); n = int(.25 * SR); u = np.arange(n) / SR
 pon(COLGAR + .46, np.sin(2 * np.pi * 128 * u) * np.exp(-u / .03) + f(rng.standard_normal(n), 500, 2600, 2) * np.exp(-u / .014), .19); pon(COLGAR + .535, clic(310, .016), .12)
