@@ -62,6 +62,8 @@ def main():
                                    "comentarios": p.get("comments_count"), "fecha": p.get("timestamp", "")[:10],
                                    "enlace": p.get("permalink"), "texto": (p.get("caption") or "")[:300],
                                    "_url": p.get("media_url")})
+    if not salida:
+        raise SystemExit("Ninguna cuenta se pudo leer; no se toca el radar anterior. " + "; ".join(fallas))
     destacados.sort(key=lambda x: -x["veces_promedio"])
     recientes = [x for x in destacados if (datetime.now(timezone.utc).date() - datetime.fromisoformat(x["fecha"]).date()).days <= 90]
     hojas(recientes)

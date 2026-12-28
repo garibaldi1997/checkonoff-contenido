@@ -1,0 +1,15 @@
+# Cuentas públicas que el radar revisa cada semana. Una por línea, sin @.
+# El explorador las cambia: fuera las que fallan o llevan 60 días sin publicar.
+# Competencia y plataformas de RRHH / nómina
+runahr
+workymx
+contpaqimx
+sesamehr_la
+sesame_hr
+factorial
+buk_mx
+grupotressmx
+rankmioficial
+humand.es
+# Humor de oficina
+villagodin_oficial
