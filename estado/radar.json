@@ -1,33 +1,175 @@
 {
- "revisado": "2026-12-28T00:21:43+00:00",
+ "revisado": "2026-12-28T00:25:18+00:00",
  "cuentas": {
   "runahr": {
+   "dias_sin_publicar": 2,
    "seguidores": 234430,
    "publicaciones": 2553,
    "mediana": 183.0
   },
   "workymx": {
+   "dias_sin_publicar": 2,
    "seguidores": 4025,
    "publicaciones": 1518,
    "mediana": 10.0
   },
-  "buk.mx": {
-   "seguidores": 507,
-   "publicaciones": 78,
-   "mediana": 92.0
+  "contpaqimx": {
+   "dias_sin_publicar": 2,
+   "seguidores": 11233,
+   "publicaciones": 1484,
+   "mediana": 12.5
   },
-  "bizneohr": {
-   "seguidores": 697,
-   "publicaciones": 46,
-   "mediana": 7.0
+  "sesamehr_la": {
+   "dias_sin_publicar": 4,
+   "seguidores": 12356,
+   "publicaciones": 253,
+   "mediana": 10.0
   },
-  "emprendedormx": {
-   "seguidores": 5827,
-   "publicaciones": 217,
-   "mediana": 181.0
+  "sesame_hr": {
+   "dias_sin_publicar": 6,
+   "seguidores": 37634,
+   "publicaciones": 486,
+   "mediana": 19.5
+  },
+  "factorial": {
+   "dias_sin_publicar": 6,
+   "seguidores": 92789,
+   "publicaciones": 519,
+   "mediana": 93.5
+  },
+  "buk_mx": {
+   "dias_sin_publicar": 4,
+   "seguidores": 15425,
+   "publicaciones": 1139,
+   "mediana": 22.0
+  },
+  "grupotressmx": {
+   "dias_sin_publicar": 2,
+   "seguidores": 1410,
+   "publicaciones": 1982,
+   "mediana": 3.5
+  },
+  "rankmioficial": {
+   "dias_sin_publicar": 3,
+   "seguidores": 6787,
+   "publicaciones": 911,
+   "mediana": 13.5
+  },
+  "humand.es": {
+   "dias_sin_publicar": 4,
+   "seguidores": 30419,
+   "publicaciones": 372,
+   "mediana": 76.5
+  },
+  "geovictoria.mexico": {
+   "dias_sin_publicar": 668,
+   "seguidores": 25,
+   "publicaciones": 30,
+   "mediana": 2
+  },
+  "memes.de.oficina": {
+   "dias_sin_publicar": 1937,
+   "seguidores": 3175,
+   "publicaciones": 513,
+   "mediana": 350.5
+  },
+  "villagodin_oficial": {
+   "dias_sin_publicar": 53,
+   "seguidores": 65020,
+   "publicaciones": 792,
+   "mediana": 483.0
+  },
+  "tuamigoenelimss": {
+   "dias_sin_publicar": 56,
+   "seguidores": 401,
+   "publicaciones": 139,
+   "mediana": 2.0
+  },
+  "laborumabogados": {
+   "dias_sin_publicar": 2272,
+   "seguidores": 123,
+   "publicaciones": 12,
+   "mediana": 2.5
   }
  },
  "destacados": [
+  {
+   "cuenta": "humand.es",
+   "seguidores": 30419,
+   "veces_promedio": 2217.3,
+   "tipo": "REELS",
+   "likes": 166673,
+   "comentarios": 984,
+   "fecha": "2026-11-30",
+   "enlace": "https://www.instagram.com/reel/DgYbEF7z3VS/",
+   "texto": "nicolasbenenzon, nuestro co-founder, estuvo con eduardofeinmann en A24 y contó cómo aprendió a programar a los 8 años gracias al GTA. 🎮\n\nLo que comenzó como un juego terminó siendo su primer proyecto digital y el primer paso hacia Humand."
+  },
+  {
+   "cuenta": "villagodin_oficial",
+   "seguidores": 65020,
+   "veces_promedio": 48.2,
+   "tipo": "REELS",
+   "likes": 22192,
+   "comentarios": 359,
+   "fecha": "2026-09-12",
+   "enlace": "https://www.instagram.com/reel/DdK01wWOjKv/",
+   "texto": "Siento que es porque son los que les llevan todos los chismes y lo que les celebran todo a los jefes, no? Algún jefe por aquí que nos diga? \n👀👀👀\n\n#villagodin #oficina #godinez #godin"
+  },
+  {
+   "cuenta": "humand.es",
+   "seguidores": 30419,
+   "veces_promedio": 38.3,
+   "tipo": "REELS",
+   "likes": 2429,
+   "comentarios": 168,
+   "fecha": "2026-12-03",
+   "enlace": "https://www.instagram.com/reel/DgfB1G9R5Mu/",
+   "texto": "Sin importar el tamaño de la empresa, día a día vemos cómo nuestros clientes mejoran la eficiencia y ahorran tiempo y recursos con Humand. 🙌📲\n\nnicolasbenenzon, CEO y co-fundador de Humand, en A24 con eduardofeinmann"
+  },
+  {
+   "cuenta": "villagodin_oficial",
+   "seguidores": 65020,
+   "veces_promedio": 32.8,
+   "tipo": "FEED",
+   "likes": 12110,
+   "comentarios": 1244,
+   "fecha": "2026-11-04",
+   "enlace": "https://www.instagram.com/p/DfVXzkHOCfq/",
+   "texto": "Gracias por todo godínenes ❤️"
+  },
+  {
+   "cuenta": "contpaqimx",
+   "seguidores": 11233,
+   "veces_promedio": 31.6,
+   "tipo": "REELS",
+   "likes": 392,
+   "comentarios": 1,
+   "fecha": "2026-12-16",
+   "enlace": "https://www.instagram.com/reel/DhAsHZGNyt8/",
+   "texto": "🚨 ¡Atención, empresarios! Ya hay nuevas disposiciones oficiales sobre el registro electrónico de la jornada laboral.\n\n¿Cuándo será obligatorio para tu empresa? 👀 Te lo contamos en este reel.\n\n💬 Comenta REFORMA y conoce cómo CONTPAQi® puede ayudarte a prepararte.\n\n#CONTPAQi #ReformaLaboral #Empresari"
+  },
+  {
+   "cuenta": "villagodin_oficial",
+   "seguidores": 65020,
+   "veces_promedio": 16.5,
+   "tipo": "FEED",
+   "likes": 6989,
+   "comentarios": 320,
+   "fecha": "2026-09-29",
+   "enlace": "https://www.instagram.com/p/Dd4_Nf6O7m0/",
+   "texto": "Por su comprensión, gracias. 💼☕️\n\n#villagodin #oficina #godinez #godin"
+  },
+  {
+   "cuenta": "buk_mx",
+   "seguidores": 15425,
+   "veces_promedio": 14.4,
+   "tipo": "FEED",
+   "likes": 317,
+   "comentarios": 0,
+   "fecha": "2026-12-07",
+   "enlace": "https://www.instagram.com/p/DgpwuHlHGqr/",
+   "texto": "Tu Wrapped de RR.HH. 2026 ya llegó 🎧\n\nMuchas bienvenidas, la misma pregunta de vacaciones 1,000 veces y una relación con Excel que nadie entiende. Pero también la foto grupal, el \"gracias\" que no esperabas y ese colaborador que viste crecer. 💙\n\nDesliza para ver cómo te fue este año, y cuéntanos en c"
+  },
   {
    "cuenta": "runahr",
    "seguidores": 234430,
@@ -38,6 +180,17 @@
    "fecha": "2026-12-11",
    "enlace": "https://www.instagram.com/reel/Dg0e_JYB8wy/",
    "texto": "Yo no digo nada, pero mi cara ya opinó por mí. 😶\n\n#RunaHR #RRHH #Humor #godin"
+  },
+  {
+   "cuenta": "rankmioficial",
+   "seguidores": 6787,
+   "veces_promedio": 13.1,
+   "tipo": "REELS",
+   "likes": 105,
+   "comentarios": 24,
+   "fecha": "2026-10-20",
+   "enlace": "https://www.instagram.com/reel/DeuUwTzBERw/",
+   "texto": "Te prometieron amor eterno y respuestas rápidas... Pero no cumplieron. ¿Cuántas red flags vas a ignorar antes de decir \"Me cambio\"? 🚩\n\nCierres de sueldos infartantes, soporte congelado y pánico a fin de mes. Si tu plataforma actual se queda pegada cuando más la necesitas, es momento de tomar la deci"
   },
   {
    "cuenta": "runahr",
@@ -51,15 +204,15 @@
    "texto": "Seamos honestos: todos hemos sido al menos uno de estos en la fiesta navideña. 🎉 ¿Cuál te tocó este año? \n\n#RunaHR #posadas #coworkers #rrhh"
   },
   {
-   "cuenta": "bizneohr",
-   "seguidores": 697,
+   "cuenta": "villagodin_oficial",
+   "seguidores": 65020,
    "veces_promedio": 11.3,
-   "tipo": "REELS",
-   "likes": 52,
-   "comentarios": 9,
-   "fecha": "2026-05-28",
-   "enlace": "https://www.instagram.com/reel/DY4G0YhpmRD/",
-   "texto": "Summer mode: ON ☀️\nWe are so ready for the #BizneoSummerParty2026 and as always, we showed up and did it big 🎉\nGood music, even better people, and the best vibes of the year.\nThis is just the beginning… something special is coming 👀\n\n#teambizneo #LifeAtBizneo"
+   "tipo": "FEED",
+   "likes": 5096,
+   "comentarios": 113,
+   "fecha": "2026-09-09",
+   "enlace": "https://www.instagram.com/p/DdEvyQPO7Kp/",
+   "texto": "🎄 Godínenes, oficialmente se viene la Posada Villa Godín 2026 🎄💼\n\nVayan preparando el outfit navideño, los mejores desquites con sus CJ’s y una que otra anécdota laboral… 👀🎁\n\nSave the date: \n\n📅 5 de diciembre\n🕗 20:00 hrs\n📍 Teatro Silvia Pinal\n\n#villagodin #oficina #godinez #godin"
   },
   {
    "cuenta": "workymx",
@@ -73,17 +226,6 @@
    "texto": "Cuatro días en el Club Campestre de Puebla junto a Kombuchas DELUZ\n\nConstruir alianzas que sumen es parte de cómo crecemos.\n\nEstuvimos junto a Héctor Tiburcio, CEO de DELUZ, compartiendo una visión en común: impulsar a las empresas mexicanas desde donde cada uno hace lo suyo.\n\nAsí es como Worky lleg"
   },
   {
-   "cuenta": "bizneohr",
-   "seguidores": 697,
-   "veces_promedio": 8.6,
-   "tipo": "REELS",
-   "likes": 51,
-   "comentarios": 3,
-   "fecha": "2026-05-28",
-   "enlace": "https://www.instagram.com/reel/DY4mP2YJWWz/",
-   "texto": "The most anticipated awards of the year... and the most fun. 🏆\n\nAt the #BizneoSummerParty2026, we also had our very own awards ceremony: the #BizneoTeamAwards2026 🎬✨\n\nBig categories, lots of applause, and a few faces that definitely weren’t expecting to hear their names... 👀😂\n\n#TeamBizneo #LifeAtBiz"
-  },
-  {
    "cuenta": "workymx",
    "seguidores": 4025,
    "veces_promedio": 8.3,
@@ -95,15 +237,15 @@
    "texto": "Así cerramos el año en Worky 🎄\n\nDetrás de cada actualización, cada implementación y cada dispersión que sale a tiempo, hay un equipo que lo hace posible.\n\n2026 fue un año de crecimiento para Worky: nuevos módulos, nuevos retos y nuevas formas de acompañar a las organizaciones que confían en nosotros"
   },
   {
-   "cuenta": "bizneohr",
-   "seguidores": 697,
-   "veces_promedio": 7.3,
+   "cuenta": "humand.es",
+   "seguidores": 30419,
+   "veces_promedio": 8.2,
    "tipo": "FEED",
-   "likes": 45,
-   "comentarios": 2,
-   "fecha": "2026-06-12",
-   "enlace": "https://www.instagram.com/p/DZe44zKAJFx/",
-   "texto": "Officially in summer mode. ☀️💙\n\nThe best moments aren't planned, they happen with the right people. And this amazing team has everything: passion, energy, and a unique talent for turning any day into something worth remembering ✨📸\n\nWe're sharing the highlights from our Summer Party because great pho"
+   "likes": 568,
+   "comentarios": 19,
+   "fecha": "2026-12-10",
+   "enlace": "https://www.instagram.com/p/DgyI6tYI9hK/",
+   "texto": "nicolasbenenzon y geromaspero, nuestros founders, en revistagenteok 🗞️\n\nUna gran nota en la que cuentan cómo una charla en 2016 terminó dando origen a Humand. Detalles de la Serie A de US$66M, de la expansión a México y de su visión: seguir construyendo la compañía durante muchos años más.\n\nDeslizá "
   },
   {
    "cuenta": "runahr",
@@ -117,6 +259,61 @@
    "texto": "Santa, este año no quiero regalos, quiero depósitos en mi cuenta. 🎄\n\n #RunaHR #Aguinaldo #NavidadGodin #HumorDeOficina"
   },
   {
+   "cuenta": "contpaqimx",
+   "seguidores": 11233,
+   "veces_promedio": 6.6,
+   "tipo": "REELS",
+   "likes": 74,
+   "comentarios": 3,
+   "fecha": "2026-12-18",
+   "enlace": "https://www.instagram.com/reel/DhEfOLTCHYF/",
+   "texto": "🚨 ¡Que los cambios en la Reforma Laboral no te tomen por sorpresa!\n\nEste es el momento de fortalecer tus controles de asistencia y preparar a tu empresa para las nuevas disposiciones laborales.\n\nCon CONTPAQi Colabora®️ y CONTPAQi Nóminas®️, digitaliza el registro de la jornada laboral de tus colabor"
+  },
+  {
+   "cuenta": "factorial",
+   "seguidores": 92789,
+   "veces_promedio": 6.4,
+   "tipo": "FEED",
+   "likes": 580,
+   "comentarios": 7,
+   "fecha": "2026-10-01",
+   "enlace": "https://www.instagram.com/p/Dd9EK3jCEGX/",
+   "texto": "Starting the 2026/27 season, factorial is officially a Platinum Partner of fcbayernbasketball and the main sponsor of the club’s ProB team! 🏀\n\nLook out for us on boards, screens, and interview backdrops across BMW Park and SAP Garden.📍\n\nThis is a huge milestone for us. Germany is one of our key mark"
+  },
+  {
+   "cuenta": "humand.es",
+   "seguidores": 30419,
+   "veces_promedio": 6.2,
+   "tipo": "FEED",
+   "likes": 406,
+   "comentarios": 22,
+   "fecha": "2026-12-04",
+   "enlace": "https://www.instagram.com/p/DggZ0ZIEf-6/",
+   "texto": "Así vivimos la noche de los 75 Personajes del Año de revistagenteok junto a nuestro CEO, Nico Benenzon. ✨\nQué buena forma de cerrar el año y celebrar todo lo que construimos juntos en Humand. 🙌"
+  },
+  {
+   "cuenta": "rankmioficial",
+   "seguidores": 6787,
+   "veces_promedio": 5.7,
+   "tipo": "REELS",
+   "likes": 62,
+   "comentarios": 5,
+   "fecha": "2026-11-17",
+   "enlace": "https://www.instagram.com/reel/Df2rU-PGYWX/",
+   "texto": "Después de la ruptura juraste que no volverías a enamorarte de una plataforma.\nY entonces… ¡match! ❤️\n\nTe responde a la primera. No te hace repetir todo dos veces. Se lleva bien con tus otros sistemas. Y en el cierre de mes, en vez de desaparecer, está ahí.\n\n¿Muy bueno para ser verdad? Así se siente"
+  },
+  {
+   "cuenta": "sesamehr_la",
+   "seguidores": 12356,
+   "veces_promedio": 5.5,
+   "tipo": "REELS",
+   "likes": 40,
+   "comentarios": 5,
+   "fecha": "2026-12-23",
+   "enlace": "https://www.instagram.com/reel/DhTN7vbsls2/",
+   "texto": "Despedimos un 2026 lleno de aprendizajes, encuentros y grandes conversaciones con la comunidad de RR. HH. en México. ✨\n\nEl 2027 trae retos clave —desde el registro electrónico hasta el camino hacia las 40 horas— y en Sesame estamos listos para acompañarte con tecnología e inteligencia artificial que"
+  },
+  {
    "cuenta": "runahr",
    "seguidores": 234430,
    "veces_promedio": 5.2,
@@ -126,6 +323,127 @@
    "fecha": "2026-12-16",
    "enlace": "https://www.instagram.com/reel/DhBW8aXhRXL/",
    "texto": "Nadie sabe de dónde sale tanta energía a las 6 de la tarde, pero ahí está. 🐕\n\n#runahr #humorlaboral #rrhh #godinez"
+  },
+  {
+   "cuenta": "sesame_hr",
+   "seguidores": 37634,
+   "veces_promedio": 4.9,
+   "tipo": "REELS",
+   "likes": 74,
+   "comentarios": 7,
+   "fecha": "2026-11-22",
+   "enlace": "https://www.instagram.com/reel/DgCZT1FhL0i/",
+   "texto": "⚽ El fútbol no entiende de límites. Nosotros tampoco.\n\nDe Valencia a Nueva York. Del Ciutat de València a las alturas de Manhattan. 🏙️\n\nLos jugadores del Levante UD, un rascacielos y unas vistas de vértigo. 🔥\n\nPorque la pasión por el fútbol no conoce fronteras. Y cuando el Levante entra en juego, cu"
+  },
+  {
+   "cuenta": "villagodin_oficial",
+   "seguidores": 65020,
+   "veces_promedio": 4.9,
+   "tipo": "REELS",
+   "likes": 2324,
+   "comentarios": 15,
+   "fecha": "2026-09-24",
+   "enlace": "https://www.instagram.com/reel/Ddpk_Y3ushu/",
+   "texto": "Bueeeno, quien en pan piensa: ______ *complete con su mejor frase* 🫦🍆\n\n#godinez #oficina #pan #villagodin"
+  },
+  {
+   "cuenta": "sesamehr_la",
+   "seguidores": 12356,
+   "veces_promedio": 4.8,
+   "tipo": "FEED",
+   "likes": 45,
+   "comentarios": 1,
+   "fecha": "2026-11-05",
+   "enlace": "https://www.instagram.com/p/DfXuzLdG7-o/",
+   "texto": "Talento + creatividad + IA = Build Day Sesame 💡\n\nReunimos a nuestros 45 colaboradores en un Build Day con una meta clara: ser los primeros en aprender y dominar la IA desde adentro para transformar Recursos Humanos. 🧠⚡\n\nAsí nacieron Sesame Intelligence y Sesame Studio, soluciones creadas para adapta"
+  },
+  {
+   "cuenta": "factorial",
+   "seguidores": 92789,
+   "veces_promedio": 4.7,
+   "tipo": "FEED",
+   "likes": 399,
+   "comentarios": 12,
+   "fecha": "2026-12-14",
+   "enlace": "https://www.instagram.com/p/Dg7yDRRDYJ4/",
+   "texto": "We spent 2026 building the AI that connects HR, Finance, and IT for companies. On Friday, all our teams finally met in person at Time Out Market Barcelona.\n\nFor some, it was the first time Finance could finally put a face to a name from the HR team. And IT finally met everyone, not through a screen."
+  },
+  {
+   "cuenta": "contpaqimx",
+   "seguidores": 11233,
+   "veces_promedio": 4.6,
+   "tipo": "REELS",
+   "likes": 43,
+   "comentarios": 5,
+   "fecha": "2026-12-11",
+   "enlace": "https://www.instagram.com/reel/Dgyps6zzQqt/",
+   "texto": "⏰ ¡Anticípate al registro electrónico obligatorio de la jornada laboral!\n\nCon CONTPAQi Nóminas® tienes acceso sin costo a CONTPAQi Colabora® Kiosco para registrar entradas y salidas desde una computadora o tablet, sin contratar sistemas adicionales.\n\n💬 Comenta Kiosco» y empieza a prepararte desde ho"
+  },
+  {
+   "cuenta": "sesame_hr",
+   "seguidores": 37634,
+   "veces_promedio": 4.5,
+   "tipo": "REELS",
+   "likes": 82,
+   "comentarios": 2,
+   "fecha": "2026-11-18",
+   "enlace": "https://www.instagram.com/reel/Df4gvh_N-Kr/",
+   "texto": "Si es que en Sesame lo tenemos todo 😮‍💨\n\nJuego creado por nuestro CIO Javier Rayón \n\n#gta6 #gta6news"
+  },
+  {
+   "cuenta": "rankmioficial",
+   "seguidores": 6787,
+   "veces_promedio": 4.4,
+   "tipo": "FEED",
+   "likes": 56,
+   "comentarios": 1,
+   "fecha": "2026-11-19",
+   "enlace": "https://www.instagram.com/p/Df7355wmPHI/",
+   "texto": "Ayer, en un desayuno ☕, presentamos en Santiago el Benchmark de Clima Organizacional 2026 junto a líderes de Personas de Chile.\n\nEl estudio reúne las respuestas de más de 250 mil colaboradores de 99 organizaciones de Latinoamérica. Mide 5 indicadores de la experiencia laboral: eNPS, engagement, inte"
+  },
+  {
+   "cuenta": "contpaqimx",
+   "seguidores": 11233,
+   "veces_promedio": 4.2,
+   "tipo": "REELS",
+   "likes": 53,
+   "comentarios": 0,
+   "fecha": "2026-12-16",
+   "enlace": "https://www.instagram.com/reel/DhBzB48gBgX/",
+   "texto": "¡Nuevas disposiciones para el registro electrónico de la jornada laboral! 🚨\n\nConoce cuándo será obligatorio para tu empresa, quiénes estarán exentos y cómo puedes comenzar a prepararte desde hoy con CONTPAQi® Colabora.\n\nComenta **REGISTRO** y te enviamos más información. 🙌\n\n#CONTPAQi #ReformaLaboral"
+  },
+  {
+   "cuenta": "sesame_hr",
+   "seguidores": 37634,
+   "veces_promedio": 4.2,
+   "tipo": "REELS",
+   "likes": 66,
+   "comentarios": 5,
+   "fecha": "2026-12-17",
+   "enlace": "https://www.instagram.com/reel/DhDsM0ZBLpK/",
+   "texto": "La cena de Navidad de empresa: ese maravilloso momento del año en el que coinciden el alcohol, los compañeros de trabajo y doce meses de cosas que nadie se ha atrevido a decir.\n\nEste año, que los únicos problemas sean quién se come la última croqueta y quién paga la siguiente ronda.\n\nDel resto se en"
+  },
+  {
+   "cuenta": "sesame_hr",
+   "seguidores": 37634,
+   "veces_promedio": 4.2,
+   "tipo": "REELS",
+   "likes": 54,
+   "comentarios": 9,
+   "fecha": "2026-11-17",
+   "enlace": "https://www.instagram.com/reel/Df1yJOmEtjH/",
+   "texto": "Deja de esperar el software que necesitas. Créalo tú. \n\nEsto es Sesame Studio 🤩 \n\n#sesamestudio #sesame"
+  },
+  {
+   "cuenta": "buk_mx",
+   "seguidores": 15425,
+   "veces_promedio": 4.0,
+   "tipo": "REELS",
+   "likes": 81,
+   "comentarios": 2,
+   "fecha": "2026-12-18",
+   "enlace": "https://www.instagram.com/reel/DhGIiKaiqJC/",
+   "texto": "Así se ven nuestros Bukers cuandoel equipo de redes se queda a cargo de las fotos. 📸💙"
   },
   {
    "cuenta": "workymx",
@@ -150,6 +468,28 @@
    "texto": "Basta una mirada para perder la seriedad. 😂\n\n#RunaHR #HumorLaboral #VidaDeOficina"
   },
   {
+   "cuenta": "sesamehr_la",
+   "seguidores": 12356,
+   "veces_promedio": 3.6,
+   "tipo": "FEED",
+   "likes": 36,
+   "comentarios": 0,
+   "fecha": "2026-12-15",
+   "enlace": "https://www.instagram.com/p/Dg-ukIVGwTR/",
+   "texto": "Los grandes logros del año se construyen en equipo, y celebrarlos juntos es la mejor parte. ✨🥂\n\nAsí vivimos nuestra fiesta de fin de año en Sesame: una tarde llena de reconocimientos, risas y mucha energía para cerrar este ciclo y recargar baterías rumbo a todo lo que viene. \n\n📸 Desliza para ver los"
+  },
+  {
+   "cuenta": "villagodin_oficial",
+   "seguidores": 65020,
+   "veces_promedio": 3.6,
+   "tipo": "REELS",
+   "likes": 1708,
+   "comentarios": 7,
+   "fecha": "2026-09-10",
+   "enlace": "https://www.instagram.com/reel/DdHvg4COC9n/",
+   "texto": "Aaa órale jefe, entonces pudo sumar dos celdas del Excel? Qué bárbaro, es usted un genio!! 😮‍💨🎉\n\n#villagodin #oficina #godinez #godin"
+  },
+  {
    "cuenta": "workymx",
    "seguidores": 4025,
    "veces_promedio": 3.5,
@@ -170,16 +510,109 @@
    "fecha": "2026-12-14",
    "enlace": "https://www.instagram.com/p/Dg8NUBrw4Wu/",
    "texto": "¿Ya pensaste en alguien? Ahora piensa en esto: ¿alguien le ha puesto un alto?\n\nUn compañero tóxico desgasta a todo el equipo, y cuando nadie hace nada, el mensaje es que \"aquí se vale\". \n\nLíderes: atender estas conductas a tiempo también es cuidar a su gente. 💜\n\nCuéntanos sin nombres 🤫 ¿cuál de esta"
+  },
+  {
+   "cuenta": "villagodin_oficial",
+   "seguidores": 65020,
+   "veces_promedio": 3.2,
+   "tipo": "REELS",
+   "likes": 1510,
+   "comentarios": 5,
+   "fecha": "2026-09-18",
+   "enlace": "https://www.instagram.com/reel/DdaVlbcO1o5/",
+   "texto": "Historia de éxito ❤️\n\n#villagodin #oficina #godinez #godin"
+  },
+  {
+   "cuenta": "contpaqimx",
+   "seguidores": 11233,
+   "veces_promedio": 3.1,
+   "tipo": "REELS",
+   "likes": 39,
+   "comentarios": 0,
+   "fecha": "2026-12-17",
+   "enlace": "https://www.instagram.com/reel/DhDpBk-CklP/",
+   "texto": "Menos papel, más tiempo y mayor transparencia. 🙌💙\n\nAsí es como la Arquidiócesis de México transformó su gestión contable de la mano de CONTPAQi®.\n\nPorque detrás de cada transformación hay una gran historia que contar.\n\n¡Descubre la suya! ✨\n\n#CONTPAQi #TodoCuadra #CasoDeÉxito #TransformaciónDigital"
+  },
+  {
+   "cuenta": "sesame_hr",
+   "seguidores": 37634,
+   "veces_promedio": 3.1,
+   "tipo": "REELS",
+   "likes": 55,
+   "comentarios": 2,
+   "fecha": "2026-12-21",
+   "enlace": "https://www.instagram.com/reel/DhOSubrMW9K/",
+   "texto": "¿Qué pasaría si dejaras caer una taza desde un avión?\n\nTenemos una teoría... ☕\n\n#sesamestudio #pideseloasesame"
+  },
+  {
+   "cuenta": "sesame_hr",
+   "seguidores": 37634,
+   "veces_promedio": 3.1,
+   "tipo": "REELS",
+   "likes": 57,
+   "comentarios": 1,
+   "fecha": "2026-12-16",
+   "enlace": "https://www.instagram.com/reel/DhBNvgfhZGw/",
+   "texto": "Nosotros, ya en diciembre, sin saber qué priorizar porque todo es urgente. 🎄\nMenos mal que tenemos Sesame. 😌\n\n¿Alguien más está así? 👇\n\n#Sesameintelligence #sesamestudio  #diciembre"
+  },
+  {
+   "cuenta": "rankmioficial",
+   "seguidores": 6787,
+   "veces_promedio": 3.1,
+   "tipo": "FEED",
+   "likes": 39,
+   "comentarios": 1,
+   "fecha": "2026-09-22",
+   "enlace": "https://www.instagram.com/p/DdkaErDFtwl/",
+   "texto": "Menos FOBO, más visión estratégica. 🚀\n\nAsí se vivió nuestro Desayuno Exclusivo sobre Inteligencia Artificial y Gestión de Personas junto a líderes C-Level.\n\nDe la mano de Erick Masgo Dávila (CEO de F&M Consulting) y Alexis Galdames (CGO de Rankmi), abordamos el impacto real de la IA en las tareas de"
+  },
+  {
+   "cuenta": "humand.es",
+   "seguidores": 30419,
+   "veces_promedio": 3.1,
+   "tipo": "FEED",
+   "likes": 222,
+   "comentarios": 5,
+   "fecha": "2026-12-09",
+   "enlace": "https://www.instagram.com/p/Dgvh3Tlo8bB/",
+   "texto": "No quiso quedarse solo jugando. Quiso entender cómo funcionaba todo por dentro y se animó a construir algo propio desde cero. \n\nDeslizá para conocer la historia de Nico y cómo empezó todo. 👉"
+  },
+  {
+   "cuenta": "contpaqimx",
+   "seguidores": 11233,
+   "veces_promedio": 3.0,
+   "tipo": "FEED",
+   "likes": 38,
+   "comentarios": 0,
+   "fecha": "2026-12-12",
+   "enlace": "https://www.instagram.com/p/Dg2oUe6jGuM/",
+   "texto": "Si tu año contable tuviera un #Wrapped, seguramente sonaría así… 👀🎧\n\nCuéntanos en los comentarios: ¿qué canción contable estuvo en repeat durante tu año? 😂👇\n\n#CONTPAQi #Wrapped2026 #Contadores #HumorContable #TodoCuadra"
+  },
+  {
+   "cuenta": "sesamehr_la",
+   "seguidores": 12356,
+   "veces_promedio": 3.0,
+   "tipo": "REELS",
+   "likes": 30,
+   "comentarios": 0,
+   "fecha": "2026-11-05",
+   "enlace": "https://www.instagram.com/reel/DfXcZ1-M7v5/",
+   "texto": "¿Qué pasa cuando juntas talento, creatividad e inteligencia artificial en un solo día? Nace el Build Day Sesame. 💡\n\nLos desafíos de Recursos Humanos hoy exigen innovación real. Por eso creamos nuevas soluciones para transformar la gestión del talento:\n\n🟦 Sesame Intelligence: el copiloto de IA dentro"
+  },
+  {
+   "cuenta": "factorial",
+   "seguidores": 92789,
+   "veces_promedio": 3.0,
+   "tipo": "FEED",
+   "likes": 260,
+   "comentarios": 7,
+   "fecha": "2026-09-18",
+   "enlace": "https://www.instagram.com/p/Ddb7Bx6DTzt/",
+   "texto": "If someone had asked us 10 years ago where we’d be in 2026, we couldn’t have guessed this:\n\n1,700+ people building an AI for business and 17,000+ companies running their HR, finance and IT on us.\n\nSo tonight, we celebrate that Factorial turns 10.\n\nOur mission in 2016: stop HR teams from wasting hour"
   }
  ],
  "fallas": [
-  "@humand.co: Invalid user id",
-  "@humandapp: Invalid user id",
-  "@factorialhr: Invalid user id",
-  "@factorial.mx: Invalid user id",
-  "@sesamehr: Invalid user id",
-  "@contpaqi: Invalid user id",
-  "@aspelmx: Invalid user id",
-  "@nominax: Invalid user id"
+  "@soygodin: Invalid user id",
+  "@bpabogados.laborales: Invalid user id"
  ]
 }
