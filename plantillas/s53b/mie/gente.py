@@ -167,7 +167,7 @@ class Persona:
             q = P_ * (np.array([an - .002, .098, pr - .002]) + g * np.array([.016, sub + .006, .016])) * esc; q[:, 1] = np.where(P_[:, 1] < 0, q[:, 1] * .8, q[:, 1]); q += P_ * g * (ruido(P_, sem + 9, 9)[:, None] * rug); s._ag2(partes, q + C + [0, .004, -.004], F_, 'head', col_)
         if pelo in ('corto', 'cola', 'chongo', 'largo', 'copete', 'chino'): crin({'corto': .014, 'copete': .022, 'chino': .035}.get(pelo, .016), 1.12 if pelo == 'chino' else 1., 1.85 if pelo in ('corto', 'copete') else 1.95, rug=.016 if pelo == 'chino' else .005)
         if pelo == 'copete': P_, F_ = esfera(C + [.012, .092, pr * .55], np.array([an * .8, .034, .058])); s._ag2(partes, P_, F_, 'head', pc)
-        if pelo == 'chongo': P_, F_ = esfera(C + [0, .098, -pr * .72], np.array([.047, .044, .046])); P_ += ruido(P_, 3, 60)[:, None] * .004; s._ag2(partes, P_, F_, 'head', pc)
+        if pelo == 'chongo': P_, F_ = esfera(C + [0, -.012, -pr * 1.18], np.array([.044, .042, .038])); P_ += ruido(P_, 3, 60)[:, None] * .004; s._ag2(partes, P_, F_, 'head', pc)
         s.cola = None
         if pelo == 'cola': s.cola = len(partes); a = C + [0, .045, -pr * .95]; P_, F_ = tubo([a + [0, 0, .02], a + [0, .022, -.03], a + [0, .0, -.068], a + [0, -.06, -.088], a + [0, -.13, -.092], a + [0, -.20, -.078], a + [0, -.25, -.06]], [.012, .022, .030, .034, .031, .022, .005], 14); s._ag2(partes, P_, F_, 'head', pc); s.colaO = a
         if pelo == 'largo':

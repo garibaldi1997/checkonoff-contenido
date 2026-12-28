@@ -44,9 +44,9 @@ def escena(cam, gente, t, sol=.6, luz=1., puerta=None, nitido=(.10, .30), piso=T
             A = bor(a, sg); K = bor(col, sg); ys, xs = max(ya, 0), max(xa, 0); ye, xe = min(ya + a.shape[0], H), min(xa + a.shape[1], W); A = A[ys - ya:ye - ya, xs - xa:xe - xa, None].clip(0, 1); K = K[ys - ya:ye - ya, xs - xa:xe - xa]; g = J[ys:ye, xs:xe]; g[:] = g * (1 - A * (1 - vl)) + K * (1 - vl)
     # esmerilado: refraccion fina + grano + humedad
     e = cam.s / 432; F = cv2.remap(I, XX + JX * .55 * e, YY + JY * .55 * e, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); F = F * (1 + .030 * GRANO[:H, :W] + .020 * NUBE)[..., None]; F = F * .95 + F.mean((0, 1)) * .055
-    ya, yb = cam.yh - (nitido[1] - cam.E) * cam.s, cam.yh - (nitido[0] - cam.E) * cam.s; m = np.clip((YY - ya) / 2.5 + .5, 0, 1); C = C * .93
+    ya, yb = cam.yh - (nitido[1] - cam.E) * cam.s, cam.yh - (nitido[0] - cam.E) * cam.s; m = np.clip((YY - ya) / (.17 * cam.s) + .85, 0, 1); m = m * m * (3 - 2 * m); C = C * .97
     if gotas is not None: q = gotas(cam, t); m2 = q[0]; F = F * (1 - m2[..., None]) + (C * .55 + F * .45) * m2[..., None]; F = F * (1 + q[1][..., None])
-    O = F * (1 - m[..., None]) + C * m[..., None]; O *= (1 + .10 * np.exp(-((YY - ya) / 2.2) ** 2))[..., None]
+    O = F * (1 - m[..., None]) + C * m[..., None]
     return O, np.where(YY > yv, som, 0)
 class Gotas:
     """condensacion: gotas quietas y unas cuantas que escurren y dejan rastro"""

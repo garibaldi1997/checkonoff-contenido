@@ -77,8 +77,8 @@ def monta():
     g['B'] = [(camina(0, .74, -.30, 180, fase=10, vel=.86), -E['B']), (parado(3, -.46, -1.5, 20, '77_02', fase=40), 0.)]
     g['C'] = [(camina(0, .70, -.36, 180, fase=3, vel=.62, capas=cap_saludo(E['saludo'] - E['C'])), -E['C']), (parado(2, -.62, -1.7, 0, '77_02', fase=30), 0.)]
     tv = E['voltean'] - E['D']; k = lambda a, b, c, d=0.: mirada(lambda t: a * s01(t, .15 + d, 1.3 + d) + (b - a) * s01(t, tv + d, tv + .35 + d), lambda t: -c * s01(t, tv + d, tv + .35 + d))
-    g['D'] = [(camina(0, .35, -.95, 180, fase=22, vel=.95), -E['D']), (parado(2, .05, -.34, 4, '77_02', fase=10, capas=[k(-150 * .55, -26, 24)]), -E['D']), (parado(3, .55, -.42, 176, '139_02', fase=60, capas=[k(-14, 34, 27, .08)]), -E['D']), (parado(5, -.36, -.62, -28, '113_21', fase=60, capas=[k(-58, 6, 13, .15)]), -E['D'])]
-    g['E'] = [(camina(0, .72, -.62, 180, fase=15, vel=.86), -E['dia2']), (camina(1, 1.02, -.34, 180, fase=5, vel=.92), -E['dia2']), (camina(4, 1.62, -1.0, 182, fase=25, vel=.84), -E['dia2']), (camina(5, 1.98, -.50, 180, fase=0, vel=.92), -E['dia2'])]
+    g['D'] = [(camina(0, .35, -.95, 180, fase=22, vel=.95), -E['D']), (parado(2, -.03, -.34, 4, '77_02', fase=10, capas=[k(-150 * .55, -26, 24)]), -E['D']), (parado(3, .58, -.46, 176, '139_02', fase=60, capas=[k(-14, 34, 27, .08)]), -E['D']), (parado(5, -.42, -.62, -28, '113_21', fase=60, capas=[k(-58, 6, 13, .15)]), -E['D'])]
+    g['E'] = [(camina(0, .72, -.62, 180, fase=15, vel=.86), -E['dia2']), (camina(1, 1.02, -.34, 180, fase=5, vel=.92), -E['dia2']), (camina(4, 1.36, -1.0, 182, fase=25, vel=.84), -E['dia2']), (camina(5, 1.98, -.50, 180, fase=0, vel=.92), -E['dia2'])]
     ts = E['cafe'] and (E['cafe'] * 0 + .62); sw = lambda t: s01(t, ts, ts + .34) * (1 - s01(t, ts + .86, ts + 1.25)); mx = lambda a, b: (lambda t: tuple(np.array(a) + (np.array(b) - np.array(a)) * sw(t)))
     g['F'] = [(camina(1, .60, -.30, 180, fase=9, vel=.60, carga=('cafe.R',), capas=[brazo('R', mx((.18, -.95, .12), (.30, -.62, .62)), mx((-.12, .12, .95), (-.42, .82, .30)), 1., giro=-1.35), mirada(lambda t: 0., lambda t: -9 * sw(t))]), -E['cafe']), (camina(4, 1.35, -1.25, 180, fase=20, vel=.9), -E['cafe'])]
     r = np.random.default_rng(12); g['G'] = []; g['H'] = []; g['T'] = []; ord_ = [0, 1, 2, 4, 3, 5, 8, 6, 7, 9, 13, 10, 11, 12, 14, 15, 16, 17, 18, 19]
@@ -91,7 +91,7 @@ def monta():
     g['H2'] = [(camina(i, 1.9 + (n * 1.07 % 14.5) - 1.5, (-.45, -1.2, -2.0, -2.9)[n % 4], 180, fase=n * 7 % 30, vel=2.0, reps=16), -E['dias']) for n, i in enumerate(ord_[:14])]
     # el jefe con el recibo
     q = Persona(1, .6, .05, .65, .1, 'camisa', 'corto', ('recibo',), ((.30, .29, .22), P1), sem=40, holgura=1.1); ta = E['ahi'] - E['jefe']; manos = lambda t: s01(t, ta + .75, ta + 1.1)
-    q.anima('79_80', .10, -.40, -52, a=60, b=190, vel=.8, capas=[brazo('L', (.16, -.86, .42), (-.05, .38, .92), 1., giro=.5), brazo('R', lambda t: tuple(np.array((.16, -.86, .42)) * (1 - manos(t)) + np.array((.80, .28, .30)) * manos(t)), lambda t: tuple(np.array((-.05, .38, .92)) * (1 - manos(t)) + np.array((-.62, .74, -.12)) * manos(t)), 1., giro=.5), mirada(lambda t: 7 * np.sin(1.9 * t) * (1 - manos(t)), lambda t: 16 + 5 * np.sin(3.1 * t) - 12 * manos(t))])
+    q.anima('77_02', .06, -.40, -50, a=10, b=200, vel=.9, capas=[brazo('L', (.16, -.86, .42), (-.05, .38, .92), 1., giro=.5), brazo('R', lambda t: tuple(np.array((.16, -.86, .42)) * (1 - manos(t)) + np.array((.80, .28, .30)) * manos(t)), lambda t: tuple(np.array((-.05, .38, .92)) * (1 - manos(t)) + np.array((-.62, .74, -.12)) * manos(t)), 1., giro=.5), mirada(lambda t: 7 * np.sin(1.9 * t) * (1 - manos(t)), lambda t: 16 + 5 * np.sin(3.1 * t) - 12 * manos(t))])
     def pon(t, P, c, q=q):
         a, b = q.tramo[q.recibo]; il, ir = q.ix['finger3-1.L'], q.ix['finger3-1.R']; f = c['G']['Spine1'].apply([0, 0, 1]); an = np.arctan2(f[0], f[2]); Y = Ro.from_euler('y', an); pl = q.X[il]; lat = Y.apply([1, 0, 0]); O = pl - lat * .125 + Y.apply([0, .115, .045]) + np.array([0, .012 * np.sin(2.3 * t), 0]); vu = 180 * s01(t, 1.15, 1.6) + 180 * s01(t, ta - .15, ta + .30) + 10 * np.sin(1.3 * t); K = Ro.from_euler('YX', [vu, -22], degrees=True).apply(q.partes[q.recibo][0]); P[a:b] = Y.apply(K) + O
     q.post = pon; g['I'] = [(q, -E['jefe']), (parado(14, -1.0, -2.6, 0, '77_02'), 0.)]
@@ -129,7 +129,7 @@ def cuadro(t):
     if n == 'G': z = 1.02 + .012 * u; k.update(sol=1.35, luz=.95 + .1 * s01(u, 0, .5), puerta=(1.2, 1.2, .95))
     if n == 'H': z = 1.06 + .012 * u + .30 * (1 - s01(t, FR['diez']['t'] - .62, FR['diez']['t'] - .02)); k.update(sol=.9, luz=1.02)
     if n == 'H2': z = 1.05 + .02 * u; w_ = u / 2.6; k.update(sol=1.9 - 3.6 * ((w_ * 2.0) % 1), luz=.92 + .16 * np.sin(2 * np.pi * w_ * 2.0 - 1.2))
-    if n == 'I': z = 1.05 + .022 * u; k.update(sol=-.35, luz=.92)
+    if n == 'I': z = 1.24 + .022 * u; dy += 150; k.update(sol=-.35, luz=.92)
     if n == 'J': z = 1.02 + .012 * u; k.update(sol=.55, luz=1.0)
     if n == 'K': z = 1.03 + .008 * u; k.update(sol=.2, luz=1.0)
     gi = None
@@ -163,7 +163,7 @@ def cuadro(t):
             cam = Cam(CAMS['C']['W'] / 1.08, 0, 960 + (868 - 960) * 1.08, 1.35, 6.)
             for p, tp in sorted(g, key=lambda q: -q[0].z0):
                 p.cuadro(t1 + .6 - E['pos']); h = p.X[p.ix['head']]; x, y = cam.p(np.array([[h[0], h[1] + .27, h[2]]])); x, y = float(np.clip(x[0], 108, 912)), float(y[0]); m = None
-                for yy in np.arange(y, 660, -6):
+                for yy in np.r_[np.arange(y, 640, -6), np.arange(y, y + 60, 6)]:
                     for d in (0, 18, -18, 36, -36, 60, -60, 90, -90, 130, -130):
                         if m is None and 108 <= x + d <= 912 and all(abs(x + d - a) > 74 or abs(yy - b) > 46 for a, b in ocup): m = (x + d, yy)
                     if m: break
@@ -177,9 +177,9 @@ def cuadro(t):
     if n == 'H2':
         y0, y1 = 626, 1212; e = s01(u, 0, .16); l.d.rounded_rectangle([72, y0, 948, y1], 10, fill=(23, 26, 14, int(238 * e))); l.d.rounded_rectangle([84, y0 + 12, 936, y1 - 12], 5, outline=(*OCRE, int(120 * e)), width=2); f = fu('j', 46); fb = fu('jb', 46); v = np.clip((t - FR['dias']['w'][1][1]) / 1.55, 0, 1); d = int(1 + 19 * v + 1e-6); l.d.text((118, y0 + 72), 'FICHA DE CAMPO', font=fu('jb', 38), fill=(*OCRE, int(255 * e)), anchor='ls'); l.d.text((902, y0 + 72), 'ejemplo', font=fu('j', 38), fill=(*OCRE, int(255 * e)), anchor='rs')
         for j, (a, b) in enumerate((('Personas:', '20'), ('Retraso:', '10 min'), ('Días de trabajo:', f'{d}'))): yy = y0 + 152 + j * 70; l.d.text((118, yy), a, font=f, fill=(*CREMA, int(255 * e)), anchor='ls'); l.d.text((902, yy), b, font=fb, fill=(*CREMA, int(255 * e)), anchor='rs')
-        l.d.line([(118, y0 + 326), (902, y0 + 326)], fill=(*OCRE, int(150 * e)), width=2); hs = d * 200 // 60; l.d.text((118, y0 + 384), 'Total:', font=f, fill=(*CREMA, int(255 * e)), anchor='ls'); l.d.text((510, y0 + 526), f'{hs} h al mes', font=fu('b', 176), fill=(*(OCRE if d == 20 else CREMA), int(255 * e)), anchor='ms')
+        l.d.line([(118, y0 + 326), (902, y0 + 326)], fill=(*OCRE, int(150 * e)), width=2); hs = d * 200 // 60; l.d.text((118, y0 + 384), 'Total:', font=f, fill=(*CREMA, int(255 * e)), anchor='ls'); l.d.text((510, y0 + 526), f'{hs} h al mes' if d == 20 else f'{hs} h', font=fu('b', 176), fill=(*(OCRE if d == 20 else CREMA), int(255 * e)), anchor='ms')
     if n == 'I':
-        a = s01(u, .35, .6); b = s01(t, FR['ahi']['w'][2][1], FR['ahi']['w'][2][1] + .15); f = fu('j', 38); l.d.rectangle([72, 1206, 72 + 590, 1264], fill=(24, 27, 15, int(225 * a))); l.d.text((88, 1249), 'Retardos en el recibo:' , font=f, fill=(*CREMA, int(255 * a)), anchor='ls'); l.d.text((642, 1249), '?' if b < .5 else '0', font=fu('jb', 40), fill=(*OCRE, int(255 * a)), anchor='rs')
+        a = s01(u, .35, .6); b = s01(t, FR['ahi']['w'][2][1], FR['ahi']['w'][2][1] + .15); f = fu('j', 48); l.d.rectangle([72, 1186, 72 + 736, 1260], fill=(24, 27, 15, int(225 * a))); l.d.text((90, 1239), 'Retardos en el recibo:' , font=f, fill=(*CREMA, int(255 * a)), anchor='ls'); l.d.text((788, 1239), '?' if b < .5 else '0', font=fu('jb', 52), fill=(*OCRE, int(255 * a)), anchor='rs')
     if n == 'K':
         f = fu('m', 112)
         for j, q in enumerate(('¿A qué hora son', 'tus siete?')): l.t(78, 1172 + j * 116, q, f, a=s01(u, .02 + .16 * j, .2 + .16 * j))

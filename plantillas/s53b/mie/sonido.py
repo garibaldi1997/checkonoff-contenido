@@ -6,10 +6,12 @@ R = pathlib.Path(__file__).resolve().parents[3]; SR = 44100; rng = np.random.def
 # id, archivo, palabra ini, fin, espera desde lo anterior
 G = [('siete', '01', 0, 2, .36), ('entra', '02', 0, 3, .50), ('camina', '02', 3, 6, .42), ('saluda', '02', 6, 7, .60), ('nadie', '03', 0, 4, .66), ('demas', '03', 4, 8, .36),
      ('dia2', '04', 0, 6, .62), ('cafe', '04', 6, 9, .40), ('veinte', '05', 0, 10, .52), ('punt', '05', 10, 12, .42),
-     ('diez', '06', 0, 4, .50), ('dias', '06', 10, 19, .36), ('jefe', '07', 0, 7, .52), ('ahi', '07', 7, 11, .50), ('asi', '08', 0, 14, .56)]
+     ('diez', '06', 0, 4, .50), ('dias', '06', 10, 19, .36), ('jefe', '07b', 0, 7, .52), ('ahi', '07b', 7, 11, .50), ('asi', '08', 0, 14, .56)]
 def f(x, a, b=None, o=3): return sosfilt(butter(o, a if b is None else [a, b], 'high' if b is None else 'band', fs=SR, output='sos'), x)
 def lp(x, a, o=3): return sosfilt(butter(o, a, 'low', fs=SR, output='sos'), x)
-def lee(n): a = np.frombuffer(subprocess.check_output(['ffmpeg', '-v', 'error', '-i', str(R / f'voz/s53b-mie-{n}.mp3'), '-ac', '1', '-ar', str(SR), '-af', f'atempo={VEL}', '-f', 'f32le', '-']), np.float32).astype(float); return a, [(w['w'], w['t'] / VEL, w['d'] / VEL) for w in json.load(open(R / f'voz/s53b-mie-{n}.json'))]
+def lee(n):
+    VEL = 1.03 if n == '07b' else 1.10  # la linea del jefe va mas despacio para que se entienda
+    a = np.frombuffer(subprocess.check_output(['ffmpeg', '-v', 'error', '-i', str(R / f'voz/s53b-mie-{n}.mp3'), '-ac', '1', '-ar', str(SR), '-af', f'atempo={VEL}', '-f', 'f32le', '-']), np.float32).astype(float); return a, [(w['w'], w['t'] / VEL, w['d'] / VEL) for w in json.load(open(R / f'voz/s53b-mie-{n}.json'))]
 def corte(a, W, i, j):
     e = np.sqrt(np.convolve(a * a, np.ones(220) / 220, 'same')) > .008; l0 = 0 if i == 0 else int((W[i - 1][1] + W[i - 1][2] + .10) * SR); l1 = len(a) if j >= len(W) else int((W[j][1] + .02) * SR); v = np.where(e[l0:l1])[0] + l0; x0, x1 = max(v[0] - 500, l0), min(v[-1] + 2600, len(a)); s = a[x0:x1].copy(); s[:300] *= np.linspace(0, 1, 300); s[-2000:] *= np.linspace(1, 0, 2000); return s, x0 / SR
 T, fr = 0, {}
@@ -59,7 +61,7 @@ for k in ('dia2', 'veinte'): pon(nave, E[k] - .06, golpe(170, .03), .24); pon(na
 u = np.linspace(0, 1, int(.34 * SR)); pon(seco, E['cafe'] + 1.28, f(rng.standard_normal(len(u)), 1800, 6500, 2) * np.sin(np.pi * u) ** .7 * (.4 + .6 * np.abs(np.sin(2 * np.pi * 14 * u))), .030)
 # papel del jefe
 def papel(d): u = np.linspace(0, 1, int(d * SR)); e = np.clip(np.convolve(rng.random(len(u)) > .9985, np.exp(-np.arange(900) / 220), 'same'), 0, 1.5) + .12; return f(rng.standard_normal(len(u)), 1500, 9000, 2) * e * np.sin(np.pi * u) ** .5
-for x, d in ((.35, .45), (1.35, .35), (2.15, .30), (2.95, .5)): pon(seco, E['jefe'] + x, papel(d), .055)
+for x, d in ((.0, .30), (2.12, .32), (2.62, .30)): pon(seco, E['jefe'] + x, papel(d), .055)
 # contador de la ficha: clics de reloj checador
 for x in np.linspace(0, 1, 12) ** .8: pon(seco, w('dias', 0) + .1 + x * 1.9, golpe(1500, .004, .5), .035)
 # segundero
