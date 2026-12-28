@@ -1,0 +1,12 @@
+<!doctype html><html lang="es"><head><link rel="icon" href="data:,"><meta charset="utf-8"><style>
+@font-face{font-family:Caslon;font-style:italic;src:url(fuentes/libre-caslon-text-latin-400-italic.woff2)}
+@font-face{font-family:Caslon;font-style:normal;src:url(fuentes/libre-caslon-text-latin-400-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#0a0504}
+#gl,#dom{position:absolute;inset:0;width:1080px;height:1920px}
+#dom::before{content:'';position:absolute;left:60px;right:60px;top:1330px;height:104px;border-radius:60px;background:#7a463c;mix-blend-mode:multiply;filter:blur(30px);opacity:var(--v,0)}
+#sub{position:absolute;left:90px;width:900px;top:1350px;text-align:center;font:italic 50px/1.22 Caslon;color:#fbeed6;letter-spacing:.005em;text-shadow:0 2px 3px rgba(20,4,4,.95),0 0 16px rgba(20,4,4,.95),0 0 38px rgba(20,4,4,.85)}
+</style><script type="importmap">{"imports":{"three":"../../motion/lib/three.module.min.js"}}</script></head>
+<body><canvas id="gl" width="1080" height="1920"></canvas><div id="dom"><div id="sub"></div></div>
+<script type="module">
+try{await Promise.all([document.fonts.load('italic 60px Caslon','Año 48'),document.fonts.load('60px Caslon','Año 48')]);const m=await import('./escena.js');const x=await m.default();window.render=x.render;window.INFO=x.info;window.LISTO=1}catch(e){window.ERROR=String(e&&e.stack||e)}
+</script></body></html>
