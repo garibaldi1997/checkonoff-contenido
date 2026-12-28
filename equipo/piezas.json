@@ -26,6 +26,19 @@
     "persona_real": false
   },
   {
+    "id": "2026-12-30-reel-diez-minutos",
+    "titulo": "Siete diez",
+    "apertura": "letrero 7:00 contra reloj 7:10, alguien entra",
+    "formato": "siluetas 3D tras vidrio esmerilado, parodia de documental",
+    "voz": "narrador masculino solemne",
+    "duracion_s": 35.8,
+    "tipografia": "Marcellus y Barlow Condensed",
+    "paleta": "olivo, ocre y gris de amanecer",
+    "cierre": "pregunta para comentar",
+    "tema": "retardos",
+    "persona_real": false
+  },
+  {
     "id": "2026-12-31-reel-escalera-40",
     "titulo": "Cuarenta y ocho uvas",
     "apertura": "objeto raro con número, uva que se mueve",
