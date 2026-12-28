@@ -25,7 +25,10 @@ if __name__ == '__main__':
     L = list(enumerate(pr or [i / FPS for i in range(int(T['dur'] * FPS))]))
     if not pr: L = [x for x in L if not (fr / f'f{x[0]:05d}.jpg').exists()]
     P = min(P, len(L)) or 1
-    with mp.get_context('spawn').Pool(P) as po: po.map(tanda, [(k, s.server_port, T, str(fr), L[k::P]) for k in range(P)], chunksize=1)
+    for vuelta in range(8): # si un proceso muere por memoria, se retoma lo que falte
+        F = [x for x in L if pr and not vuelta or not (fr / f'f{x[0]:05d}.jpg').exists()]
+        if not F: break
+        C = mp.get_context('spawn'); ps = [C.Process(target=tanda, args=((k, s.server_port, T, str(fr), F[k::P]),)) for k in range(P)]; [p.start() for p in ps]; [p.join() for p in ps]
     if pr:
         from PIL import Image
         c = min(6, len(pr)); w, h = 360, 640; sh = Image.new('RGB', (w * c, h * ((len(pr) + c - 1) // c)))
