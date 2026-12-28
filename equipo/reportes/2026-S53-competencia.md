@@ -77,3 +77,10 @@ Cierre: variar entre pregunta, compartir, plantilla o ninguno; no siempre "guía
 **Decisión para el dueño:** permitir en la red de la sesión los dominios de Instagram y TikTok, o que el workflow guarde miniaturas. Sin eso, este agente seguirá leyendo captions, no viendo reels.
 
 Fuentes web: [reglas STPS, El Contribuyente](https://www.elcontribuyente.mx/2026/12/registro-electronico-de-jornada-stps-publica-reglas-y-calendario/) · [IDC](https://idconline.mx/laboral/2026/12/16/registro-electronico-de-asistencia-nuevas-reglas-para-patrones) · [DOF](https://dof.gob.mx/nota_detalle_popup.php?codigo=5807804) (solo leí el resumen del buscador: cotejar fechas y excepciones en el DOF antes de publicar) · [Tempo Control](https://www.facebook.com/TempoControl/) · [AsisYa](https://www.youtube.com/channel/UCujZrnl0oQWedzTtwxp562A)
+
+## Adenda del gerente (28/12, 00:40 UTC): ahora sí se vieron los cuadros
+Radar corregido: 11 cuentas, 10 útiles. Se vieron 12 piezas en hojas de cuadros (1 cada 2 s, sin audio).
+- **Los 5 reels vistos de los que más superan a su cuenta tienen a una persona real hablando.** Humand: su fundador en entrevista de TV (166,673 likes y 2,217× su mediana: casi seguro pauta o repercusión de la TV; no es referencia). Rankmi: "Amores de plataforma", falso documental de despecho con un actor y luz cálida (13×).
+- **CONTPAQi es la lección más útil:** una especialista sentada, cortina lisa, sin decorado, explica las reglas de la STPS del 16/12 y muestra la tabla de fechas. 392 likes, 31.6× su mediana, publicado el mismo día del DOF. El segundo, del 18/12, 6.6×. Nuestro carrusel del mismo tema tuvo alcance 0.
+- Lo que hace falta y no se puede generar: una persona de verdad que sepa del tema, hablando a cámara, el mismo día de la noticia.
+Cómo ver las hojas: correr radar.yml y bajar el artefacto `hojas` (`gh api .../actions/runs/<id>/artifacts` y luego `.../artifacts/<id>/zip`). Duran 1 día y no se suben al repo.

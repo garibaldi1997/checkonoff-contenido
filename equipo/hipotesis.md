@@ -8,5 +8,6 @@ Base (54 reels en Instagram al 27/12): 7 de 45 reels desde el 26/10 llegan a 100
 | 3 | Cierre propio de cada historia, sin GUÍA | reels con guardado, compartido o comentario ajeno | ≥3 de 10 | 10 |
 | 4 | Humor de oficina, producto casi invisible | alcance ≥100 | ≥4 de 8 | 8 |
 | 5 | Carrusel de autodiagnóstico con pregunta directa, también en Instagram | alcance ≥40 | ≥3 de 8 | 8 |
+| 6 | Persona del equipo hablando a cámara 30 s (grabada con celular), el mismo día de una noticia laboral | alcance ≥100 | ≥2 de 4 | 4 (depende de que alguien grabe) |
 
 Riesgo que se vigila: que quitar GUÍA del video baje los WhatsApp nuevos.
