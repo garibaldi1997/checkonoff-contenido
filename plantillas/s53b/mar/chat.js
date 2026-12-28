@@ -50,7 +50,7 @@ function libreta() {
   <svg class="grano" width="1000" height="1000"><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .2 0 0 0 1.4 -.45"/></filter><rect width="1000" height="1000" filter="url(#gr)"/></svg><div class="sol"></div></div>`;
 }
 const THUMB = { w: 640, h: 400, s: .8, x: -90, y: -300 };
-const ARCH = `<div class="arch"><div class="t"><svg width="62" height="74" fill="none" stroke="#7a2445" stroke-width="4" stroke-linejoin="round"><path d="M4 4h36l18 18v48H4zM40 4v18h18" fill="#f3e3ea"/><path d="M14 36h34M14 47h34M14 58h34M26 32v30M37 32v30"/></svg>HORAS_FINAL_v7.xlsx</div><table><tr><td>lun<td>mar<td>mié<td>jue<td>vie</tr><tr><td>0<td>0<td>0<td>0<td>0</tr></table></div>`;
+const ARCH = `<div class="arch"><div class="t"><svg width="62" height="74" fill="none" stroke="#7a2445" stroke-width="4" stroke-linejoin="round"><path d="M4 4h36l18 18v48H4zM40 4v18h18" fill="#f3e3ea"/><path d="M14 36h34M14 47h34M14 58h34M26 32v30M37 32v30"/></svg>horas norte.xlsx</div><table><tr><td>lun<td>mar<td>mié<td>jue<td>vie</tr><tr><td>0<td>0<td>0<td>0<td>0</tr></table></div>`;
 function montar() {
   const cara = (m, i) => GUION[i - 1].q != m.q, nq = (m, i) => cara(m, i) ? `<span class="q">${NOM[m.q]}</span>` : '', pic = (m, i) => m.q == 'yo' ? '' : cara(m, i) ? av(m.q) : '<div style="width:78px;flex:none"></div>';
   $('#area').innerHTML = GUION.map((m, i) => {
