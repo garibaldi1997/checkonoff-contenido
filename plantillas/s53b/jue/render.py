@@ -22,7 +22,7 @@ if __name__ == '__main__':
         def log_message(self, *a): pass
     Q.extensions_map = {**Q.extensions_map, '.js': 'text/javascript'}
     s = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Q, directory=str(AQ.parents[1]))); threading.Thread(target=s.serve_forever, daemon=True).start()
-    L = list(enumerate(pr or [i / FPS for i in range(int(T['dur'] * FPS))]))
+    L = list(enumerate(pr or [i / FPS for i in range(round((T['dur'] - T['desde']) * FPS - .5))]))
     if not pr: L = [x for x in L if not (fr / f'f{x[0]:05d}.jpg').exists()]
     P = min(P, len(L)) or 1
     for vuelta in range(8): # si un proceso muere por memoria, se retoma lo que falte

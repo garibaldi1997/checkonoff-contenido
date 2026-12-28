@@ -127,8 +127,8 @@ export default async function () {
   // ---------- tarjetas ----------
   const papel = (w, h, dib, k = 100) => { const c = lienzo(w * k, h * k, (g, a, b) => { g.fillStyle = '#f4ead6'; g.fillRect(0, 0, a, b); const im = g.getImageData(0, 0, a, b); for (let i = 0; i < a * b; i++) { const n = (az(i * .731) - .5) * 9 + (rv((i % a) / 5, Math.floor(i / a) / 5) - .5) * 9; for (let c = 0; c < 3; c++) im.data[i * 4 + c] += n; } g.putImageData(im, 0, 0); g.strokeStyle = '#a8742a'; g.lineWidth = k * .035; g.strokeRect(k * .22, k * .22, a - k * .44, b - k * .44); g.lineWidth = k * .014; g.strokeRect(k * .31, k * .31, a - k * .62, b - k * .62); g.textAlign = 'center'; g.fillStyle = '#4a0f1c'; dib(g, a / 2, k); }); const m = new THREE.MeshPhysicalMaterial({ map: tex(c), roughness: .82, envMapIntensity: .5 }), lado = new THREE.MeshStandardMaterial({ color: '#d9c8a6', roughness: .9 }); const g = new THREE.BoxGeometry(w, .09, h, 1, 1, 1); return malla(g, [lado, lado, m, lado, lado, lado]); };
   const txt = (g, t, x, y, px, it = true, c) => { if (c) g.fillStyle = c; g.font = `${it ? 'italic ' : ''}${px}px Caslon`; g.fillText(t, x, y); };
-  const CZ = 30.2, CX = -13.5, mazo = [[40, 2030], [42, 2029], [44, 2028], [46, 2027], [48, 2026]].map(([h, a], i) => { const m = papel(9.2, 5.8, (g, x, k) => { txt(g, `${h} horas`, x, k * 2.92, k * 2.1); txt(g, 'a la semana, turno de día', x, k * 3.98, k * .66, true, '#7a4a2a'); txt(g, String(a), x, k * 5.14, k * .92, false, '#8a5c1e'); }); m.position.set(CX + (az(i) - .5) * .25, .42 + i * .1, CZ + (az(i + 4) - .5) * .2); m.rotation.y = (az(i + 20) - .5) * .05; m.userData = { x: m.position.x, y: m.position.y, z: m.position.z, r: m.rotation.y }; return m; });
-  const de80 = papel(11, 6.4, (g, x, k) => { txt(g, '10 personas × 8 horas', x, k * 1.75, k * .9, true, '#7a4a2a'); txt(g, '80 horas', x, k * 4.05, k * 2.35, true, '#4a0f1c'); txt(g, 'menos cada semana', x, k * 5.4, k * .9, true, '#7a4a2a'); }); de80.position.set(0, 1.75, 11.6); de80.rotation.x = .55;
+  const CZ = 30.2, CX = -13.5, mazo = [[40, 2030], [42, 2029], [44, 2028], [46, 2027], [48, 2026]].map(([h, a], i) => { const m = papel(9.2, 5.8, (g, x, k) => { txt(g, `${h} horas`, x, k * 2.5, k * 2.1); txt(g, 'a la semana', x, k * 3.72, k * .87, true, '#6e3f22'); g.textAlign = 'left'; const A = 'turno de día,', B = ' ' + a; g.font = `italic ${k * .87}px Caslon`; const wa = g.measureText(A).width; g.font = `${k * .87}px Caslon`; const wb = g.measureText(B).width; txt(g, A, x - (wa + wb) / 2, k * 4.98, k * .87, true, '#6e3f22'); txt(g, B, x - (wa + wb) / 2 + wa, k * 4.98, k * .87, false, '#8a5c1e'); }); m.position.set(CX + (az(i) - .5) * .25, .42 + i * .1, CZ + (az(i + 4) - .5) * .2); m.rotation.y = (az(i + 20) - .5) * .05; m.userData = { x: m.position.x, y: m.position.y, z: m.position.z, r: m.rotation.y }; return m; });
+  const de80 = papel(11, 6.4, (g, x, k) => { txt(g, '10 personas × 8 horas', x, k * 1.4, k * .86, true, '#7a4a2a'); txt(g, '80 horas', x, k * 3.35, k * 2.1, true, '#4a0f1c'); txt(g, 'menos cada semana', x, k * 4.55, k * .92, true, '#7a4a2a'); txt(g, 'en 2030', x, k * 5.65, k * .92, true, '#7a4a2a'); }); de80.position.set(0, 1.75, 11.6); de80.rotation.x = .55;
   const fin = papel(15.4, 9, (g, x, k) => { txt(g, '2030 llega', x, k * 2.5, k * 1.95); txt(g, 'en tres años.', x, k * 4.95, k * 1.95); txt(g, 'Feliz año.', x, k * 7.55, k * 1.75, true, '#8a5c1e'); }, 90); fin.position.set(1.2, 2.95, -49.8); fin.rotation.set(.66, .0, 0);
   // atril de latón de las dos tarjetas inclinadas
   for (const [m, w] of [[de80, 11], [fin, 15.4]]) for (const k of [-.3, .3]) { const b = malla(new THREE.SphereGeometry(.42, 20, 14), laton, w * k, .22, (m === fin ? 4.5 : 3.2) + .05, m); }
@@ -171,6 +171,8 @@ diffuseColor.rgb=mix(diffuseColor.rgb*(.82+.3*n3(vO*3.3)),vec3(.62,.72,.42),ven)
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=mix(.22,.6,smoothstep(.35,.8,flo));')
       .replace('#include <emissivemap_fragment>', `vec3 sV=normalize(vViewPosition),sP=-vViewPosition;vec3 sss=vec3(0.);for(int i=0;i<3;i++){vec3 L=uK[i]-sP;float d2=dot(L,L);L/=sqrt(d2);float at=min(uI[i]/d2,2.);float bk=pow(clamp(dot(sV,-normalize(L+normal*.45)),0.,1.),2.5);float wr=clamp((dot(normal,L)+.75)/1.75,0.,1.);sss+=at*(bk*.9+wr*.30);}
 float orilla=pow(1.-clamp(dot(sV,normal),0.,1.),2.);totalEmissiveRadiance+=sss*vec3(1.,.62,.29)*mix(diffuseColor.rgb*1.15,vec3(.62,.8,.2)*.5,orilla*.5)*(1.-cic*.8);`); };
+  // relleno para la orilla de la mesa y el piso; se apaga cuando la cámara sube
+  const orilla = new THREE.PointLight('#ffb673', 0, 0, 2); orilla.position.set(-7, 13, 66); s.add(orilla);
   const nU = ASIENTOS.length * 48, gU = new THREE.SphereGeometry(.5, 24, 16); gU.scale(.95, 1.14, .95);
   const uvas = new THREE.InstancedMesh(gU, pielUva, nU); uvas.castShadow = uvas.receiveShadow = true; uvas.frustumCulled = false; s.add(uvas);
   const sombraU = new THREE.InstancedMesh(gM, matM, nU); sombraU.frustumCulled = false; sombraU.renderOrder = 2; s.add(sombraU);
@@ -203,16 +205,18 @@ float orilla=pow(1.-clamp(dot(sV,normal),0.,1.),2.);totalEmissiveRadiance+=sss*v
   function giroFinal(u) { const q = u.q0.clone(); rueda(q, u.x1 - u.x0, u.z1 - u.z0); return q; }
   const o3 = new THREE.Object3D(), Q = new THREE.Quaternion();
   function ponUvas(t) {
-    const llega = Math.exp(-t * 5.2), dzP = 1.5 * llega; plato0.position.z = ASIENTOS[0].z + dzP; // el plato termina de llegar a la mesa
+    const ta = t - T.desde, llega = Math.exp(-ta * 5.2), dzP = 1.5 * llega; plato0.position.z = ASIENTOS[0].z + dzP; // el plato termina de llegar a la mesa
     for (const u of U) { let x = u.x0, z = u.z0, y; Q.copy(u.q0);
-      if (u.p === 0) { const res = 1.5 * llega + .16 * Math.exp(-t * 4.5) * Math.sin(t * 24 + u.i) * (t > 0 ? 1 : 0); z += res; rueda(Q, 0, res - dzP); }
+      if (u.p === 0) { const res = 1.5 * llega + .16 * Math.exp(-ta * 4.5) * Math.sin(ta * 24 + u.i) * (ta > 0 ? 1 : 0); z += res; rueda(Q, 0, res - dzP); }
+      // una uva se adelanta: tiembla, se asoma al borde y se regresa
+      if (u.p === 0 && u.c === 5 && u.f === 7 && ta < 2.3) { const a = suave(.78, 1.22, ta) * (1 - suave(1.5, 1.95, ta)), e = 2.15 * a + .07 * Math.sin(ta * 46) * suave(.5, .7, ta) * (1 - suave(.85, 1., ta)) + .13 * Math.sin((ta - 1.2) * 17) * suave(1.15, 1.25, ta) * (1 - suave(1.45, 1.6, ta)); x += e; rueda(Q, e, 0); }
       if (u.c === 5 && t >= tG) { const f = (t - tG) * HZ, a = Math.min(SIM.length - 2, Math.floor(f)), k = cl(f - a), A = SIM[a][u.k], B = SIM[a + 1][u.k]; x = mez(A.x, B.x, k); z = mez(A.z, B.z, k); Q.slerpQuaternions(A.q, B.q, k); }
       else if (u.c === 5) { const e = sale(u, t); if (e > 0) { const dx = (u.x1 - u.x0) * e, dz = (u.z1 - u.z0) * e; x = u.x0 + dx; z = u.z0 + dz; rueda(Q, dx, dz); } }
       // cada campanada hace temblar la loza
       let br = 0; for (const c of T.camp) { const d = t - c; if (d > 0 && d < .7) br += Math.abs(Math.sin(d * 38 + u.i * 1.7)) * .06 * Math.exp(-d * 8); }
       // la cuenta: cada uva da un brinquito cuando le toca (6 columnas de 8 = 6 días de 8 horas)
-      if (u.p === 0) { const d = t - T.cuenta[0] - (u.c * 8 + u.f) / 47 * (T.cuenta[1] - T.cuenta[0]); if (d > 0 && d < .3) br += .42 * Math.sin(PI * d / .3); }
-      y = alturaLoza(x, z - (u.p === 0 && t < 2 ? dzP : 0)) + .5 + br; const enMesa = y < .56 + br; if (enMesa && x > -10 && x < 1.2 && z > 25.5 && z < 33.5 && t > tG) y += .75 * suave(0, .8, Math.min(x + 10, 1.2 - x, z - 25.5, 33.5 - z)); if (enMesa) y += altoMantel(x, z) - .14 + .1;
+      if (u.p === 0) { const d = t - T.cuenta[0] - (u.c * 8 + u.f) / 47 * (T.cuenta[1] - T.cuenta[0]); if (d > 0 && d < .3) br += .85 * Math.sin(PI * d / .3); }
+      y = alturaLoza(x, z - (u.p === 0 && t < 3 ? dzP : 0)) + .5 + br; const enMesa = y < .56 + br; if (enMesa && x > -10 && x < 1.2 && z > 25.5 && z < 33.5 && t > tG) y += .75 * suave(0, .8, Math.min(x + 10, 1.2 - x, z - 25.5, 33.5 - z)); if (enMesa) y += altoMantel(x, z) - .14 + .1;
       o3.position.set(x, y, z); o3.quaternion.copy(Q); o3.scale.setScalar(.95 + az(u.i + 400) * .09); o3.updateMatrix(); uvas.setMatrixAt(u.i, o3.matrix);
       o3.position.set(x, y - .47, z); o3.quaternion.identity(); o3.scale.setScalar(1.5); o3.updateMatrix(); sombraU.setMatrixAt(u.i, o3.matrix); }
     uvas.instanceMatrix.needsUpdate = sombraU.instanceMatrix.needsUpdate = true;
@@ -246,7 +250,7 @@ void main(){vec3 v=texture2D(a,u).rgb+texture2D(b,u).rgb*.22+texture2D(c,u).rgb*
   r.autoClear = true;
   const flama = (t, i) => 1 + .055 * Math.sin(t * 9.1 + i * 2) + .04 * Math.sin(t * 15.7 + i * 5) + .05 * Math.sin(t * 3.3 + i), I0 = [330, 330, 330], subEl = document.getElementById('sub');
   const inv = new THREE.Matrix4(), dA = V3(), dB = V3();
-  function render(t) {
+  function render(t) { t += T.desde;
     r.setRenderTarget(S); r.setClearColor(0, 1); r.clear();
     for (let k = 0; k < N; k++) {
       const tk = t + (k + .5) / N * .5 / 30, a = k * 2.399963, ra = Math.sqrt((k + .5) / N), lx = Math.cos(a) * ra, ly = Math.sin(a) * ra, ks = k - k % 2, as = ks * 2.399963, rs = Math.sqrt((ks + 1) / N), lz = Math.cos(as) * rs, lw = Math.sin(as) * rs; // la sombra se recalcula una de cada dos pasadas
@@ -255,7 +259,7 @@ void main(){vec3 v=texture2D(a,u).rgb+texture2D(b,u).rgb*.22+texture2D(c,u).rgb*
       cam.position.copy(c.o); cam.lookAt(c.m); cam.updateMatrixWorld(); dA.setFromMatrixColumn(cam.matrixWorld, 0); dB.setFromMatrixColumn(cam.matrixWorld, 1); cam.position.addScaledVector(dA, lx * c.ap).addScaledVector(dB, ly * c.ap);
       const fp = 960 / Math.tan(17 * PI / 180) / c.d; cam.setViewOffset(W, H, (k + .5) / N - .5 - lx * c.ap * fp, ((k * .618034) % 1) - .5 + ly * c.ap * fp, W, H); cam.updateMatrixWorld(); inv.copy(cam.matrixWorld).invert();
       VELAS.forEach((p, i) => { const f = flama(tk, i) * (i === 2 ? ap : 1); luces[i].position.set(p.x + lz * .45 + Math.sin(tk * 4 + i) * .12, p.y + .5 + ((ks * .7549) % 1 - .5) * .7, p.z + lw * .45); luces[i].intensity = I0[i] * f; uK[i].copy(luces[i].position).applyMatrix4(inv); uI.value[i] = I0[i] * f; cera[i].emissiveIntensity = f * 1.0; llamas[i].quaternion.setFromEuler(new THREE.Euler(0, Math.atan2(c.o.x - p.x, c.o.z - p.z), 0)); llamas[i].material.uniforms.t.value = tk; llamas[i].material.uniforms.k.value = (i === 2 ? ap : 1) * (.93 + .1 * (f - 1) * 8); llamas[i].visible = i < 2 || ap > .02; halos[i].material.opacity = f * .8; });
-      const an = Math.max(46, c.d * .42); alta.target.position.set(c.m.x, 0, c.m.z); alta.position.set(c.m.x + 18 + lz * 9, 90, c.m.z - 26 + lw * 9); Object.assign(alta.shadow.camera, { left: -an, right: an, top: an, bottom: -an, near: 20, far: 170 }); alta.shadow.camera.updateProjectionMatrix(); alta.intensity = mez(.42, 1.0, suave(60, 150, c.d));
+      const an = Math.max(46, c.d * .42); alta.target.position.set(c.m.x, 0, c.m.z); alta.position.set(c.m.x + 18 + lz * 9, 90, c.m.z - 26 + lw * 9); Object.assign(alta.shadow.camera, { left: -an, right: an, top: an, bottom: -an, near: 20, far: 170 }); alta.shadow.camera.updateProjectionMatrix(); orilla.intensity = 620 * (1 - suave(T.frases[8][0], T.frases[8][0] + 2.2, tk)); alta.intensity = mez(.42, 1.0, suave(60, 150, c.d));
       r.shadowMap.needsUpdate = k === ks; r.setRenderTarget(A); r.autoClear = true; r.render(s, cam); r.autoClear = false; pinta(mSuma, S); r.autoClear = true;
     }
     pinta(mBri, B2); const bl = (o, d, x, y) => { mBor.uniforms.a.value = o.texture; mBor.uniforms.p.value.set(x, y); pinta(mBor, d); };

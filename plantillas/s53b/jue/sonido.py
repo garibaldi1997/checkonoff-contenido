@@ -1,6 +1,6 @@
 """Ambiente de cena, campanadas y uvas rodando (sin música): python sonido.py <sal>  -> mezcla.wav"""
 import json, pathlib, subprocess, sys, wave, numpy as np
-sal = pathlib.Path(sys.argv[1]); T = json.load(open(sal / 'tiempos.json')); SR = 44100; D = T['dur']; n = int(SR * D); rng = np.random.default_rng(31); R = pathlib.Path(__file__).resolve().parents[3]
+sal = pathlib.Path(sys.argv[1]); T = json.load(open(sal / 'tiempos.json')); z = T['desde']; T = {k: v if k in ('desde', 'cam', 'sub') else [[y - z for y in x] for x in v] if k == 'frases' else [x - z for x in v] if isinstance(v, list) else v - z for k, v in T.items()}; SR = 44100; D = T['dur']; n = int(SR * D); rng = np.random.default_rng(31); R = pathlib.Path(__file__).resolve().parents[3]
 tt = lambda d: np.arange(int(d * SR)) / SR
 def banda(x, a, b): # filtro suave por FFT
     F = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR); return np.fft.irfft(F / np.sqrt(1 + (a / np.maximum(f, 1)) ** 6) / np.sqrt(1 + (f / b) ** 6), len(x))
@@ -24,7 +24,8 @@ for c in T['camp']:
 # el plato llega a la mesa
 pon(seco, sordo(.12), .02, .6); pon(seco, toque(1250, .3, 3), .03, .09); pon(seco, rodar(.5, 400, 3000), .0, .22)
 for k in range(12): pon(seco, sordo(.05), .05 + rng.random() ** 1.5 * .6, .08, rng.random() - .5)
-for k in range(48): t = T['cuenta'][0] + k / 47 * (T['cuenta'][1] - T['cuenta'][0]) + .29; pon(seco, toque(1500 + 90 * (k % 8), .1, .8), t, .035, -.3 + .1 * (k // 8)); pon(seco, sordo(.05), t, .1)
+for k in range(48): t = T['cuenta'][0] + k / 47 * (T['cuenta'][1] - T['cuenta'][0]) + .29; pon(seco, toque(1500 + 90 * (k % 8), .1, .8), t, .06, -.3 + .1 * (k // 8)); pon(seco, sordo(.05), t, .17)
+pon(seco, rodar(.5, 500, 3800), .8, .24, .15); pon(seco, toque(1900, .12), 1.22, .07, .2); pon(seco, toque(2050, .1), 1.4, .04, .2); pon(seco, rodar(.45, 500, 3400), 1.5, .2, .1) # la uva que se asoma
 def tropel(t0, d, m, v): # 80 uvas
     for k in range(m):
         t = t0 + rng.random() * .7; e = d * (.7 + .3 * rng.random()); pon(seco, rodar(e, 80, 750), t, v * .1, rng.random() * 1.4 - .7)
@@ -43,7 +44,7 @@ for k in range(14):
 mur = np.stack([banda(c, 160, 850) for c in mur]); mur /= np.sqrt((mur ** 2).mean())
 for k in range(15): # copas y cubiertos lejanos
     t = rng.random() * (D - 5); pon(sala, toque(2300 + rng.random() * 1700, .5, 4), t, .016 + .012 * rng.random(), rng.random() * 1.6 - .8)
-env = np.interp(np.arange(n) / SR, [0, 1, T['camp'][0], T['camp'][3] + 2, T['frases'][8][0], T['frases'][9][1], T['apaga'] - .2, T['apaga'] + .5, D], [.8, 1, .75, .75, .5, 1.25, 1., .45, .2]); sala += mur * env * .021
+env = np.interp(np.arange(n) / SR, [0, 1, T['camp'][0], T['camp'][3] + 2, T['frases'][8][0], T['frases'][9][1], T['apaga'] - .2, T['apaga'] + .5, D], [.8, 1, .75, .75, .4, .85, .8, .45, .2]); sala += mur * env * .021
 t = tt(2.4); ir = np.stack([banda(rng.standard_normal(len(t)), 120, 3200) * np.exp(-t * 3.1) for _ in range(2)]); ir /= np.sqrt((ir ** 2).sum(1, keepdims=True)); N = 2 ** int(np.ceil(np.log2(n + len(t))))
 conv = lambda x, h: np.fft.irfft(np.fft.rfft(x, N) * np.fft.rfft(h, N), N)[:n]
 eco = np.stack([conv(sala[i] + .35 * seco[i], ir[i]) for i in range(2)]); aire = banda(rng.standard_normal(n), 60, 500) * .004
