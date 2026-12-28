@@ -120,7 +120,7 @@ def cuadro(fr):
     def clavo(x, y, c): m = V @ M(x, y, 0, 60, 60); oscurecer(im, C['tach'][c]['som'], m, .55); pegar(im, C['tach'][c], m)
     clavo(540, HY + 24, 'roja')
     # ---- nota amarilla: llega, se escribe, se arranca y se hace bola
-    a0, a1 = NOTA; nx, ny = 642, 1254
+    a0, a1 = NOTA; nx, ny = 596, 1254
     if a0 <= t < a1:
         n = C['nota'].shape[0]; k = round((t - a0) * FPS); al = [90, 24, 0][min(k, 2)]; An = tinta(t, 'nota', n, n); alz = [2, 2, 34 + j('na', 4), 26 + j('nb', 4)]
         ha = C['nalt'] + esquinas(n, n, alz, 210); c = C['nota'] * np.exp(-An) * sombra_h(blur(ha, .8), .9)[..., None]
