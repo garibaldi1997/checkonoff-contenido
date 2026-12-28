@@ -1,0 +1,54 @@
+[
+  {
+    "id": "2026-12-28-reel-60-horas-extra",
+    "titulo": "Si nadie se quedó",
+    "apertura": "pregunta del dueño por teléfono",
+    "formato": "escena de escritorio 3D",
+    "voz": "dos voces, dueño y nómina",
+    "duracion_s": 40.0,
+    "tipografia": "Inter y Nanum Pen",
+    "paleta": "azul noche y ámbar",
+    "cierre": "pregunta con cuenta para hacer",
+    "tema": "jornada 46 h: costo",
+    "persona_real": false
+  },
+  {
+    "id": "2026-12-29-reel-dos-sucursales",
+    "titulo": "Gerentes",
+    "apertura": "dato en conflicto dentro del chat",
+    "formato": "chat en pantalla",
+    "voz": "sin voz, solo efectos",
+    "duracion_s": 33.8,
+    "tipografia": "Inter y letra a mano",
+    "paleta": "vino, crema y lila",
+    "cierre": "cambio de nombre del grupo",
+    "tema": "horas extra por sucursal",
+    "persona_real": false
+  },
+  {
+    "id": "2026-12-31-reel-escalera-40",
+    "titulo": "Cuarenta y ocho uvas",
+    "apertura": "objeto raro con número, uva que se mueve",
+    "formato": "mesa de Año Nuevo 3D en una toma",
+    "voz": "una voz femenina",
+    "duracion_s": 34.3,
+    "tipografia": "Libre Caslon cursiva",
+    "paleta": "vino y velas",
+    "cierre": "tarjeta de Año Nuevo",
+    "tema": "calendario 48 a 40 h",
+    "persona_real": false
+  },
+  {
+    "id": "2027-01-01-reel-mismo-sueldo",
+    "titulo": "El plumón",
+    "apertura": "cifra tachada",
+    "formato": "hoja y plumón, animación a saltos",
+    "voz": "una voz masculina que piensa en voz alta",
+    "duracion_s": 26.8,
+    "tipografia": "máquina de escribir y plumón",
+    "paleta": "corcho, papel, azul y rojo",
+    "cierre": "tómale captura",
+    "tema": "horario de 46 h",
+    "persona_real": false
+  }
+]
