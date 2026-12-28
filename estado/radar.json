@@ -1,11 +1,11 @@
 {
- "revisado": "2026-12-28T00:27:58+00:00",
+ "revisado": "2026-12-28T02:07:42+00:00",
  "cuentas": {
   "runahr": {
    "dias_sin_publicar": 2,
-   "seguidores": 234430,
+   "seguidores": 234424,
    "publicaciones": 2553,
-   "mediana": 183.0
+   "mediana": 183.5
   },
   "workymx": {
    "dias_sin_publicar": 2,
@@ -15,7 +15,7 @@
   },
   "contpaqimx": {
    "dias_sin_publicar": 2,
-   "seguidores": 11233,
+   "seguidores": 11236,
    "publicaciones": 1484,
    "mediana": 12.5
   },
@@ -27,25 +27,25 @@
   },
   "sesame_hr": {
    "dias_sin_publicar": 6,
-   "seguidores": 37634,
+   "seguidores": 37635,
    "publicaciones": 486,
    "mediana": 19.5
   },
   "factorial": {
    "dias_sin_publicar": 6,
-   "seguidores": 92789,
+   "seguidores": 92790,
    "publicaciones": 519,
    "mediana": 93.5
   },
   "buk_mx": {
    "dias_sin_publicar": 4,
-   "seguidores": 15426,
+   "seguidores": 15427,
    "publicaciones": 1139,
    "mediana": 22.0
   },
   "grupotressmx": {
    "dias_sin_publicar": 2,
-   "seguidores": 1410,
+   "seguidores": 1411,
    "publicaciones": 1982,
    "mediana": 3.5
   },
@@ -57,13 +57,13 @@
   },
   "humand.es": {
    "dias_sin_publicar": 4,
-   "seguidores": 30419,
+   "seguidores": 30437,
    "publicaciones": 372,
    "mediana": 76.5
   },
   "villagodin_oficial": {
    "dias_sin_publicar": 53,
-   "seguidores": 65020,
+   "seguidores": 65018,
    "publicaciones": 792,
    "mediana": 483.0
   }
@@ -71,18 +71,18 @@
  "destacados": [
   {
    "cuenta": "humand.es",
-   "seguidores": 30419,
-   "veces_promedio": 2217.4,
+   "seguidores": 30437,
+   "veces_promedio": 2219.1,
    "tipo": "REELS",
-   "likes": 166677,
-   "comentarios": 984,
+   "likes": 166803,
+   "comentarios": 985,
    "fecha": "2026-11-30",
    "enlace": "https://www.instagram.com/reel/DgYbEF7z3VS/",
    "texto": "nicolasbenenzon, nuestro co-founder, estuvo con eduardofeinmann en A24 y contó cómo aprendió a programar a los 8 años gracias al GTA. 🎮\n\nLo que comenzó como un juego terminó siendo su primer proyecto digital y el primer paso hacia Humand."
   },
   {
    "cuenta": "villagodin_oficial",
-   "seguidores": 65020,
+   "seguidores": 65018,
    "veces_promedio": 48.2,
    "tipo": "REELS",
    "likes": 22192,
@@ -93,10 +93,10 @@
   },
   {
    "cuenta": "humand.es",
-   "seguidores": 30419,
-   "veces_promedio": 38.3,
+   "seguidores": 30437,
+   "veces_promedio": 38.4,
    "tipo": "REELS",
-   "likes": 2429,
+   "likes": 2430,
    "comentarios": 168,
    "fecha": "2026-12-03",
    "enlace": "https://www.instagram.com/reel/DgfB1G9R5Mu/",
@@ -104,7 +104,7 @@
   },
   {
    "cuenta": "villagodin_oficial",
-   "seguidores": 65020,
+   "seguidores": 65018,
    "veces_promedio": 32.8,
    "tipo": "FEED",
    "likes": 12110,
@@ -115,7 +115,7 @@
   },
   {
    "cuenta": "contpaqimx",
-   "seguidores": 11233,
+   "seguidores": 11236,
    "veces_promedio": 31.6,
    "tipo": "REELS",
    "likes": 392,
@@ -126,7 +126,7 @@
   },
   {
    "cuenta": "villagodin_oficial",
-   "seguidores": 65020,
+   "seguidores": 65018,
    "veces_promedio": 16.5,
    "tipo": "FEED",
    "likes": 6989,
@@ -137,7 +137,7 @@
   },
   {
    "cuenta": "buk_mx",
-   "seguidores": 15426,
+   "seguidores": 15427,
    "veces_promedio": 14.4,
    "tipo": "FEED",
    "likes": 317,
@@ -148,8 +148,8 @@
   },
   {
    "cuenta": "runahr",
-   "seguidores": 234430,
-   "veces_promedio": 13.5,
+   "seguidores": 234424,
+   "veces_promedio": 13.4,
    "tipo": "REELS",
    "likes": 2436,
    "comentarios": 9,
@@ -170,10 +170,10 @@
   },
   {
    "cuenta": "runahr",
-   "seguidores": 234430,
-   "veces_promedio": 12.6,
+   "seguidores": 234424,
+   "veces_promedio": 12.5,
    "tipo": "FEED",
-   "likes": 2191,
+   "likes": 2190,
    "comentarios": 36,
    "fecha": "2026-12-10",
    "enlace": "https://www.instagram.com/p/Dgx6Lsqleya/",
@@ -181,7 +181,7 @@
   },
   {
    "cuenta": "villagodin_oficial",
-   "seguidores": 65020,
+   "seguidores": 65018,
    "veces_promedio": 11.3,
    "tipo": "FEED",
    "likes": 5096,
@@ -214,7 +214,7 @@
   },
   {
    "cuenta": "humand.es",
-   "seguidores": 30419,
+   "seguidores": 30437,
    "veces_promedio": 8.2,
    "tipo": "FEED",
    "likes": 568,
@@ -225,8 +225,8 @@
   },
   {
    "cuenta": "runahr",
-   "seguidores": 234430,
-   "veces_promedio": 7.1,
+   "seguidores": 234424,
+   "veces_promedio": 7.0,
    "tipo": "REELS",
    "likes": 1270,
    "comentarios": 7,
@@ -236,7 +236,7 @@
   },
   {
    "cuenta": "contpaqimx",
-   "seguidores": 11233,
+   "seguidores": 11236,
    "veces_promedio": 6.6,
    "tipo": "REELS",
    "likes": 74,
@@ -247,7 +247,7 @@
   },
   {
    "cuenta": "factorial",
-   "seguidores": 92789,
+   "seguidores": 92790,
    "veces_promedio": 6.4,
    "tipo": "FEED",
    "likes": 580,
@@ -258,7 +258,7 @@
   },
   {
    "cuenta": "humand.es",
-   "seguidores": 30419,
+   "seguidores": 30437,
    "veces_promedio": 6.2,
    "tipo": "FEED",
    "likes": 406,
@@ -291,10 +291,10 @@
   },
   {
    "cuenta": "runahr",
-   "seguidores": 234430,
+   "seguidores": 234424,
    "veces_promedio": 5.2,
    "tipo": "REELS",
-   "likes": 937,
+   "likes": 938,
    "comentarios": 6,
    "fecha": "2026-12-16",
    "enlace": "https://www.instagram.com/reel/DhBW8aXhRXL/",
@@ -302,7 +302,7 @@
   },
   {
    "cuenta": "sesame_hr",
-   "seguidores": 37634,
+   "seguidores": 37635,
    "veces_promedio": 4.9,
    "tipo": "REELS",
    "likes": 74,
@@ -313,7 +313,7 @@
   },
   {
    "cuenta": "villagodin_oficial",
-   "seguidores": 65020,
+   "seguidores": 65018,
    "veces_promedio": 4.9,
    "tipo": "REELS",
    "likes": 2324,
@@ -335,7 +335,7 @@
   },
   {
    "cuenta": "factorial",
-   "seguidores": 92789,
+   "seguidores": 92790,
    "veces_promedio": 4.7,
    "tipo": "FEED",
    "likes": 399,
@@ -346,7 +346,7 @@
   },
   {
    "cuenta": "contpaqimx",
-   "seguidores": 11233,
+   "seguidores": 11236,
    "veces_promedio": 4.6,
    "tipo": "REELS",
    "likes": 43,
@@ -357,7 +357,7 @@
   },
   {
    "cuenta": "sesame_hr",
-   "seguidores": 37634,
+   "seguidores": 37635,
    "veces_promedio": 4.5,
    "tipo": "REELS",
    "likes": 82,
@@ -379,7 +379,7 @@
   },
   {
    "cuenta": "contpaqimx",
-   "seguidores": 11233,
+   "seguidores": 11236,
    "veces_promedio": 4.2,
    "tipo": "REELS",
    "likes": 53,
@@ -390,7 +390,7 @@
   },
   {
    "cuenta": "sesame_hr",
-   "seguidores": 37634,
+   "seguidores": 37635,
    "veces_promedio": 4.2,
    "tipo": "REELS",
    "likes": 66,
@@ -401,7 +401,7 @@
   },
   {
    "cuenta": "sesame_hr",
-   "seguidores": 37634,
+   "seguidores": 37635,
    "veces_promedio": 4.2,
    "tipo": "REELS",
    "likes": 54,
@@ -412,7 +412,7 @@
   },
   {
    "cuenta": "buk_mx",
-   "seguidores": 15426,
+   "seguidores": 15427,
    "veces_promedio": 4.0,
    "tipo": "REELS",
    "likes": 81,
@@ -434,7 +434,7 @@
   },
   {
    "cuenta": "runahr",
-   "seguidores": 234430,
+   "seguidores": 234424,
    "veces_promedio": 3.6,
    "tipo": "REELS",
    "likes": 636,
@@ -456,7 +456,7 @@
   },
   {
    "cuenta": "villagodin_oficial",
-   "seguidores": 65020,
+   "seguidores": 65018,
    "veces_promedio": 3.6,
    "tipo": "REELS",
    "likes": 1708,
@@ -478,7 +478,7 @@
   },
   {
    "cuenta": "runahr",
-   "seguidores": 234430,
+   "seguidores": 234424,
    "veces_promedio": 3.4,
    "tipo": "FEED",
    "likes": 606,
@@ -489,7 +489,7 @@
   },
   {
    "cuenta": "villagodin_oficial",
-   "seguidores": 65020,
+   "seguidores": 65018,
    "veces_promedio": 3.2,
    "tipo": "REELS",
    "likes": 1510,
@@ -500,7 +500,7 @@
   },
   {
    "cuenta": "contpaqimx",
-   "seguidores": 11233,
+   "seguidores": 11236,
    "veces_promedio": 3.1,
    "tipo": "REELS",
    "likes": 39,
@@ -511,7 +511,7 @@
   },
   {
    "cuenta": "sesame_hr",
-   "seguidores": 37634,
+   "seguidores": 37635,
    "veces_promedio": 3.1,
    "tipo": "REELS",
    "likes": 55,
@@ -522,7 +522,7 @@
   },
   {
    "cuenta": "sesame_hr",
-   "seguidores": 37634,
+   "seguidores": 37635,
    "veces_promedio": 3.1,
    "tipo": "REELS",
    "likes": 57,
@@ -544,7 +544,7 @@
   },
   {
    "cuenta": "humand.es",
-   "seguidores": 30419,
+   "seguidores": 30437,
    "veces_promedio": 3.1,
    "tipo": "FEED",
    "likes": 222,
@@ -555,7 +555,7 @@
   },
   {
    "cuenta": "contpaqimx",
-   "seguidores": 11233,
+   "seguidores": 11236,
    "veces_promedio": 3.0,
    "tipo": "FEED",
    "likes": 38,
@@ -577,7 +577,7 @@
   },
   {
    "cuenta": "factorial",
-   "seguidores": 92789,
+   "seguidores": 92790,
    "veces_promedio": 3.0,
    "tipo": "FEED",
    "likes": 260,
