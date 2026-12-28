@@ -22,7 +22,7 @@ Formato, duración, guion, voz o silencio, tipografía, paleta, música, 3D o no
 Entre dos reels seguidos cambian al menos 5 de 7: formato, tipografía, paleta, colocación del texto, sonido, duración y cierre. Ningún cierre se repite en 10 piezas. "GUÍA al WhatsApp" dentro del video: máximo 1 de cada 5 y con otra redacción (el número va en el texto del post). Hashtags: 0 a 3, propios del tema. La primera línea del texto no siempre es pregunta ni lleva siempre 🤔.
 
 ## Límites que NO se mueven
-- Datos legales solo de `guias/notas-guia-40h.md` (§13 incluida). Nada inventado: ni cifras, ni testimonios, ni clientes. La ficción se lee como ficción.
+- Datos legales solo de `guias/notas-guia-40h.md` (§13 incluida). Nada inventado: ni cifras, ni testimonios, ni clientes. La ficción se entiende por la situación misma (personajes sin nombre ni empresa, el ejemplo dicho como ejemplo en el texto), sin la anotación "Escena ficticia" en el video: el dueño pidió no ponerla (28/12/2026). Si una escena pudiera confundirse con un caso o cliente real, se cambia la escena.
 - Personas reales con respeto: foto con licencia y nunca repetida; no se le cuelga a un modelo una conducta vergonzosa ni se le altera la cara.
 - La marca no menciona al dueño ni usa su voz. Sin precios. Logo nunca arriba ni durante el video.
 - Anuncios: nada se crea, activa ni se le sube dinero sin permiso escrito. Innova-Tec: solo con aprobación en el chat.
