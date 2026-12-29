@@ -1,5 +1,5 @@
 """Arma cada cuadro. python escena.py <salida> [t1 t2 ...]   (sin tiempos: los 12 cuadros por segundo completos)"""
-import sys, pathlib, hashlib, pickle, multiprocessing as mp, numpy as np, cv2
+import os, sys, pathlib, hashlib, pickle, multiprocessing as mp, numpy as np, cv2
 from materia import *; from guion import *
 W, H, SS = 1080, 1920, 1.5; HW, HH = 900, 1120; HX, HY = 90, 385      # hoja en el tablero
 BX, BY = -120, -140; BW, BH = 1320, 2240                             # tablero
@@ -84,17 +84,20 @@ def preparar():
     else:
         hojita(330, 330, [(34, 76, 40, True, 'ROL DE'), (34, 122, 40, True, 'LIMPIEZA'), (34, 184, 30, False, 'lun  almacén'), (34, 226, 30, False, 'mié  comedor'), (34, 268, 30, False, 'vie  patio')], [(30, 140, 300, 140, 2)], 662, 1622, 3.2, [.70, .78, .84], 91, [5, 9, 26, 10]); clavo(836, 1644, 'hueso')
     for x, y, c in ((132, 214, 'roja'), (944, 300, 'azul'), (590, 1700, 'roja')): clavo(x, y, c)
-    # sello de tinta
-    sw, sh = int(330 * S), int(130 * S); im = Image.new('L', (sw, sh)); d = ImageDraw.Draw(im); k_ = S
-    d.rounded_rectangle([8 * k_, 8 * k_, 322 * k_, 122 * k_], 16 * k_, outline=255, width=int(5 * k_)); d.rounded_rectangle([17 * k_, 17 * k_, 313 * k_, 113 * k_], 9 * k_, outline=255, width=int(1.8 * k_))
-    d.text((165 * k_, 66 * k_), 'CheckONOFF', font=fuente(True, 46 * k_), fill=255, anchor='mm'); s_ = blur(np.asarray(im, f32) / 255, 1.)
-    s_ = ss(.34, .62, s_ + .07 * ruido(sh, sw, 2.6, 55, 2)) * np.clip(.80 + .20 * ruido(sh, sw, 40, 56, 2) - .5 * (ruido(sh, sw, 2.4, 57, 2) > 1.7), .12, 1); K['sello'] = s_.astype(f32)
     K['cor'] = cor.astype(f32); K['corV'] = np.linalg.inv(V)
     # luz de ventana: dos franjas suaves y caída hacia abajo
     hh, ww = BH // 4, BW // 4; yy, xx = np.mgrid[0:hh, 0:ww].astype(f32) * 4; q = xx * .80 + yy * .60; v = np.zeros((hh, ww), f32)
     for a, b in ((-500, 520), (610, 1190), (1280, 1830)): v += ss(a, a + 90, q) * ss(b + 90, b, q)
     K['ven'] = (v * (1 - .22 * ss(700, 2300, yy + xx * .3))).astype(f32); C.update(K); pickle.dump(K, open(p, 'wb'), 4)
 
+def calcomania():
+    """marca/logo-checkonoff.png tal cual, sobre una calcomanía blanca de esquinas redondas."""
+    if 'cal' not in C:
+        L = np.asarray(Image.open(AQ.parents[2] / 'marca' / 'logo-checkonoff.png').convert('RGBA'), f32) / 255; lh, lw = L.shape[:2]; ex = lw / LOGO[2]; p = int(12 * ex); h, w = lh + 2 * p, lw + 2 * p
+        g = np.full((h, w, 3), .975, f32); a = L[..., 3:]; g[p:p + lh, p:p + lw] = g[p:p + lh, p:p + lw] * (1 - a) + L[..., :3] * a
+        m = Image.new('L', (w * 4, h * 4)); ImageDraw.Draw(m).rounded_rectangle([4, 4, w * 4 - 5, h * 4 - 5], int(20 * ex * 4), fill=255); m = np.asarray(m.resize((w, h), Image.LANCZOS), f32)[..., None] / 255
+        C['cal'] = dict(rgb=g, a=m, ex=ex, w=w / ex, h=h / ex)
+    return C['cal']
 def azar(f, k): return int(hashlib.md5(f'{f}-{k}'.encode()).hexdigest()[:8], 16) / 2 ** 32 - .5
 def camara(t):
     i = max(j for j in range(len(CAM)) if CAM[j][0] <= t); a, b = np.array(CAM[i]), np.array(CAM[min(i + 1, len(CAM) - 1)])
@@ -114,8 +117,6 @@ def cuadro(fr):
     A = tinta(t, 'hoja', h, w); alt = C['alt'] + esquinas(h, w, alza, 230); L = sombra_h(blur(alt, .8), .95)
     # la tinta mojada brilla un momento
     col = C['hoja'] * np.exp(-A)
-    if t >= SELLO + 1 / FPS:
-        s_ = C['sello']; ms = np.array([[1, 0, 700 * S], [0, 1, 966 * S], [0, 0, 1.]]) @ M(0, 0, -5, 165, 65, S); q = cv2.warpPerspective(s_, ms, (w, h)); col = col * np.exp(-q[..., None] * np.array([3.2, 2.7, .95], f32))
     sombra_papel(im, V, HW, HH, mh, alza); pegar(im, dict(rgb=(col * L[..., None]).astype(f32), a=np.ones((h, w, 1), f32)), V @ mh)
     def clavo(x, y, c): m = V @ M(x, y, 0, 60, 60); oscurecer(im, C['tach'][c]['som'], m, .55); pegar(im, C['tach'][c], m)
     clavo(540, HY + 24, 'roja')
@@ -138,7 +139,11 @@ def cuadro(fr):
     if t >= CAPTURA:
         k = round((t - CAPTURA) * FPS); al = [50, 0][min(k, 1)]; c = C['captura']; cw = C['cap_w']; e = (1 + al * .003) * 1.0
         oscurecer(im, blur(c['a'][..., 0], (1.8 + al * .2) * S), V @ M(540 + 3 + al * .46, 330 + 3.5 + al * .62, -1.6, cw / 2, 48, e), .5); pegar(im, c, V @ M(540, 330, -1.6, cw / 2, 48, e))
-    # ---- sello: baja, golpea y deja su marca
+    # ---- calcomanía con el logo oficial: aquí su sombra; el logo entra después del revelado para no alterar sus colores
+    cal = None
+    if t >= SELLO:
+        al = 60 if t < SELLO + 1 / FPS - 1e-6 else 0; c = calcomania(); e = 1 + al * .002; cal = (c, 1 if al else 0, e)
+        oscurecer(im, blur(c['a'][..., 0], (1.6 + al * .2) * c['ex']), V @ M(LOGO[0] + 2 + al * .46, LOGO[1] + 2.8 + al * .62, 2, c['w'] / 2, c['h'] / 2, e, c['ex']), .5)
     # ---- plumón
     q = plumon_en(t)
     if q:
@@ -155,7 +160,9 @@ def cuadro(fr):
     yy, xx = np.mgrid[0:H, 0:W].astype(f32); vi = 1 - .20 * ss(.55, 1.15, np.hypot((xx / W - .5) * 1.1, (yy / H - .47) * 1.25) * 1.35)
     im = im * vi[..., None] * (1 + (0 if quieto else j('exp', .011))) * 1.05
     im = np.clip(im, 0, None); im = im * (1 + im / 2.6) / (1 + im / 1.12) * 1.36        # curva suave de película
-    o = np.clip(im, 0, 1) ** (1 / 2.2); o = o + rng(fr + 7).normal(size=(H, W, 1)).astype(f32) * .010
+    o = np.clip(im, 0, 1) ** (1 / 2.2)
+    if cal: c, _, e = cal; pegar(o, c, np.diag([1 / SS, 1 / SS, 1]) @ V @ M(LOGO[0], LOGO[1], 2, c['w'] / 2, c['h'] / 2, e, c['ex']))
+    o = o + rng(fr + 7).normal(size=(H, W, 1)).astype(f32) * .010
     return (o.clip(0, 1) * 255 + .5).astype(np.uint8)
 def tinta(t, capa, h, w):
     """Lo terminado se guarda; sólo el trazo vivo se recalcula."""
@@ -183,6 +190,6 @@ def obrero(a):
 if __name__ == '__main__':
     sal = pathlib.Path(sys.argv[1]).resolve(); sal.mkdir(parents=True, exist_ok=True); ts = [float(x) for x in sys.argv[2:]]; preparar(); C.clear()
     d = sal / ('prueba' if ts else 'cuadros'); d.mkdir(exist_ok=True); [x.unlink() for x in d.glob('*.png')]
-    L = list(enumerate([round(x * FPS) for x in ts] if ts else range(int(DUR * FPS)))); N = 4; k = -(-len(L) // N)
+    L = list(enumerate([round(x * FPS) for x in ts] if ts else range(int(DUR * FPS)))); N = int(os.environ.get('PROC', 4)); k = -(-len(L) // N)
     with mp.get_context('spawn').Pool(N) as po: po.map(obrero, [(str(d), L[i * k:(i + 1) * k]) for i in range(N)])
     print('cuadros', len(L))

@@ -34,7 +34,7 @@ pon(papel_(.3, 40), ENDEREZA, .22)
 for k, tc in enumerate(CINTAS + [CAPTURA]):                      # cinta que se despega a tironcitos y luego el dedo que la pega
     m = int(.24 * SR); t = np.arange(m) / SR; j = np.repeat(r.uniform(.2, 1, m // 110 + 1), 110)[:m]
     pon(bp(r.normal(size=m) * j, 1100, 7000) * env(m, .03, .02) * (.4 + 2.4 * t), tc - .25, .15); pon(golpe(105 + 9 * k, .14, .7), tc + 1 / FPS, .36)
-pon(golpe(72, .22, .9, 900), SELLO + 1 / FPS, .75); pon(golpe(190, .08, .8), SELLO + 1 / FPS + .01, .25)
+pon(papel_(.14, 70), SELLO - .1, .2); pon(golpe(96, .16, .8, 1400), SELLO + 1 / FPS, .42)      # la calcomanía
 # radio lejano: un vals lento de guitarra inventado aquí, por una bocina chiquita
 def cuerda(f, d):
     p = int(SR / f); b = np.convolve(r.uniform(-1, 1, p), np.ones(4) / 4, 'same'); m = int(d * SR); o = np.zeros(m)
