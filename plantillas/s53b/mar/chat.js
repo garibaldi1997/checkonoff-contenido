@@ -4,7 +4,7 @@ const FOTO_LIBRETA = null, CREO = [556, 610];
 const $ = s => document.querySelector(s), cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, p) => a + (b - a) * p;
 const out = p => 1 - (1 - cl(p)) ** 4, io = p => (p = cl(p), p < .5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2), tr = (t, a, d, e = io) => e((t - a) / d);
 const azar = s => () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
-const T = { toque: 8.35, abre: 8.5, zoom: 9.0, cierra: 10.95, nombre: 30.0, tec: 31.0, fin: 31.4 }, DUR = 33.8;
+const T = { toque: 8.35, abre: 8.5, zoom: 9.0, cierra: 10.95, nombre: 30.0, tec: 31.0, fin: 31.35 }, DUR = 34.3;
 const GUION = [
   { t: -9, q: 's', h: 'Nómina creó el grupo “Gerentes”' },
   { t: -9, q: 'n', h: '<div class="cta"><div>Centro<b>6</b>horas extra</div><div>Norte<b>0</b>horas extra</div></div>Oigan, Centro trae<br><b>6 horas extra</b> y Norte <b>0</b>' },
@@ -71,7 +71,7 @@ function montar() {
 const PISO = 1296;
 function render(t) {
   // historia apilada desde abajo
-  let y = PISO;
+  let y = PISO - 304 * tr(t, T.tec, .5);
   for (let i = GUION.length - 1; i >= 0; i--) {
     const m = GUION[i], p = m.t < 0 ? 1 : tr(t, m.t, .24, out), v = t >= m.t;
     if (m.e) {

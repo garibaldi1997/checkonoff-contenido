@@ -1,6 +1,6 @@
 """python render.py <carpeta_salida> [t1 t2 ...]   con tiempos: solo hoja de prueba. Sin voz."""
 import functools, http.server, json, multiprocessing as mp, pathlib, shutil, subprocess, sys, threading
-AQ = pathlib.Path(__file__).resolve().parent; FPS, N = 30, 4
+AQ = pathlib.Path(__file__).resolve().parent; FPS, N = 30, 2
 def tanda(a):
     pt, fr, idx = a
     from playwright.sync_api import sync_playwright
