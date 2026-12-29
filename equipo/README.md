@@ -24,7 +24,7 @@ Entre dos reels seguidos cambian al menos 5 de 7: formato, tipografía, paleta, 
 ## Límites que NO se mueven
 - Datos legales solo de `guias/notas-guia-40h.md` (§13 incluida). Nada inventado: ni cifras, ni testimonios, ni clientes. La ficción se entiende por la situación misma (personajes sin nombre ni empresa, el ejemplo dicho como ejemplo en el texto), sin la anotación "Escena ficticia" en el video: el dueño pidió no ponerla (28/12/2026). Si una escena pudiera confundirse con un caso o cliente real, se cambia la escena.
 - Personas reales con respeto: foto con licencia y nunca repetida; no se le cuelga a un modelo una conducta vergonzosa ni se le altera la cara.
-- La marca no menciona al dueño ni usa su voz. Sin precios. Logo nunca arriba ni durante el video.
+- La marca no menciona al dueño ni usa su voz. Sin precios. Logo nunca arriba ni durante el video, pero SIEMPRE al final: todo reel cierra con el logo oficial completo (`marca/logo-checkonoff.png`), en sus colores, sin deformar, de unos 260 a 340 px de ancho, dentro de la zona visible y al menos 2 segundos quieto. Escribir solo "CheckONOFF" no basta, y nunca se dibuja, se recolorea ni se inventa otro símbolo (indicación del dueño, 29/12/2026). Puede ir integrado en la escena (tarjeta, sello, etiqueta), siempre que se vea igual al oficial.
 - Anuncios: nada se crea, activa ni se le sube dinero sin permiso escrito. Innova-Tec: solo con aprobación en el chat.
 - No copiar textos, personajes ni diseños ajenos. No comprar seguidores ni automatizar comentarios.
 
