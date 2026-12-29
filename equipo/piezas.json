@@ -65,6 +65,19 @@
     "persona_real": false
   },
   {
+    "id": "2027-01-04-reel-somos-tres",
+    "titulo": "Somos tres",
+    "apertura": "\"Hoy somos tres\", cortina que sube y mandiles colgados",
+    "formato": "diálogo en panadería 3D con sombras",
+    "voz": "dos voces, encargada y dueño, mismo cuarto",
+    "duracion_s": 41.5,
+    "tipografia": "Shrikhand y Rubik",
+    "paleta": "azulejo aguamarina y mantequilla",
+    "cierre": "letrero en el gancho vacío",
+    "tema": "vacaciones",
+    "persona_real": false
+  },
+  {
     "id": "2027-01-05-reel-carta-reyes",
     "titulo": "Queridos Reyes Magos",
     "apertura": "bota con carta de Nómina",
