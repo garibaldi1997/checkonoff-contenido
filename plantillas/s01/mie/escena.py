@@ -182,7 +182,7 @@ for i, e in pend[PT::TOT]:
     if z:
         x0, y0, x1, y1 = round(z[0] * RW), round(z[1] * RHH), round(z[2] * RW), round(z[3] * RHH); z = (x0 / RW, y0 / RHH, x1 / RW, y1 / RHH); a, b = estado(max(0, t - 1 / 30)), estado(t + 1 / 30)
         mov = (a, b) if a[3] == b[3] == e[3] and partes(a) != partes(b) else None
-        dibuja(tmp, e, N, z, mov); q = cv2.imread(str(tmp)); h, w = q.shape[:2]; Y0 = RHH - y0 - h; bo = max(3, 14 * ESC // 100)
+        dibuja(tmp, e, N, z, mov); q = cv2.imread(str(tmp)); Y0 = max(0, RHH - y0 - q.shape[0]); q = q[:RHH - Y0, :RW - x0]; h, w = q.shape[:2]; bo = max(3, 14 * ESC // 100)
         m = np.minimum(np.minimum(np.arange(w) + (1e3 if x0 == 0 else 0), (w - 1 - np.arange(w)) + (1e3 if x0 + w >= RW else 0))[None], np.minimum(np.arange(h) + (1e3 if Y0 <= 0 else 0), (h - 1 - np.arange(h)) + (1e3 if Y0 + h >= RHH else 0))[:, None]); m = np.clip(m / bo, 0, 1)[..., None]
         s_ = im[Y0:Y0 + h, x0:x0 + w]; im[Y0:Y0 + h, x0:x0 + w] = np.clip(s_ * (1 - m) + q * m + .5, 0, 255).astype(np.uint8)
     cv2.imwrite(str(f), im, [cv2.IMWRITE_JPEG_QUALITY, 96]); print(i, f'{ar:.2f}', round(time.time() - z0, 1), flush=True)
