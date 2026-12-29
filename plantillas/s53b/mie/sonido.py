@@ -17,7 +17,7 @@ def corte(a, W, i, j):
 T, fr = 0, {}
 for k, ar, i, j, esp in G: a, W = lee(ar); s, x0 = corte(a, W, i, j); T += esp; fr[k] = dict(t=T, d=len(s) / SR, s=s, w=[(w, round(T + t + .06 - x0, 3)) for w, t, _ in W[i:j]]); T += len(s) / SR
 F = {k: (v['t'], v['t'] + v['d']) for k, v in fr.items()}; w = lambda k, i: fr[k]['w'][i][1]
-E = dict(puerta=.05, saludo=F['saluda'][0] - .30, B=F['entra'][1] + .16, C=F['saluda'][0] - .62, D=F['nadie'][0] - .22, voltean=F['demas'][0] - .05, dia2=F['dia2'][0] - .30, cafe=F['cafe'][0] - .22, veinte=F['veinte'][0] - .28, ficha=F['diez'][0] - .12, jefe=F['jefe'][0] - .30, ahi=F['ahi'][0] - .05, letrero=F['asi'][0] - .34, giro=w('asi', 7) - .10, fin=F['asi'][1] + .22, dur=F['asi'][1] + 2.75); DUR = round(E['dur'], 2); E['dur'] = DUR
+E = dict(puerta=.05, saludo=F['saluda'][0] - .30, B=F['entra'][1] + .16, C=F['saluda'][0] - .62, D=F['nadie'][0] - .22, voltean=F['demas'][0] - .05, dia2=F['dia2'][0] - .30, cafe=F['cafe'][0] - .22, veinte=F['veinte'][0] - .28, ficha=F['diez'][0] - .12, jefe=F['jefe'][0] - .30, ahi=F['ahi'][0] - .05, letrero=F['asi'][0] - .34, giro=w('asi', 7) - .10, fin=F['asi'][1] + .22, dur=F['asi'][1] + 3.75); DUR = round(E['dur'], 2); E['dur'] = DUR
 N = int(DUR * SR); tt = np.arange(N) / SR; E = {k: float(v) for k, v in E.items()}; json.dump(dict(frases={k: dict(t=round(v['t'], 3), d=round(v['d'], 3), w=v['w']) for k, v in fr.items()}, ev={k: round(v, 3) for k, v in E.items()}), open(out / 'tiempos.json', 'w'), ensure_ascii=False, indent=1)
 for k, v in fr.items(): print(f"{v['t']:6.2f} {v['d']:.2f} {' '.join(x[0] for x in v['w'])}")
 print({k: round(v, 2) for k, v in E.items()})

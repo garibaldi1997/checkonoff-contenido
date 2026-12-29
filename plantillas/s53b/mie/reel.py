@@ -118,6 +118,9 @@ def hojas(O, t, c):
 def segundero(O, c, z, dx, dy, t):
     s = 1080 / c['W'] * z; kk = c['D'] / (c['D'] - .045); f = lambda x, y: (540 + (x - c['cx']) * s * kk + dx, 960 + (c['yh'] - 960) * z - (y - 1.35) * s * kk + dy); n = np.floor(t + .5); w = t + .5 - n; an = np.radians((n + 38) * 6 + 6 * (np.exp(-w * 26) * np.cos(w * 60) * .35 - (0 if w > 0 else 0))); p = f(.55 - .04 * np.sin(an), 2.655 - .04 * np.cos(an)); q = f(.55 + .185 * np.sin(an), 2.655 + .185 * np.cos(an)); M = np.zeros((H, W), np.uint8); g = max(1, round(.0042 * s)); cv2.line(M, *[tuple(int(v * 16) for v in r) for r in (p, q)], 255, g, cv2.LINE_AA, 4); cv2.circle(M, tuple(int(v * 16) for v in f(.55, 2.655)), int(.008 * s * 16), 255, -1, cv2.LINE_AA, 4)
     y0, y1, x0, x1 = [int(v) for v in (max(f(0, 2.95)[1], 0), f(0, 2.35)[1], f(.25, 0)[0], min(f(.86, 0)[0], W))]; m = (M[y0:y1, x0:x1] / np.float32(255))[..., None]; O[y0:y1, x0:x1] = O[y0:y1, x0:x1] * (1 - m) + np.float32([.36, .13, .02]) * m
+def _logo(w=300):
+    I = Image.open(AQ.parents[2] / 'marca/logo-checkonoff.png').convert('RGBA'); return np.asarray(I.convert('RGBa').resize((w, round(I.height * w / I.width)), Image.LANCZOS), np.float32) / 255
+LOGO = _logo()  # alfa premultiplicada
 def cuadro(t):
     global GOT; monta(); GOT = GOT or Gotas(); n, t0 = [x for x in TOMAS if t >= x[1] - 1e-6][-1]; u = t - t0; g = [(p, max(t + o, 0) if o else t) for p, o in G_[n]]; dx, dy = tiemblo(t); l = Letras(); toma = {'A': 'A', 'B': 'P', 'C': 'M', 'D': 'A', 'E': 'A', 'F': 'M', 'G': 'C', 'H': 'C', 'H2': 'C', 'I': 'M', 'J': 'D', 'K': 'C'}[n]; k = dict(gotas=GOT, sol=.75, luz=1.); z = 1.; sub = True; foco = 0
     if n == 'A': z = 1.02 + .035 * u; k.update(sol=.95, puerta=(.72, 1.15, s01(t, .05, 1.0)), luz=.80 + .22 * s01(t, .05, 1.1))
@@ -183,9 +186,12 @@ def cuadro(t):
     if n == 'K':
         f = fu('m', 112)
         for j, q in enumerate(('¿A qué hora son', 'tus siete?')): l.t(78, 1172 + j * 116, q, f, a=s01(u, .02 + .16 * j, .2 + .16 * j))
-        a = s01(u, .70, .95); l.t(80, 1364, 'CheckONOFF', fu('b', 50), OCRE, a); l.t(80, 1412, 'ves el primer retardo el mismo día', fu('m', 42), CREMA, a)
+        l.t(80, 1372, 'Ves el primer retardo el mismo día', fu('m', 48), CREMA, s01(u, .70, .95))
     else: subtitulo(l, t)
-    return (np.clip(l.sobre(O), 0, 1) * 255 + .5).astype(np.uint8)
+    O = np.clip(l.sobre(O), 0, 1)
+    if n == 'K':  # logo oficial, fijo, en el vidrio de en medio cuando ya paso quien corre
+        a = s01(u, 1.38, 1.48); g_ = LOGO[..., 3:] * a; y, x = 742, 394; h, w = LOGO.shape[:2]; O[y:y + h, x:x + w] = O[y:y + h, x:x + w] * (1 - g_) + LOGO[..., :3] * a
+    return (O * 255 + .5).astype(np.uint8)
 def pasos():
     monta(); L = []
     for n, vol in (('A', .55), ('B', 1.2), ('C', .6), ('D', .5), ('E', .8), ('F', .5), ('G', .35), ('H2', .22), ('J', .4), ('K', 1.)):
