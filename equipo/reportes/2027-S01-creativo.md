@@ -251,7 +251,7 @@ C: No sirve el timbre.
 | 34.8–37 | El letrero completo: "NO SIRVE EL TIMBRE. TOQUE FUERTE". |
 | 37–40 | Vuelve el portón; el perro se asoma. Cierre. |
 
-**Voz:** Dalia duda y luego se le sale la risa (+6 a −6 %). Jorge, más joven que el dueño del lunes: tono medio punto arriba con ffmpeg, seguro y sin quejarse. Suenan en oficina, frente a frente, **no por teléfono**.
+**Voz:** Dalia duda y luego se le sale la risa (+6 a −6 %). Jorge, más joven que el dueño del lunes: medio tono más agudo con ffmpeg, seguro y sin quejarse. Suenan en oficina, frente a frente, **no por teléfono**.
 **Letra:** Atkinson Hyperlegible, abajo, con un guion largo al cambiar de persona, como en un libro.
 **Paleta:** cal blanca, verde menta, bugambilia y cielo claro. El rojo se guarda para el suéter.
 **Sonido:** calle de día, chicharras, botón sin timbre, ladrido, carcajada corta al final. Sin música.
