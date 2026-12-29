@@ -63,5 +63,18 @@
     "cierre": "tómale captura",
     "tema": "horario de 46 h",
     "persona_real": false
+  },
+  {
+    "id": "2027-01-05-reel-carta-reyes",
+    "titulo": "Queridos Reyes Magos",
+    "apertura": "bota con carta de Nómina",
+    "formato": "carta leída, noche en cámara fija y dibujos de crayón",
+    "voz": "Dalia en confianza",
+    "duracion_s": 46.0,
+    "tipografia": "Kalam",
+    "paleta": "durazno, petróleo y crayones",
+    "cierre": "ticket: los tres checaron",
+    "tema": "nómina e incidencias",
+    "persona_real": false
   }
 ]
