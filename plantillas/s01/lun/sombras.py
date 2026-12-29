@@ -26,7 +26,7 @@ def elenco(E):
     cab = mirada(lambda t: -8 * s01(t, h, h + .4) + 8 * s01(t, hij - .3, hij), lambda t: 16 * s01(t, hij, hij + .5))
     el.anima('77_02', 0, 0, -78, vel=.8, fase=10, capas=[cR, cL, cab])
     eR = capa('R', [(0, BAJO), (E['f_e7'] + .15, ((.40, -.88, .28), (.10, .45, .88))), (E['f_e7'] + 1.7, ABRE), (E['f_e7'] + 2.9, BAJO), (E['f_e8'] - .05, ((.30, -.92, .30), (-.05, .80, .62))), (E['f_e8'] + 1.6, BAJO)])
-    eL = capa('L', [(0, JARRA)])
+    eL = capa('L', [(0, BAJO)])  # el brazo de adentro abajo: si no, parece que se dan la mano
     no = lambda t: (17 * np.sin(2 * np.pi * 2.1 * (t - E['f_e8'])) * np.exp(-max(t - E['f_e8'], 0) / .8) if t > E['f_e8'] else 0)
     ella.anima('139_02', 0, 0, -112, vel=.7, fase=20, capas=[eR, eL, mirada(no)]); return el, ella
 def sombra(quien, t, E, x, y=0., esc=1., giro=0.):

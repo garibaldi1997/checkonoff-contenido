@@ -6,7 +6,7 @@ R = pathlib.Path(__file__).resolve().parents[3]; SR = 48000; rng = np.random.def
 # (id, archivo, espera desde que acabo lo anterior [negativa = se enciman], ganancia, velocidad, pausa interna maxima)
 G = [('e1', '01b', .30, 1, 1.03, .17), ('d1', '02a', .10, 1, 1.05, .16), ('e2', '03b', .30, .9, 1, .20), ('d2', '04a', -.10, 1.08, 1.04, .13),
      ('e3', '05a', .46, .92, .95, .2), ('d3', '06d', .84, .98, 1.02, .24), ('e4', '07b', .10, .95, 1.06, .10), ('e5', '08b', .30, 1, 1.03, .13),
-     ('d4', '17a', -.02, .62, 1, .12), ('e6', '09a', -.10, 1, 1.0, .10), ('d5', '10a', .34, 1.05, 1.03, .1), ('e7', '11b', -.05, 1, 1.05, .20),
+     ('d4', '17a', -.02, .62, 1, .12), ('e6', '09a', -.10, 1, 1.0, .10), ('d5', '10d', .34, 1.05, 1.05, .1), ('e7', '11b', -.05, 1, 1.05, .20),
      ('d6', '12b', .50, .88, 1, .16), ('e8', '13c', .03, 1, 1.02, .22), ('d7', '14f', .50, .92, 1.02, .26), ('e9', '15d', 1.25, .95, .98, .34)]
 def f(x, a, b=None, o=2): return sosfilt(butter(o, a if b is None else [a, b], 'high' if b is None else 'band', fs=SR, output='sos'), x)
 def lp(x, a, o=2): return sosfilt(butter(o, a, 'low', fs=SR, output='sos'), x)
