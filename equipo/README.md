@@ -1,5 +1,7 @@
 # Equipo de contenido (desde el 28/12/2026)
 
+> **Estado (29/12/2026).** Los 5 reels del 4 al 8 de enero de 2027 ya están producidos, revisados y en `calendario.json`: no los rehagas ni los dupliques. El domingo 3 de enero la rutina revisa los resultados del 28/12 al 1/01, corrige solo lo que los datos justifiquen y prepara lo que falta de esa semana (2 carruseles, mensajes del grupo). Los reels siguientes son los del 11 al 15 de enero. Para la evaluación, ver la parte 6 de `equipo/reportes/2027-S01-creativo.md`. No se adelanta más de una semana, para poder aprender. Borra esta nota cuando ya no aplique.
+
 Pedido del dueño: "no quiero que todos sean iguales en estructura y apariencia… que no sea repetitivo y muy bot… que actúen como humanos, sean autónomos y capaces de aprender y mejorar… no necesariamente como se dio la instrucción".
 **Este archivo manda sobre los moldes viejos de ESTRATEGIA.md** (guion de 8 piezas, cierre GUÍA, bloque fijo de hashtags, un reel diario obligatorio).
 
