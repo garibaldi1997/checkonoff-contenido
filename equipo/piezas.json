@@ -76,5 +76,18 @@
     "cierre": "ticket: los tres checaron",
     "tema": "nómina e incidencias",
     "persona_real": false
+  },
+  {
+    "id": "2027-01-06-reel-quien-abre",
+    "titulo": "¿Quién abre el sábado?",
+    "apertura": "pregunta y llave bajo un vaso",
+    "formato": "juego de vasitos para adivinar, desde arriba",
+    "voz": "Jorge merolico",
+    "duracion_s": 32.6,
+    "tipografia": "Bungee y Rubik",
+    "paleta": "rosa mexicano, limón y primarios",
+    "cierre": "etiqueta por llenar",
+    "tema": "cambios de turno",
+    "persona_real": false
   }
 ]
