@@ -28,8 +28,9 @@ Yg, Xg = np.mgrid[0:H, 0:W].astype(np.float32)
 @functools.lru_cache(6)
 def matamask(n):
     I = placa(n); b, g, r = I[..., 0], I[..., 1], I[..., 2]; m = ((r - g > .22) & (b - g > .03)).astype(np.float32); return np.clip(cv2.GaussianBlur(m, (0, 0), 16) * 1.5, 0, 1)
+def flores(I): m = ((I[..., 2] - I[..., 1] > .22) & (I[..., 0] - I[..., 1] > .03)).astype(np.float32); return np.clip(cv2.GaussianBlur(m, (0, 0), 16) * 1.5, 0, 1)
 def viento(I, n, t, a=5.):
-    m = matamask(n); v = a * (.65 + .35 * np.sin(1.1 * t + 1)); dx = v * m * (np.sin(2.3 * t + Yg * .006 + Xg * .003) + .45 * np.sin(5.1 * t + Yg * .017 + 1)); dy = v * .45 * m * np.sin(2.9 * t + Xg * .010); return cv2.remap(I, Xg + dx.astype(np.float32), Yg + dy.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    m = matamask(n) if n else flores(I); v = a * (.65 + .35 * np.sin(1.1 * t + 1)); dx = v * m * (np.sin(2.3 * t + Yg * .006 + Xg * .003) + .45 * np.sin(5.1 * t + Yg * .017 + 1)); dy = v * .45 * m * np.sin(2.9 * t + Xg * .010); return cv2.remap(I, Xg + dx.astype(np.float32), Yg + dy.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 # ---- sombra del tecnico, proyectada con el mismo sol de la escena
 SOL = np.array([.40, .84, -.60]); SOL /= np.linalg.norm(SOL)
 @functools.lru_cache(None)
@@ -53,6 +54,15 @@ def perro(tam, esc, x, y, t, cabeza=0., parp=0., capa='perro', giro=0., orejas=0
         for ex, ey in OJOS: d = np.clip(1.25 - np.hypot((X2 - ex) / 74, (Y2 - ey) / 56), 0, .4) / .4; Y2 = Y2 - 78 * parp * d
     I = cv2.remap(S, X2.astype(np.float32), Y2.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0)); return I
 def pega(B, I, m=1., luz=1.): a = I[..., 3:] * m; return B * (1 - a) + I[..., :3] * luz * m
+PATAS = ((219, 2232, .8), (450, 2430, 1.), (813, 2206, .8), (1240, 2462, 1.))
+def pisa(B, x, y, esc, m, k=.85, giro=0.):
+    """sombra de contacto: una mancha apretada bajo cada pata y otra mas abierta"""
+    c, n = np.cos(np.radians(giro)), np.sin(np.radians(giro)); S = np.zeros(B.shape[:2], np.float32); h, l = S.shape
+    for a, b, f in PATAS:
+        u, v = (a - 900) * esc, (b - 2470) * esc; px, py = x + c * u - n * v, y + n * u + c * v; r = int(420 * esc) + 4; x0, y0, x1, y1 = max(int(px) - r, 0), max(int(py) - r, 0), min(int(px) + r, l), min(int(py) + r, h)
+        if x1 <= x0 or y1 <= y0: continue
+        yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32); g = lambda rx, ry, dx=0: np.exp(-(((xx - px - dx * esc) / (rx * esc)) ** 2 + ((yy - py) / (ry * esc)) ** 2) ** 1.3); q = np.maximum(f * g(125, 34), .62 * f * g(210, 62, 35)); S[y0:y1, x0:x1] = np.maximum(S[y0:y1, x0:x1], q)
+    return B * (1 - (S * k * m)[..., None] * np.array([1., .98, .95], np.float32))
 def parpadeo(t, T): return max([max(0., 1 - abs(t - a) / .075) for a in T] + [0.])
 def manch(B, x, y, rx, ry, k, m=1.): d = np.exp(-(((Xg[:B.shape[0], :B.shape[1]] - x) / rx) ** 2 + ((Yg[:B.shape[0], :B.shape[1]] - y) / ry) ** 2)); return B * (1 - (k * d * m)[..., None])
 # ---- letra
@@ -99,7 +109,7 @@ def flecha(I, x, y):
 def con_perro_foto(B, esc, ox, oy, H_, t=0.):
     """pone al perro en el hueco; esc = pixeles de B por pixel de la toma F"""
     j = info('F'); a, b, c = [np.array(q) for q in j['hueco']]; px = np.linalg.norm(c - b) / .5 * esc; x = (a[0] * .36 + b[0] * .64 - ox) * esc; y = (a[1] * .36 + b[1] * .64 + 8 - oy) * esc; h, l = B.shape[:2]; g = -4.7
-    I = chico('perro', px * .52 / 2540); return pega(manch2(B, x, y, px * .20, px * .05, .5, H_), perro_f(I, (l, h), px * .52 / 2540, x, y, giro=g, cabeza=-3), cv2.GaussianBlur(H_, (0, 0), .8)[..., None], np.array([1.0, .97, .95]) * .93)
+    I = chico('perro', px * .52 / 2540); return pega(pisa(manch2(B, x, y, px * .20, px * .05, .35, H_), x, y, px * .52 / 2540, H_, giro=g), perro_f(I, (l, h), px * .52 / 2540, x, y, giro=g, cabeza=-3), cv2.GaussianBlur(H_, (0, 0), .8)[..., None], np.array([1.0, .97, .95]) * .93)
 def manch2(B, x, y, rx, ry, k, m): h, l = B.shape[:2]; yy, xx = np.mgrid[0:h, 0:l].astype(np.float32); return B * (1 - (k * np.exp(-(((xx - x) / rx) ** 2 + ((yy - y) / ry) ** 2)) * m)[..., None])
 @functools.lru_cache(6)
 def chico(capa, esc):
@@ -138,10 +148,20 @@ def toma_h(t):
     so = capa(135, 205, S); l = B.mean(2); so = so * np.clip((l - .30) / .35, 0, 1); B = B * (1 - so[..., None] * np.array([.38, .50, .45], np.float32)); I = capa(0, 0, L); return B * (1 - I[..., 3:]) + I[..., :3]
 # ---- petalos que lleva el aire
 PE = np.random.default_rng(12).uniform(0, 1, (9, 6))
+def hoja(I, x, y, r, g, vx, vy, comba, col):
+    """petalo de bugambilia: hoja con punta, combada, que gira en el aire; cada mitad agarra distinta luz"""
+    s = np.linspace(0, 1, 13); an = .62 * np.sin(np.pi * s ** .75) ** .8; R0 = int(r * 1.6) + 3; x0, y0 = int(x) - R0, int(y) - R0
+    if x0 < 0 or y0 < 0 or x0 + 2 * R0 > W or y0 + 2 * R0 > H: return
+    ca, sa, cb, sb, cg, sg = np.cos(vx), np.sin(vx), np.cos(vy) * .55, np.sin(vy) * .55, np.cos(g), np.sin(g); cb = np.sqrt(1 - sb * sb); A = np.zeros((8 * R0, 8 * R0), np.uint8); C = np.zeros((8 * R0, 8 * R0, 3), np.float32)
+    def pr(v): X = 2 * s - 1; Y = v * an; Z = comba * (X * X - .4) + .55 * np.abs(Y); Y, Z = Y * ca - Z * sa, Y * sa + Z * ca; X, Z = X * cb + Z * sb, -X * sb + Z * cb; return np.stack([X * cg - Y * sg, X * sg + Y * cg], 1) * r * 4 + [(x - x0) * 4, (y - y0) * 4]
+    M = pr(0.)
+    for v in (-1., 1.):
+        P = np.vstack([M, pr(v * .55)[::-1]]).astype(np.int32); Q = np.vstack([pr(v * .55), pr(v)[::-1]]).astype(np.int32); l = np.clip(.88 + .30 * np.sin(vx + v * .75), .55, 1.2)
+        for p, f in ((P, .92), (Q, 1.06)): cv2.fillPoly(A, [p], 255); cv2.polylines(A, [p], True, 255, 3); cv2.fillPoly(C, [p], tuple(float(q) for q in col * l * f)); cv2.polylines(C, [p], True, tuple(float(q) for q in col * l * f), 3)
+    a = A.astype(np.float32) / 255; C = cv2.resize(C * a[..., None], (2 * R0, 2 * R0), interpolation=cv2.INTER_AREA); a = cv2.resize(a, (2 * R0, 2 * R0), interpolation=cv2.INTER_AREA)[..., None]; T = I[y0:y0 + 2 * R0, x0:x0 + 2 * R0]; T[:] = T * (1 - a) + C
 def petalos(I, t, n=6, esc=1.):
     for a, b, c, d, e, f in PE[:n]:
-        u = (t * (.13 + .07 * a) + b) % 1.25 - .12; x = (1.05 - .55 * u + .10 * np.sin(5 * u + 6 * c)) * W - 260 * d; y = (u * 1.05) * H * .9 + 120 * e; g = 4 * t * (e - .5) + 6 * f; r = (11 + 9 * c) * esc; k = abs(np.cos(2.6 * t * (.6 + d) + 6 * e)) * .75 + .2
-        cv2.ellipse(I, ((x, y), (2 * r, 2 * r * .62 * k), np.degrees(g)), (.40 + .1 * a, .07, .80 + .1 * c), -1, cv2.LINE_AA)
+        u = (t * (.13 + .07 * a) + b) % 1.25 - .12; x = (1.05 - .55 * u + .10 * np.sin(5 * u + 6 * c)) * W - 260 * d; y = (u * 1.05) * H * .9 + 120 * e; g = 4 * t * (e - .5) + 6 * f; r = (11 + 9 * c) * esc; hoja(I, x, y, r * 1.1, g, 2.6 * t * (.6 + d) + 6 * e, 1.7 * t * (.5 + a) + 6 * b, .35 + .5 * f, np.array([.50 + .1 * a, .13, .96 + .1 * c]))
 # ---- subtitulos: (renglones, quien, entra, sale)
 p_ = lambda k, i: pal(k, i) - .05
 TX = [(['—Oye, el cliente dice…'], 'c', -1, p_('c1', 4)), (['que esperó tres horas'], 'c', p_('c1', 4), p_('c1', 8)), (['y que nadie llegó.'], 'c', p_('c1', 8), F['t1']['t'] - .02), (['—¿Cómo que nadie?'], 't', p_('t1', 0), p_('t1', 3)), (['—¿Cómo que nadie?', 'Sí llegué.'], 't', p_('t1', 3), E['corteB']), (['A las diez cuarenta y dos.'], 't', E['corteB'], F['c2']['t'] - .03), (['—Pues dice', 'que nunca tocaste.'], 'c', p_('c2', 0), F['t2']['t'] - .10),
@@ -151,7 +171,14 @@ TX = [(['—Oye, el cliente dice…'], 'c', -1, p_('c1', 4)), (['que esperó tre
 BO = [E['b1'], E['b2'], E['b3'], E['b4']]
 @functools.lru_cache(1)
 def sombreada(): return placa('As') * .35 + placa('A') * np.array([.54, .50, .46], np.float32) * .65  # rebote del piso: sin esto la sombra sale azul marino
-def dedo(e): return placa(f'C{2 + int(round(4 * e))}')  # posturas renderizadas; un fundido dejaria el dedo transparente
+@functools.lru_cache(5)
+def guante_liso(n):
+    """el tejido del guante hacia anillos (curvas de nivel): se alisa sin tocar orillas y se le pone punto fino"""
+    I = placa(n) ** 1.22; L = I
+    for _ in range(3): L = cv2.bilateralFilter(L, 0, .075, 9)
+    m = np.zeros((H, W), np.float32); cv2.fillPoly(m, [np.int32([(560, 860), (800, 850), (1080, 960), (1080, 1560), (800, 1440), (730, 1330), (740, 1180), (590, 1000)])], 1.); m = cv2.GaussianBlur(m, (0, 0), 8) * np.clip((I.min(2) - .42) / .12, 0, 1); m = cv2.GaussianBlur(m, (0, 0), 1.5)
+    r = np.random.default_rng(4).normal(0, 1, (H, W)).astype(np.float32); r = cv2.GaussianBlur(r, (0, 0), 1.3) - cv2.GaussianBlur(r, (0, 0), 3.2); r /= r.std(); return I * (1 - m[..., None]) + (L * (1 + .012 * r[..., None])) * m[..., None]
+def dedo(e): return guante_liso(f'C{2 + int(round(4 * e))}')  # posturas renderizadas; un fundido dejaria el dedo transparente
 def brazo(I, k):  # el hombro va pegado a la lente: fuera de foco y un poco mas oscuro
     m = ((I[..., 0] - I[..., 2] > .10) & (I[..., 0] > I[..., 1] * 1.12)).astype(np.uint8); h, w_ = m.shape; m[:int(h * .5)] = 0; m[:, int(w_ * .42):] = 0
     n, L, S, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)))
@@ -179,15 +206,15 @@ def cuadro(t):
         U = np.asarray(I2)[..., ::-1].astype(np.float32) / 255; m = persp(np.ones((h, a, 1), np.float32), q); m = m[..., None] if m.ndim == 2 else m; L = persp(U, q); B = B * (1 - m) + L * .93 + m * (.045 * (1 - Yg / H))[..., None]; c = q.mean(0); s = np.sin; z = 1.30 + .16 * s01(t, E['corteB'] - .3, E['corteC'] + .5)
         ax, ay = c[0], c[1] + 60; qx = np.clip(540, W - (W - ax) * z + 14, ax * z - 14); qy = np.clip(880, H - (H - ay) * z + 14, ay * z - 14); I, _ = encuadra(B, z, ax + 4 * s(2.1 * t), ay + 5 * s(1.7 * t + 1), qx, qy, .35 * s(1.3 * t))
     elif t < E['corteD']:
-        e = estado_dedo(t); B = dedo(round(e, 2)) ** 1.22; z = 1.02 + .10 * s01(t, BO[3] + .1, E['corteD'] + .3); g = sum(np.exp(-((t - x) / .035) ** 2) for x in BO); I, _ = encuadra(B, z, 500, 900, 500 + 1.5 * g, 900 + 3 * g)
+        e = estado_dedo(t); B = dedo(round(e, 2)); z = 1.02 + .10 * s01(t, BO[3] + .1, E['corteD'] + .3); g = sum(np.exp(-((t - x) / .035) ** 2) for x in BO); I, _ = encuadra(B, z, 500, 900, 500 + 1.5 * g, 900 + 3 * g)
     elif t < E['corteE']:
         B = placa('D'); Hm = hueco('D'); j = info('D'); f_ = j['cam']['f']; y0 = j['suelo'][0][1]; px = f_ / 1.52; esc = px * .64 / 2540; x0 = 500; u = t - E['corteD']; L = t - E['ladra']; L2 = t - E['ladra2']; la = sum(np.exp(-max(q, 0) / .13) * s01(q, -.05, .02) for q in (L, L2) if q > -.05)
-        B = manch(B, x0, y0 + 4, px * .20, px * .028, .55, Hm); pata = 10 * max(0, np.sin(2 * np.pi * 2.6 * (t - fin('t4')))) if fin('t4') + .1 < t < fin('t4') + .9 else 0
-        I0 = perro_f(chico('perro', esc), (W, H), esc, x0, y0 + 6 - pata, t=t); som = np.clip((Yg - (y0 - px * .17)) / (px * .17), 0, 1); luz = (.50 + .50 * som)[..., None] * np.array([1.05, 1., .97])
+        B = pisa(manch(B, x0, y0 + 4, px * .20, px * .028, .35, Hm), x0, y0 + 6, esc, Hm, .92); pata = 10 * max(0, np.sin(2 * np.pi * 2.6 * (t - fin('t4')))) if fin('t4') + .1 < t < fin('t4') + .9 else 0
+        I0 = perro_f(chico('perro', esc), (W, H), esc, x0, y0 + 6 - pata, t=t); som = np.clip((Yg - (y0 - px * .17)) / (px * .17), 0, 1); luz = (.68 + .28 * som)[..., None] * np.array([.90, .97, 1.02])
         B = pega(B, I0, Hm[..., None], luz)
         baja = s01(u, -.06, .16) * .66 + .34 * s01(t, F['c3']['t'] - .15, F['c3']['t'] + .35) - .32 * s01(t, F['t5']['t'] - .1, F['t5']['t'] + .4); olf = np.sin(2 * np.pi * 3.7 * t) * (6 if L > .8 else 2); men = y0 - px * (.185 - .118 * baja) + olf - 26 * la  # menton sobre el piso
         gi = -5 + 9 * s01(t, F['c4']['t'] - .3, F['c4']['t'] + .1) - 3 * la; es = esc * .90; I1 = perro_f(chico('cabeza', es), (W, H), es, x0 + 30, men + (2470 - 800) * es, giro=0, cabeza=gi, orejas=16 * np.sin(2 * np.pi * 1.9 * t) + 40 * la, parp=parpadeo(t, (F['t4']['t'] + .5, F['c4']['t'] + .35, F['t5']['t'] + .55)))
-        so = cv2.GaussianBlur(np.roll(I1[..., 3], (26, -10), (0, 1)), (0, 0), 16) * Hm; B = B * (1 - .50 * so[..., None] * (Yg < y0 + 6)[..., None]); B = pega(B, I1, Hm[..., None], np.minimum(luz * 1.12, 1.02)); ym = y0 - px * .085
+        so = cv2.GaussianBlur(np.roll(I1[..., 3], (26, -10), (0, 1)), (0, 0), 16) * Hm; B = B * (1 - .64 * so[..., None] * (Yg < y0 + 6)[..., None]); B = pega(B, I1, Hm[..., None], luz * 1.14); ym = y0 - px * .085
         if t < F['c3']['t'] - .06: z, xm, yq = 1.22 + .05 * lin(t, E['corteD'], F['c3']['t']), 540, 990
         elif t < fin('t4') + .30: z, xm, yq = 1.62 + .05 * lin(t, F['c3']['t'], fin('t4')), 560, 940
         elif t < F['t5']['t'] - .06: z, xm, yq = 2.15 + .12 * lin(t, fin('t4'), F['t5']['t']), 585, 960
@@ -211,12 +238,13 @@ def cuadro(t):
         if t >= E['detalle']: Fq = fotoF(); T2 = cv2.getPerspectiveTransform(np.float32([[0, 0], [1440, 0], [1440, 1920], [0, 1920]]), fin_); s_ = np.linalg.norm(fin_[1] - fin_[0]) / 1440; Fq2 = cv2.resize(Fq, None, fx=max(s_, .3), fy=max(s_, .3), interpolation=cv2.INTER_AREA) if s_ < .7 else Fq; mm = persp(np.ones((960, 720, 3), np.float32), fin_); I = I * (1 - mm) + persp(Fq2, fin_) * mm
         if u == 0: I, _ = encuadra(I, ki, 520, 700, 520, 700)
     elif t < E['corteH']:
-        a = s01(t, F['c7']['t'] - .35, F['c7']['t'] + .55); b = s01(t, E['viaje'], E['viaje'] + 1.55); P0, P1, P2 = VF, VP, VL; v = [P0[i] * (1 - a) + P1[i] * a for i in range(3)]; v = [v[i] * (1 - b) + P2[i] * b for i in range(3)]; v[2] *= 1 + .10 * np.sin(np.pi * b) - .24 * s01(t, F['c7']['t'] + .3, E['viaje'] + .2) * (1 - b); v[2] = min(v[2], 1536 * W / H - 2); I = ventana(*v)
+        a = s01(t, F['c7']['t'] - .35, F['c7']['t'] + .55); b = s01(t, E['viaje'], E['viaje'] + 1.55); P0, P1, P2 = VF, VP, VL; v = [P0[i] * (1 - a) + P1[i] * a for i in range(3)]; v = [v[i] * (1 - b) + P2[i] * b for i in range(3)]; v[2] *= 1 + .10 * np.sin(np.pi * b) - .24 * s01(t, F['c7']['t'] + .3, E['viaje'] + .2) * (1 - b); v[2] = min(v[2], 1536 * W / H - 2); I = ventana(*v); aire = s01(t, E['viaje'] + .95, E['viaje'] + 1.6)
+        if aire > 0: I = viento(I, None, t, 8. * aire)
     elif t < E['corteI']:
         I, _ = encuadra(toma_h(t - E['abre']), 1.0 + .07 * s01(t, E['abre'] + .6, E['corteI'] + .3), *LET, *LET)
     else:
         B = placa('I'); Hm = hueco('I'); j = info('I'); px = j['cam']['f'] / 3.5; esc = px * .62 / 2540; (xa, ya), (xb, yb) = j['hueco'][:2]; v = t - E['asoma']; en = 1 - (1 - lin(v, 0, .42)) ** 3; La = t - E['ladra3']; la = np.exp(-max(La, 0) / .12) * s01(La, -.05, .02); x = (xa + xb) / 2 + 24 + (1 - en) * 330; y = ya + 10 - 16 * abs(np.sin(np.pi * lin(v, 0, .42) * 2)) * (1 - lin(v, .3, .42)) - 9 * la
-        B = manch(B, x, ya + 6, px * .17, px * .030, .5, Hm); ca = 10 * s01(v, 1.25, 1.55) - 6 * la - 4 * np.sin(np.pi * lin(v, .1, .6)); I0 = perro_f(chico('perro', esc), (W, H), esc, x, y, t=t, cabeza=ca, orejas=70 * np.exp(-max(v - .3, 0) / .22) * np.sin(13 * v) + 45 * la + 6 * np.sin(3 * t), parp=parpadeo(v, (.62, 2.1, 2.24)))
+        B = pisa(manch(B, x, ya + 6, px * .17, px * .030, .35, Hm), x, ya + 10, esc, Hm); ca = 10 * s01(v, 1.25, 1.55) - 6 * la - 4 * np.sin(np.pi * lin(v, .1, .6)); I0 = perro_f(chico('perro', esc), (W, H), esc, x, y, t=t, cabeza=ca, orejas=70 * np.exp(-max(v - .3, 0) / .22) * np.sin(13 * v) + 45 * la + 6 * np.sin(3 * t), parp=parpadeo(v, (.62, 2.1, 2.24)))
         B = pega(B, I0, Hm[..., None], np.array([1.0, .97, .95]) * .96); I = B.astype(np.float32).copy()
         rotula(I, ('Los dos decían', 'la verdad.'), 72, 70, YT, s01(t, E['titulo'], E['titulo'] + .25))
         k = s01(t, E['logo'], E['logo'] + .22)

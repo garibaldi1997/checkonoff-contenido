@@ -99,7 +99,7 @@ w = wave.open(str(out / 'cruda.wav'), 'wb'); w.setnchannels(2); w.setsampwidth(2
 FF = ['ffmpeg', '-v', 'error', '-y', '-i']; subprocess.run(FF + [str(out / 'cruda.wav'), '-af', 'acompressor=threshold=-20dB:ratio=2.2:attack=10:release=160,volume=5dB,alimiter=limit=0.8:level=0', str(out / 'p.wav')], check=True)
 def lufs(p): return float(subprocess.run(['ffmpeg', '-i', str(p), '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr.rsplit('I:', 1)[1].split()[0])
 vol = -14 - lufs(out / 'p.wav')
-for _ in range(3): subprocess.run(FF + [str(out / 'p.wav'), '-af', f'volume={vol:.2f}dB,alimiter=limit=0.82:level=0', str(out / 'mezcla.wav')], check=True); vol += -14 - lufs(out / 'mezcla.wav')
+for _ in range(3): subprocess.run(FF + [str(out / 'p.wav'), '-af', f'volume={vol:.2f}dB,alimiter=limit=0.70:level=0', str(out / 'mezcla.wav')], check=True); vol += -14 - lufs(out / 'mezcla.wav')
 json.dump(dict(frases=[{k: v for k, v in x.items() if k not in 'sg'} for x in fr], ev={k: round(float(v), 3) for k, v in E.items()}), open(out / 'tiempos.json', 'w'), ensure_ascii=False, indent=1)
 for x in fr: print(f"{x['t']:6.2f}-{x['t'] + x['d']:6.2f} {x['id']} {' '.join(w['w'] for w in x['w'])}")
 print({k: round(float(v), 2) for k, v in E.items()}, lufs(out / 'mezcla.wav'))
