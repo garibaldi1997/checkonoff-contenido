@@ -54,6 +54,6 @@ pon(E['logo'], clac(), .30, 0, .7); pon(E['logo'] + .12, ding(.8), .07, 0, .5); 
 eco = np.stack([fftconvolve(X[:, c] + .30 * V, SALA[:, c])[:N] for c in (0, 1)], 1); M = V[:, None] + L * 1.15 + eco * .55; M *= np.interp(x, [0, .02, E['fin'] - .45, E['fin']], [0, 1, 1, 0])[:, None]; M = np.tanh(M * 1.5) / 1.5
 w = wave.open(str(T / 'crudo.wav'), 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(M / np.abs(M).max() * .8, -1, 1) * 32767).astype('<i2').tobytes()); w.close()
 med = lambda f_: json.loads((lambda s: s[s.rindex('{'):])(subprocess.run(['ffmpeg', '-hide_banner', '-i', str(f_), '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr)); ga = -14 - float(med(T / 'crudo.wav')['input_i'])
-for _ in range(2):
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(T / 'crudo.wav'), '-af', f'volume={ga:.2f}dB,alimiter=limit=.80:attack=3:release=60:level=0', '-ar', '48000', str(T / 'mezcla.wav')], check=True); m = med(T / 'mezcla.wav'); ga += -14 - float(m['input_i'])
+for _ in range(4):
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(T / 'crudo.wav'), '-af', f'volume={ga:.2f}dB,alimiter=limit=.70:attack=3:release=60:level=0', '-ar', '48000', str(T / 'mezcla.wav')], check=True); m = med(T / 'mezcla.wav'); ga += -14 - float(m['input_i'])
 json.dump(dict(ev=E, fr=F), open(T / 'tiempos.json', 'w'), ensure_ascii=False, indent=1, default=float); print({k: np.round(v, 2).tolist() for k, v in E.items()}, m['input_i'], m['input_tp'])

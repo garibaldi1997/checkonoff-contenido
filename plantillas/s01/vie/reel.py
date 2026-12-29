@@ -55,6 +55,9 @@ def fondo(n, p, r, up, fw, f, h, a):  # distancia a la mesa o a la pared, por ge
 def vista(n, u, esc):
     """imagen lineal y posicion en el mundo desde la camara exacta de este cuadro"""
     h, a = int(H * esc), int(W * esc); L = us(n); v = [float(x) for x in L]; i = max(0, min(np.searchsorted(v, u) - 1, len(v) - 2)); ks = [L[i], L[i + 1]] if len(L) > 1 else [L[0]]; k = min(max((u - v[i]) / (v[i + 1] - v[i]), 0), 1) if len(L) > 1 else 0
+    ex = [x for x in L if abs(float(x) - u) < 2e-5]
+    if ex and esc == 1 and n != 'sala':  # este cuadro ya esta dibujado tal cual: no se calcula nada
+        I, Z, (p, r, up, fw, f) = llave(n, ex[0]); y, x = np.mgrid[:h, :a].astype(np.float32); return I, (p + r * ((x + .5 - a / 2) / f * Z)[..., None] + up * ((h / 2 - y - .5) / f * Z)[..., None] + fw * Z[..., None]).astype(np.float32)
     p, q, f = cam(n, u); r, up, fw = ejes(p, q); B = (p, r, up, fw, f * esc); Zt = np.full((h, a), 1e9, np.float32); K = [llave(n, x) for x in ks]
     for j in ([0, 1] if k < .5 else [1, 0])[:len(K)]:
         Zk = np.full((h, a), 1e9, np.float32); riega(K[j][1], K[j][2], B, h, a, Zk)
