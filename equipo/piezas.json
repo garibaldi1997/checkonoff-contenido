@@ -102,5 +102,18 @@
     "cierre": "etiqueta por llenar",
     "tema": "cambios de turno",
     "persona_real": false
+  },
+  {
+    "id": "2027-01-07-reel-con-sueter",
+    "titulo": "Con suéter",
+    "apertura": "queja del cliente y portón cerrado",
+    "formato": "diálogo con lo ocurrido en imagen, calle 3D y perro real",
+    "voz": "dos voces, coordinadora y técnico",
+    "duracion_s": 37.8,
+    "tipografia": "Atkinson Hyperlegible",
+    "paleta": "cal, menta y bugambilia",
+    "cierre": "Los dos decían la verdad",
+    "tema": "personal en campo",
+    "persona_real": false
   }
 ]
