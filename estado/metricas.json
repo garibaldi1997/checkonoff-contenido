@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-28T23:30:34+00:00",
+  "actualizado": "2026-12-29T01:43:11+00:00",
   "publicaciones": {
     "2026-10-19-sabias-carga-prueba": {
       "tipo": "imagen",
@@ -2512,8 +2512,8 @@
         "saved": 0,
         "shares": 0,
         "views": 17,
-        "ig_reels_avg_watch_time": 2629,
-        "ig_reels_video_view_total_time": 44698
+        "ig_reels_avg_watch_time": 2553,
+        "ig_reels_video_view_total_time": 45956
       },
       "facebook": {
         "reacciones": 0,
@@ -2536,14 +2536,38 @@
         "saved": 0,
         "shares": 0,
         "views": 12,
-        "ig_reels_avg_watch_time": 2410,
-        "ig_reels_video_view_total_time": 28920
+        "ig_reels_avg_watch_time": 2268,
+        "ig_reels_video_view_total_time": 29496
       },
       "facebook": {
         "reacciones": 0,
         "comentarios": 0,
         "compartidos": 0,
         "permalink": "/reel/1191467370578416/"
+      }
+    },
+    "2026-12-28-reel-60-horas-extra": {
+      "tipo": "reel",
+      "fecha": "2026-12-28T18:00:00-06:00",
+      "tema": "Horas extra en 2027: el viernes 1 de enero la semana del turno de día baja de 48 a 46 hora",
+      "instagram": {
+        "id": "17919454704476337",
+        "comments_count": 0,
+        "like_count": 1,
+        "media_product_type": "REELS",
+        "permalink": "https://www.instagram.com/reel/Dhgvb3ThULD/",
+        "reach": 119,
+        "saved": 0,
+        "shares": 0,
+        "views": 156,
+        "ig_reels_avg_watch_time": 13538,
+        "ig_reels_video_view_total_time": 1665274
+      },
+      "facebook": {
+        "reacciones": 0,
+        "comentarios": 0,
+        "compartidos": 0,
+        "permalink": "/reel/1205346538605425/"
       }
     }
   }
