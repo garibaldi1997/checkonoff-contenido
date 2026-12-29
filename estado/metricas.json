@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-29T13:53:45+00:00",
+  "actualizado": "2026-12-29T20:57:42+00:00",
   "publicaciones": {
     "2026-10-19-sabias-carga-prueba": {
       "tipo": "imagen",
@@ -2532,7 +2532,7 @@
         "like_count": 0,
         "media_product_type": "REELS",
         "permalink": "https://www.instagram.com/reel/DhZBEUYhwhc/",
-        "reach": 12,
+        "reach": 13,
         "saved": 0,
         "shares": 0,
         "views": 12,
@@ -2556,18 +2556,29 @@
         "like_count": 1,
         "media_product_type": "REELS",
         "permalink": "https://www.instagram.com/reel/Dhgvb3ThULD/",
-        "reach": 121,
+        "reach": 122,
         "saved": 0,
         "shares": 0,
-        "views": 158,
-        "ig_reels_avg_watch_time": 13559,
-        "ig_reels_video_view_total_time": 1708522
+        "views": 159,
+        "ig_reels_avg_watch_time": 13893,
+        "ig_reels_video_view_total_time": 1764523
       },
       "facebook": {
         "reacciones": 0,
         "comentarios": 0,
         "compartidos": 0,
         "permalink": "/reel/1205346538605425/"
+      }
+    },
+    "2026-12-29-carrusel-terror-prenomina": {
+      "tipo": "carrusel",
+      "fecha": "2026-12-29T13:00:00-06:00",
+      "tema": "Hay cinco archivos de prenómina y todos dicen FINAL. ¿Cuál se paga?",
+      "facebook": {
+        "reacciones": 0,
+        "comentarios": 0,
+        "compartidos": 0,
+        "permalink": "https://www.facebook.com/122098590447512173/posts/122128060983512173"
       }
     }
   }
