@@ -27,12 +27,12 @@ for u, v in zip(sub, sub[1:]): u[1] = min(u[1], v[0])
 reloj = lambda L: [[x + DESDE for x in q[:2]] + q[2:] for q in L]; ini, sub = reloj(ini), reloj(sub); sub[0][0] = 0
 f = lambda k: ini[k][0]; e = lambda k: ini[k][1]
 camp = [f(2) - .6, f(3) - .32, f(4) - .34, f(5) - .34]
-apaga = e(15) + .35; dur = round(apaga + 2.9, 2); junta = f(10) - .25; reparte = f(12) - .1
+apaga = e(15) + .35; dur = round(apaga + 2.9 + .8, 2); junta = f(10) - .25; reparte = f(12) - .1
 # mira x, y, z · distancia · elevación · giro · apertura
 q = f(8)
 cam = [[DESDE, -11.8, 0, 40.2, 63, 63, 5, .5], [f(1) + 1.2, -12.1, 0, 40.3, 60.5, 70, 2, .5], [camp[0], -12.2, 0, 40.4, 58.5, 74, 0, .5], [f(7), -12.1, 0, 40, 57, 71, 1, .5], [q - .2, -12, 0, 39.8, 56.4, 70, 1.2, .5],
        [f(9) + .3, -8, 0, 20, 110, 60, 2, .3], [e(9) - .1, 0, 0, -13, 246, 53, 0, .2], [f(10) + .35, 0, 0, -11, 230, 53, 0, .2], [f(11) + .1, 0, 0, 7, 71, 57, -1.5, .4], [f(12) + .15, 0, 0, 5.5, 72, 56, -1.5, .4],
-       [f(13) - .1, .2, 0, -36, 118, 47, 0, .4], [f(14) - .1, .5, 0, -47.5, 101, 37, 0, .5], [e(15), .5, 0, -46, 93, 36, 0, .3], [dur, .5, 0, -46, 89, 36, 0, .3]]
+       [f(13) - .1, .2, 0, -36, 118, 47, 0, .4], [f(14) - .1, .5, 0, -47.5, 101, 37, 0, .5], [e(15), .5, 0, -46, 93, 36, 0, .3], [e(15) + 1.1, .5, 0, -46, 91.5, 36, 0, .3], [dur, .5, 0, -46, 91.5, 36, 0, .3]]
 T = dict(desde=DESDE, cuenta=[f(1) + .05, e(1) - .15], tarjeta80=f(10) + .55, tarjetaFin=f(14) - .5, camp=camp, junta=junta, reparte=reparte, apaga=apaga, dur=dur, sub=sub, cam=cam, frases=ini)
 json.dump(T, open(sal / 'tiempos.json', 'w'), ensure_ascii=False, indent=1)
 o = np.concatenate(out); o = np.concatenate([o, np.zeros(max(0, int((dur - DESDE) * SR) - len(o)))])

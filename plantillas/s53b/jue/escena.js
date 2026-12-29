@@ -137,8 +137,7 @@ export default async function () {
   ASIENTOS.slice(1).forEach((a, i) => nombre(NOMBRES[i + 1], a.x - a.l * (a.f === 4 ? -.6 : 2.6), a.z - 8.4, 0)); VACIOS.forEach(a => nombre('?', a.x, a.z - 8.1, 0, 4.4));
 
   // ---------- servilleta con el logo bordado ----------
-  let servilleta, hoja; { const w = 13.4, h = 8.2, k = 90, hil = document.createElement('canvas'); hil.width = w * k; hil.height = h * k; const g = hil.getContext('2d'); g.fillStyle = '#000'; g.strokeStyle = '#000'; g.textAlign = 'center'; g.font = `italic ${k * 1.74}px Caslon`; g.lineWidth = 5; g.fillText('CheckONOFF', hil.width / 2, k * 6.35); g.strokeText('CheckONOFF', hil.width / 2, k * 6.35);
-    g.lineCap = g.lineJoin = 'round'; g.lineWidth = k * .2; g.beginPath(); g.arc(hil.width / 2, k * 2.95, k * 1.35, 0, 7); g.stroke(); g.lineWidth = k * .3; g.beginPath(); g.moveTo(hil.width / 2 - k * .68, k * 2.95); g.lineTo(hil.width / 2 - k * .12, k * 3.55); g.lineTo(hil.width / 2 + k * .8, k * 2.35); g.stroke();
+  let servilleta, hoja; { const w = 13.4, h = 8.2, k = 90, hil = document.createElement('canvas'); hil.width = w * k; hil.height = h * k; const g = hil.getContext('2d'); // servilleta lisa: la marca va solo en la tarjeta, con el logo oficial
     const A = g.getImageData(0, 0, hil.width, hil.height).data, ww = hil.width, hh = hil.height, alt = new Float32Array(ww * hh);
     const cv = lienzo(ww, hh, c => { const im = c.createImageData(ww, hh); for (let y = 0; y < hh; y++) for (let x = 0; x < ww; x++) { const i = y * ww + x, a = A[i * 4 + 3] / 255, tr = Math.sin((x * .8 + y * .55) * 1.15), hz = Math.sin(x * PI / 5) * Math.sin(y * PI / 5), n = az(i * .37); alt[i] = a * (2.2 + tr * .8) + hz * .25; const b = [236, 224, 200], o = [104, 22, 36]; for (let q = 0; q < 3; q++) im.data[i * 4 + q] = mez(b[q] * (.95 + hz * .05), o[q] * (.95 + tr * .3), a) + (n - .5) * 10; im.data[i * 4 + 3] = 255; const bor = Math.min(x, y, ww - x, hh - y); if (Math.abs(bor - k * .42) < 2.5) for (let q = 0; q < 3; q++) im.data[i * 4 + q] *= .8; } c.putImageData(im, 0, 0); });
     const G = new THREE.PlaneGeometry(w, h, 60, 40); G.rotateX(-PI / 2); const P = G.attributes.position; const onda = (x, z) => .1 * Math.sin(x * .7 + z * .3) + .12 * rv(x * .5 + 7, z * .6) + .2 * Math.exp(-Math.abs(x) * 2.5) * .5;
@@ -149,6 +148,19 @@ export default async function () {
     servilleta = new THREE.Group(); servilleta.position.set(-.2, 0, -37.6); servilleta.rotation.y = .035; s.add(servilleta); hoja = new THREE.Group(); hoja.position.y = .5; servilleta.add(hoja);
     for (const l of [-1, 1]) { const q = new THREE.PlaneGeometry(w / 2, h, 30, 40), u = q.attributes.uv; q.rotateX(-PI / 2); q.translate(l * w / 4, 0, 0); for (let i = 0; i < u.count; i++) u.setX(i, u.getX(i) / 2 + (l > 0 ? .5 : 0)); pano(q, l > 0 ? -.3 : .42, 1.4); malla(q, bordada, 0, 0, 0, l > 0 ? hoja : servilleta); if (l > 0) { const b = q.clone(); b.translate(0, -.03, 0); malla(b, lisa, 0, 0, 0, hoja).castShadow = false; } }
     contacto([{ x: 0, y: .14, z: -37.4, sx: 17, sz: 11.5 }, { x: 0, y: .14, z: 13.8, sx: 14, sz: 5 }, { x: 1.2, y: .14, z: -47.2, sx: 20, sz: 7 }]); }
+
+  // ---------- tarjeta con el logo OFICIAL (marca/logo-checkonoff.png), escondida en la servilleta ----------
+  // Va sin iluminar y con el revelado de cámara deshecho por adelantado, para que salga en sus colores y no naranja.
+  const tLogo = papel(9.2, 8.6, () => {}); { const im = await new THREE.ImageLoader().loadAsync('./logo-checkonoff.png'), k = 2, w = im.width * k, h = im.height * k, c = lienzo(w, h, g => { g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, w, h); g.globalCompositeOperation = 'destination-over'; g.fillStyle = '#fff'; g.beginPath(); g.arc(160 * k, 98 * k, 75 * k, 0, 7); g.fill(); g.fillRect(247 * k, 84 * k, 30 * k, 28 * k); /* blanco detrás de los huecos transparentes del archivo */ }), D = c.getContext('2d').getImageData(0, 0, w, h).data, F = new Float32Array(w * h * 4);
+    const M1 = new THREE.Matrix3().set(.59719, .35458, .04823, .076, .90834, .01566, .0284, .13383, .83777).invert(), M2 = new THREE.Matrix3().set(1.60475, -.53108, -.07367, -.10208, 1.10813, -.00605, -.00327, -.07276, 1.07602).invert(), v = V3(), EXP = 3.12, luz = [.93, .915, .88];
+    const contra = Array.from({ length: 1025 }, (_, i) => { let a = 0, b = 1; const o = i / 1024; for (let n = 0; n < 24; n++) { const m = (a + b) / 2; if (m + (m * m * (3 - 2 * m) - m) * .22 < o) a = m; else b = m; } return (a + b) / 2; });
+    for (let i = 0; i < w * h; i++) { const o = [0, 1, 2].map(q => D[i * 4 + q] / 255 * luz[q]), l = o[0] * .3 + o[1] * .59 + o[2] * .11; v.fromArray(o.map(x => Math.pow(contra[Math.round(cl(l + (x - l) / 1.06) * 1024)], 2.2))).applyMatrix3(M2);
+      v.fromArray(v.toArray().map(y => { y = cl(y, 0, .96); const a = 1 - .983729 * y, b = .0245786 - .432951 * y, d = -.000090537 - .238081 * y; return (-b + Math.sqrt(b * b - 4 * a * d)) / (2 * a); })).applyMatrix3(M1);
+      const f = (h - 1 - Math.floor(i / w)) * w + i % w; F[f * 4] = Math.max(0, v.x) / EXP / .93; F[f * 4 + 1] = Math.max(0, v.y) / EXP; F[f * 4 + 2] = Math.max(0, v.z) / EXP / 1.16; F[f * 4 + 3] = D[i * 4 + 3] / 255; }
+    const t = new THREE.DataTexture(F, w, h, THREE.RGBAFormat, THREE.FloatType); t.type = THREE.HalfFloatType; t.image.data = Uint16Array.from(F, x => THREE.DataUtils.toHalfFloat(Math.min(x, 60))); t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true;
+    const g = new THREE.PlaneGeometry(7.65, 7.65 * im.height / im.width); g.rotateX(-PI / 2); const m = malla(g, new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }), 0, .06, 0, tLogo); m.castShadow = m.receiveShadow = false; m.renderOrder = 8;
+    for (const k of [-.3, .3]) malla(new THREE.SphereGeometry(.42, 20, 14), laton, 9.2 * k, .22, 4.35, tLogo); }
+  function ponLogo(t) { const t0 = T.tarjetaFin + .62, e = suave(t0, t0 + .6, t), a = .942 * e; tLogo.visible = t > t0; tLogo.scale.setScalar(mez(.66, 1, e)); tLogo.rotation.set(a, .02 * (1 - e), 0); tLogo.position.set(mez(-3.5, .45, e), .75 + 4.3 * Math.sin(a), mez(-34.3, -31, e) - 4.3 * Math.cos(a) * mez(.66, 1, e)); }
 
   // PUNTO DE ENTRADA PARA UNA FOTO REAL: recorte PNG de una mano (con licencia y sin repetir) que toma las dos primeras uvas.
   // Poner aquí el archivo y listo: entra por la derecha en la primera campanada y sale con ellas.
@@ -254,7 +266,7 @@ void main(){vec3 v=texture2D(a,u).rgb+texture2D(b,u).rgb*.22+texture2D(c,u).rgb*
     r.setRenderTarget(S); r.setClearColor(0, 1); r.clear();
     for (let k = 0; k < N; k++) {
       const tk = t + (k + .5) / N * .5 / 30, a = k * 2.399963, ra = Math.sqrt((k + .5) / N), lx = Math.cos(a) * ra, ly = Math.sin(a) * ra, ks = k - k % 2, as = ks * 2.399963, rs = Math.sqrt((ks + 1) / N), lz = Math.cos(as) * rs, lw = Math.sin(as) * rs; // la sombra se recalcula una de cada dos pasadas
-      ponUvas(tk); ponTarjetas(tk); ponHumo(tk);
+      ponUvas(tk); ponTarjetas(tk); ponLogo(tk); ponHumo(tk);
       const c = camara(tk), ap = suave(T.apaga + .3, T.apaga, tk) * (1 - .35 * suave(T.apaga - .25, T.apaga - .05, tk));
       cam.position.copy(c.o); cam.lookAt(c.m); cam.updateMatrixWorld(); dA.setFromMatrixColumn(cam.matrixWorld, 0); dB.setFromMatrixColumn(cam.matrixWorld, 1); cam.position.addScaledVector(dA, lx * c.ap).addScaledVector(dB, ly * c.ap);
       const fp = 960 / Math.tan(17 * PI / 180) / c.d; cam.setViewOffset(W, H, (k + .5) / N - .5 - lx * c.ap * fp, ((k * .618034) % 1) - .5 + ly * c.ap * fp, W, H); cam.updateMatrixWorld(); inv.copy(cam.matrixWorld).invert();
