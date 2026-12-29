@@ -11,8 +11,8 @@ for i in range(26):
     x = i * 50 - 10; d.polygon([(x, 0), (x + 30, 0), (x + 5, 60), (x - 25, 60)], fill=[(196, 52, 38), (112, 58, 140), (222, 160, 40)][i % 3])
 I.save(T / 'sobre.png')
 W, H = 980, 1950; I = papel(W, H, (252, 251, 246), 2); d = ImageDraw.Draw(I); n = (38, 42, 48); r = (190, 38, 28); g = (150, 150, 150)
-d.text((W / 2, 88), 'CheckONOFF', font=K(76, 400), fill=n, anchor='mm'); d.line([(50, 146), (W - 50, 146)], fill=g, width=4)
-d.text((W / 2, 226), 'Entradas, 6 de enero', font=K(92, 400), fill=n, anchor='mm')
-for i, h in enumerate(('3:07', '3:08', '3:09')): d.text((W / 2, 375 + i * 150), h + ' a. m.', font=K(150), fill=n, anchor='mm')
-d.line([(50, 790), (W - 50, 790)], fill=g, width=4); d.text((W / 2, 892), 'Los tres checaron.', font=K(109), fill=r, anchor='mm')
+# arriba queda libre: ahi reel.py pega el logo oficial (marca/logo-checkonoff.png) con sus colores exactos
+d.text((W / 2, 545), 'Entradas, 6 de enero', font=K(92, 400), fill=n, anchor='mm')
+for i, h in enumerate(('3:07', '3:08', '3:09')): d.text((W / 2, 685 + i * 137), h + ' a. m.', font=K(142), fill=n, anchor='mm')
+d.line([(50, 1058), (W - 50, 1058)], fill=g, width=4); d.text((W / 2, 1150), 'Los tres checaron.', font=K(109), fill=r, anchor='mm')
 I.save(T / 'ticket.png')

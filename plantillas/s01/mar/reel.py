@@ -10,6 +10,7 @@ _c = {}
 def pl(n):
     if n not in _c: a = np.load(PL / f'{n}.npy').astype(np.float32); _c[n] = a if a.shape[0] == H else cv2.resize(a, (W, H), interpolation=cv2.INTER_NEAREST if n.split('_')[2][0] == 'P' else cv2.INTER_LINEAR)
     return _c[n]
+VIEJO = os.environ.get('VIEJO')  # reel anterior del que se toman tal cual las tomas del ticket (C_)
 DN = np.array((.74, .60, -.32))
 def mapa(n):
     k = n + '#m'
@@ -45,7 +46,7 @@ def tono(x, e=1.): x = np.maximum(x * e, 0); y = x * (1 + x / 7.5) / (1 + x * .9
 def mete(toma, est, sc, ac, gob, d, nP=None):
     """papel que entra o sale de la bota: d pixeles desde su lugar (negativo = arriba)"""
     nP = nP or f'{toma}_a_P'
-    if abs(d) < .4: return luz(toma, est, sc, ac, gob, nP=nP)
+    if abs(d) < .4 and toma + '#b' in _c: return luz(toma, est, sc, ac, gob, nP=nP)
     B = luz(toma, est, sc, ac, gob, '_papel', nP=nP); X = pl(f'{toma}_{est}_A_botax') * (np.array(ac, np.float32) + np.array(sc, np.float32) * (1.35 if est == 'a' else .85))
     M = np.float32([[1, 0, 0], [0, 1, d]]); gb = pl(f'{toma}_{est}_G_botax'); ge = gb[..., 1] * (gb[..., 2] < .5) * (gb[..., 0] < .5); g = pl(f'{toma}_{est}_G'); k = toma + '#b'
     if k not in _c:  # orilla de enfrente de la bota: el papel solo se ve arriba de ella
@@ -84,7 +85,7 @@ mz = lambda a, b, u: tuple(np.array(a) * (1 - u) + np.array(b) * u)
 TARDE = ((1.75, 1.02, .70), (.98, .74, .74)); AZUL = ((.0, .0, .0), (.29, .57, .80)); NOCHE = ((1.12, 1.62, 1.60), (.125, .40, .50)); ALBA = ((1.62, 1.28, .74), (1.16, 1.0, .98))
 def M(t):
     if t < E['c1']:
-        p = np.clip((t - .06) / .46, 0, 1); d = -165 * (1 - p ** 1.9); d += 7 * np.sin(np.clip((t - .52) / .2, 0, 1) * np.pi)
+        p = np.clip((t - .06) / .46, 0, 1); d = -62 * (1 - p ** 1.9); d += 4 * np.sin(np.clip((t - .52) / .2, 0, 1) * np.pi)
         g = ventana(-3.3 + .10 * t, 2.9 + .10 * t, 13.1 + .05 * t, 6.4, 2, 2, t, bl=5); I = tono(mete('M', 'a', *TARDE, g, d)); I = acerca(I, 1 + .012 * t, 480, 960); return subt(I, t, '01', col=(92, 32, 44), hasta=E['c1'] + 1)
     if t < E['f']:
         u = (t - E['m2']) / (E['f'] - E['m2']); k = sv(u, .0, .80); s, a = mz(TARDE[0], (.9, .30, .30), sv(u, 0, .45)), mz(mz(TARDE[1], (.62, .46, .72), sv(u, 0, .45)), AZUL[1], sv(u, .35, .95)); s = tuple(np.array(s) * (1 - sv(u, .30, .72)))
@@ -92,10 +93,10 @@ def M(t):
         if on: I = pantalla(I, 'M', t, on)
         I = acerca(I, 1.03 + .02 * u, 480, 960); c = (255, 252, 244); return subt(I, t, '03', col=c, som=mz((120, 44, 66), (20, 60, 80), sv(u, .28, .5)), hasta=E['f'] + 1)
     if t < E['carta']:  # el camello
-        k = t - E['cam']; sm_ = reyes.sombra_camello(t, E, -1.78, 8.74, .80); g = ventana(-3.5, 3.6, 14.6, 6.2, 2, 2, t, hoja=.0, bl=2.6, som=sm_); I = luz('M', 'a', *NOCHE, g); u = sv(t, E['bebe'] + .30, E['bebe'] + 1.25)
-        if u > 0: I[1190:1575, :228] = I[1190:1575, :228] * (1 - u) + luz('M', 'd', *NOCHE, g)[1190:1575, :228] * u  # se toma el agua
-        I = tono(I); return acerca(I, 1.05 + .012 * k, 380, 1150)
-    k = t - E['alba']; u = sv(k, -.2, .9); g = ventana(-3.2, 2.9, 13.4, 6.6, 2, 2, t, bl=6); s, a = tuple(np.array(ALBA[0]) * (.35 + .65 * u)), mz((.55, .66, .86), ALBA[1], u); I = luz('M', 'a', s, a, g, '_papel'); X = luz('M', 'd', s, a, g); r = np.zeros((H, W), np.float32); r[1180:1580, :226] = 1; r[1340:1700, 770:] = 1; r = cv2.GaussianBlur(r, (0, 0), 9)[..., None]; I = I * (1 - r) + X * r  # agua a medias y pasto mordido; el ticket todavia no sale
+        k = t - E['cam']; sm_ = reyes.sombra_camello(t, E, -1.80, 8.30, .80); g = ventana(-5.0, 3.6, 17.6, 5.4, 2, 2, t, hoja=.0, bl=2.6, som=sm_); I = luz('K', 'a', *NOCHE, g); u = sv(t, E['bebe'] + .30, E['bebe'] + 1.25)
+        if u > 0: I[1160:1580, 360:626] = I[1160:1580, 360:626] * (1 - u) + luz('K', 'd', *NOCHE, g)[1160:1580, 360:626] * u  # se toma el agua
+        I = tono(I); return acerca(I, 1.0 + .012 * k, 460, 1150)
+    k = t - E['alba']; u = sv(k, -.2, .9); g = ventana(-3.2, 2.9, 13.4, 6.6, 2, 2, t, bl=6); s, a = tuple(np.array(ALBA[0]) * (.35 + .65 * u)), mz((.55, .66, .86), ALBA[1], u); I = luz('M', 'd', s, a, g, '_papel')  # agua a medias y pasto mordido; el ticket todavia no sale
     return acerca(tono(I), 1.0 + .03 * k, 460, 900)
 def W_(t):
     k = t - E['w']; g = ventana(-5.7, 7.6, 19.9, 4.9, 3, 3, t, inc=-.05, hoja=0, bl=3.2, som=reyes.sombra(t, E), borde=.34); I = acerca(tono(luz('W', 'a', *NOCHE, g)), 1.0 + .010 * k, 480, 1200); c = (252, 252, 244); I = subt(I, t, '11', col=c, som=(14, 52, 64), hasta=FR['12']['t'] - .07); return subt(I, t, '12', col=c, som=(14, 52, 64), hasta=E['cam'] + 1)
@@ -162,23 +163,28 @@ def C4(t):
 def CARTA(t):
     if 'carta' not in _c:
         I = Image.fromarray(papel((250, 246, 236)).astype('uint8')); d = ImageDraw.Draw(I); ti = (28, 52, 92)
-        for i in range(12): d.line([(0, 250 + i * 136), (W, 250 + i * 136)], fill=(196, 214, 224), width=3)
-        for i, l in enumerate(('No el día que pago.', 'Ustedes me entienden.', '   Atte.: la de nómina')): d.text((158, 360 + i * 136 - 8), l, font=fu(80, 400), fill=ti, anchor='ls')
+        for i in range(15): d.line([(0, 192 + i * 120), (W, 192 + i * 120)], fill=(196, 214, 224), width=3)
+        for i, l in enumerate(('No el día que pago.', 'Ustedes me entienden.', '   Atte.: la de nómina')): d.text((158, 432 + i * 120 - 8), l, font=fu(74, 400), fill=ti, anchor='ls')
         m = np.array(I).astype(np.float32); _c['carta'] = m
-        s = reyes.sombra(30., dict(para=0.)); _c['som'] = s
+        s = reyes.sombra(30., dict(para=0., inclina=0)); _c['som'] = s
     B = _c['carta'].copy(); L = Image.new('L', (W, H), 0); d = ImageDraw.Draw(L); x0 = 158
-    for (tx, y, n, i0, i1) in (('P. D.', 896, '13', 0, 3), ('¿Ustedes a', 1040, '14', 0, 2), ('qué hora checan?', 1176, '14', 2, 5)):
+    for (tx, y, n, i0, i1) in (('P. D.', 912, '13', 0, 3), ('¿Ustedes a', 1032, '14', 0, 2), ('qué hora checan?', 1152, '14', 2, 5)):
         a, b = FR[n]['w'][i0][1] - .05, FR[n]['w'][i1 - 1][2]; k = np.clip((t - a) / (b - a), 0, 1)
-        if k > 0: f = fu(97); T_ = Image.new('L', (W, H), 0); ImageDraw.Draw(T_).text((x0, y - 12), tx, font=f, fill=255, anchor='ls'); T_.paste(0, (int(x0 + f.getlength(tx) * k), 0, W, H)); L.paste(255, (0, 0), T_)
+        if k > 0: f = fu(92); T_ = Image.new('L', (W, H), 0); ImageDraw.Draw(T_).text((x0, y - 12), tx, font=f, fill=255, anchor='ls'); T_.paste(0, (int(x0 + f.getlength(tx) * k), 0, W, H)); L.paste(255, (0, 0), T_)
     m = np.array(L).astype(np.float32)[..., None] / 255; B = B * (1 - m) + np.array((196, 40, 30), np.float32) * m
     k = t - E['carta']; q = _c['som']; b = .012 * np.sin(t * 1.7); s = cv2.warpAffine(q, np.float32([[1.72, 0, -285 + 10 * np.sin(t * .9)], [0, 1.72, 815 + 900 * b]]), (W, H)); lu = np.zeros((H, W), np.float32)
     for x in (-60, 470, 1000): cv2.fillPoly(lu, [np.int32([[x, -60], [x + 495, -60], [x + 640, H + 60], [x + 145, H + 60]])], 1.)
     lu = cv2.GaussianBlur(lu, (0, 0), 12) * (1 - .86 * cv2.GaussianBlur(s, (0, 0), 5)); X = (B / 255) ** 2.2; X = X * (np.array((.15, .33, .42), np.float32) + np.array((.52, .64, .62), np.float32) * lu[..., None]); I = np.clip(X, 0, 1) ** (1 / 2.2) * 255; G = cv2.getRotationMatrix2D((540, 960), 2.2, 1.09 + .012 * k); return cv2.warpAffine(I, G, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 def C_(t):
-    k = np.clip((t - E['imp']) / 1.15, 0, 1); n = 9; k = (np.floor(k * n) + sv(k * n % 1, 0, .7)) / n if k < 1 else 1.; g = ventana(-3.4, 2.6, 13.6, 6.6, 2, 2, t, bl=9); return acerca(tono(mete('C', 'd', *ALBA, g, 760 * (1 - k), nP='C_d_P')), 1 + .010 * (t - E['c']), 540, 700)
+    k = np.clip((t - E['imp']) / 1.15, 0, 1); n = 9; k = (np.floor(k * n) + sv(k * n % 1, 0, .7)) / n if k < 1 else 1.; g = ventana(-3.4, 2.6, 13.6, 6.6, 2, 2, t, bl=9); d = 800 * (1 - k); I = tono(mete('C', 'd', *ALBA, g, d, nP='C_d_P'))
+    if 'logo' not in _c:  # logo oficial, 300 px de ancho, solo girado lo mismo que el ticket
+        q = np.array(json.load(open(PL / 'C.json'))['logo']); L = Image.open(AQ.parents[2] / 'marca/logo-checkonoff.png').convert('RGBA'); L = L.convert('RGBa').resize((300, round(300 * L.height / L.width)), Image.LANCZOS); L = np.array(L).astype(np.float32); an = np.arctan2(*(q[2] - q[0])[::-1]); R = np.array([[np.cos(an), -np.sin(an)], [np.sin(an), np.cos(an)]]); _c['logo'] = L, np.float32(np.c_[R, q[1] - R @ np.array([L.shape[1] / 2, L.shape[0] / 2])])
+    L, m = _c['logo']; m = m.copy(); m[1, 2] += d; X = cv2.warpAffine(L, m, (W, H), flags=cv2.INTER_CUBIC).clip(0, 255); v = _c['C#b'][0][..., None]; return I * (1 - X[..., 3:] / 255 * v) + X[..., :3] * v
 def cuadro(t):
     for f, n in ((M, 'c1'), (C1, 'm2'), (M, 'f'), (F_, 'c2'), (C2, 'c3'), (C3, 'c4'), (C4, 'w'), (W_, 'cam'), (M, 'carta'), (CARTA, 'alba'), (M, 'c'), (C_, 'fin')):
         if t < E[n]: break
+    
+    if VIEJO and f is C_: return None
     I = f(t); r = np.random.default_rng(int(round(t * FPS)) % 7); return np.clip(I + r.normal(0, 1.1, (H, W, 1)).astype(np.float32), 0, 255).astype(np.uint8)
 if __name__ == '__main__':
     ts = [float(x) for x in sys.argv[3:]]
@@ -188,8 +194,9 @@ if __name__ == '__main__':
         else: O = O[0]
         cv2.imwrite(str(T / 'hoja.jpg'), O, [1, 90]); sys.exit()
     n = int(E['fin'] * FPS); p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '30', '-i', '-', '-i', str(T / 'mezcla.wav'), '-c:v', 'libx264', '-threads', '2', '-preset', 'medium', '-crf', '17', '-maxrate', '9500k', '-bufsize', '16M', '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-vf', 'scale=out_color_matrix=bt709', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', str(T / 'reel.mp4')], stdin=subprocess.PIPE)
+    v = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', VIEJO, '-vf', 'scale=in_color_matrix=bt709', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE) if VIEJO else None
     with mp.Pool(2) as P:
         for i, I in enumerate(P.imap(cuadro, [i / FPS for i in range(n)], chunksize=6)):
-            p.stdin.write(I.tobytes())
+            o = v.stdout.read(W * H * 3) if v else None; p.stdin.write(o if I is None else I.tobytes())
             if i % 150 == 0: print(i, n, flush=True)
     p.stdin.close(); p.wait()

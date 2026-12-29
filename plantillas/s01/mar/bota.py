@@ -4,6 +4,7 @@ import numpy as np
 from skimage.measure import marching_cubes
 from scipy.ndimage import map_coordinates
 sm = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
+CAMPOS = {}  # por vertice; donde cruzan por cero cambia el material (orilla lisa, sin dientes)
 def smin(a, b, k): h = np.clip(.5 + .5 * (b - a) / k, 0, 1); return b * (1 - h) + a * h - k * h * (1 - h)
 def smax(a, b, k): return -smin(-a, -b, k)
 def elip(P, c, r):
@@ -13,7 +14,7 @@ def cania(P, dr=0):  # tubo de la bota: elipse que sube y se va un poco atras
     q = np.sqrt(((x - cx) / rx) ** 2 + (y / ry) ** 2); return (q - 1) * np.minimum(rx, ry)
 def ancho(x): return .40 + .15 * sm(x, -.2, .95) - .02 * sm(x, 1.2, 1.9)  # medio ancho de la suela
 def planta(x, y, m=0):  # contorno de la suela
-    yc = -.05 * sm(x, .3, 1.6); a = np.abs(y - yc) - ancho(x) - m; b = np.hypot(np.maximum(x - 1.42, 0), np.abs(y - yc) * .98) - .53 - m; c = np.hypot(np.maximum(-.50 - x, 0), y - yc) - .44 - m
+    yc = -.05 * sm(x, .3, 1.6); a = np.abs(y - yc) - ancho(x) - m; b = np.hypot(np.maximum(x - 1.42, 0), np.abs(y - yc) * .98) - .53 - m; c = np.hypot(np.maximum(-.50 - x, 0), y - yc) - .40 - m
     return np.where(x > 1.42, b, np.where(x < -.50, c, a))
 def zonas(x, y, z):
     pun = sm(x - .18 * (np.abs(y) / .5) ** 2 * -1 - .10 * z, 1.10, 1.125); tal = sm(-x + .20 * np.clip(z - .5, 0, 9) * -1.1, .52, .545) * sm(1.32 - z, 0, .02)
@@ -38,7 +39,7 @@ def malla(h=.0135):
     s = np.minimum(smin(su, bajo, .02), vi); D = np.minimum(d, s)
     V, F, _, _ = marching_cubes(np.pad(D, 1, constant_values=1), 0, spacing=(h,) * 3); V = V - h + [a[0] for a in ax]; F = F[:, ::-1]
     g = lambda G, Q: map_coordinates(G, [(Q[:, i] - ax[i][0]) / h for i in range(3)], order=1, mode='nearest')
-    pz = zonas(*V.T); zo = np.zeros(len(V)); zo[(pz[0] > .5) | (pz[1] > .5) | (pz[3] > .5)] = 1; zo[(pz[2] > .5) | (V[:, 2] > 2.03)] = 2; dentro = cania(V.T) < -.075; zo[dentro & (V[:, 2] > .6)] = 5; zo[g(s, V) < g(up, V)] = 3; zo[(zo == 3) & (np.abs(V[:, 2] - .242) < .024)] = 4
+    pz = zonas(*V.T); CAMPOS.update(piel2=np.maximum(np.maximum(pz[0], pz[1]), pz[3]) - .5, cuello=np.maximum(pz[2] - .5, (V[:, 2] - 2.03) * 40).clip(-1, 1), suela=((g(up, V) - g(s, V)) * 40).clip(-1, 1)); zo = np.zeros(len(V)); zo[(pz[0] > .5) | (pz[1] > .5) | (pz[3] > .5)] = 1; zo[(pz[2] > .5) | (V[:, 2] > 2.03)] = 2; dentro = cania(V.T) < -.075; zo[dentro & (V[:, 2] > .6)] = 5; zo[g(s, V) < g(up, V)] = 3; zo[(zo == 3) & (np.abs(V[:, 2] - .242) < .024)] = 4
     def sup(o, r):  # rayo desde afuera hasta la piel
         o = np.array(o, float); r = np.array(r, float) / np.linalg.norm(r)
         for _ in range(400):

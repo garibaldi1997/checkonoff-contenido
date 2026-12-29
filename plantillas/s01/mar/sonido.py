@@ -3,7 +3,7 @@ import json, pathlib, subprocess, sys, numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
 AQ = pathlib.Path(__file__).resolve().parent; VZ = AQ.parents[2] / 'voz'; T = pathlib.Path(sys.argv[1]); SR = 48000; r = np.random.default_rng(6)
 # toma, texto en pantalla, espera despues, (pausa interna maxima), medios tonos
-G = [('01', 'Queridos Reyes Magos… soy la de nómina.', .50, .3, 0), ('02', 'Este año me porté bien, ¿eh? Cuadré veinticuatro quincenas.', .55, .42, 0), ('03', 'Y en las veinticuatro, alguien me dijo:', .34, .3, 0), ('04', '“Ahorita te mando las faltas.”', 1.15, .3, .7),
+G = [('01c', 'Queridos Reyes Magos… soy la de… nómina.', .25, .3, 0), ('02', 'Este año me porté bien, ¿eh? Cuadré veinticuatro quincenas.', .55, .42, 0), ('03', 'Y en las veinticuatro, alguien me dijo:', .34, .3, 0), ('04', '“Ahorita te mando las faltas.”', 1.15, .3, .7),
      ('05', 'Así que no quiero oro. Tampoco incienso.', .38, .50, 0), ('06', 'Y la mirra… la verdad, nunca he sabido qué es.', .55, .32, 0), ('07c', 'Lo que quiero es que las faltas me lleguen el día que pasan.', .42, .3, 0), ('08', 'No el día que pago.', .60, .3, 0),
      ('09', 'Y que nadie me escriba el quince, a las seis de la tarde:', .30, .3, 0), ('10', '“Oye… se me pasó uno.”', .85, .3, .7), ('11', 'Ustedes me entienden, ¿no? Trabajan de noche…', .34, .46, 0), ('12', 'y nadie les apunta las horas extra.', 2.40, .3, 0), ('13', 'Ah, y posdata:', .28, .3, 0), ('14', '¿Ustedes a qué hora checan?', .75, .3, 0)]
 def lee(n, st):
@@ -30,7 +30,7 @@ def limpia(a, W, mx):  # quita silencios de los extremos y acorta los de adentro
 t = .22; F = {}; piezas = []
 for n, tx, g, mx, st in G:
     a, W = limpia(lee(n, st), json.load(open(VZ / f's01-mar-{n}.json')), mx); pal = tx.split(); assert len(pal) == len(W), (n, len(pal), len(W)); d = len(a) / SR
-    F[n[:2]] = dict(t=t, f=t + d, tx=tx, w=[[p, t + w['t'], t + w['f']] for p, w in zip(pal, W)]); piezas.append((t, a / np.sqrt((a[np.abs(a) > .02] ** 2).mean()) * .12)); t += d + g
+    F[n[:2]] = dict(t=t, f=t + d, tx=tx, w=[[p, t + w['t'], t + w['f']] for p, w in zip(pal, W)]); piezas.append((t, a / np.sqrt((a[np.abs(a) > .02] ** 2).mean()) * .12)); t += d + g; t = 3.07000 if n == '01c' else t
 w = lambda n, i: F[n]['w'][i][1]
 E = dict(c1=F['02']['t'] - .16, m2=F['03']['t'] - .26, f=F['04']['t'] - .06, c2=F['05']['t'] - .18, c3=F['07']['t'] - .22, c4=F['09']['t'] - .22, w=F['11']['t'] - .62, cam=F['12']['f'] + .16, carta=F['13']['t'] - .16, alba=F['14']['f'] + .55)
 E['c'] = E['alba'] + 1.30; E['fin'] = E['c'] + 3.75; E['para'] = F['12']['t'] - .55; E['bebe'] = E['cam'] + .80; E['imp'] = E['c'] + .22; N = int(E['fin'] * SR); L = np.zeros((N, 2), np.float32)

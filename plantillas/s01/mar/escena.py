@@ -1,5 +1,5 @@
 """La esquina de la oficina la noche de Reyes. Blender (bpy). 1 unidad = 10 cm.
-python escena.py <salida> <toma M|W|F|C> <estado a|d> <pase S|A|T|P|G> [muestras] [escala%] [oculta,...] [dir N|D]
+python escena.py <salida> <toma M|K|W|F|C> <estado a|d> <pase S|A|T|P|G> [muestras] [escala%] [oculta,...] [dir N|D]
 estado a = noche del 5 (carta, agua llena, pasto entero) · d = amanecer del 6 (ticket, agua a medias, pasto mordido)
 pases: S sol/luna directo SIN ventana (la ventana y las sombras de los Reyes las pinta reel.py) · A cielo · T celular · P posicion · G quien es quien"""
 import bpy, sys, math, random, os, numpy as np
@@ -77,7 +77,17 @@ Vb, Fb, zo, sup = bota.malla(.0135 if toma != 'W' else .024)
 me = bpy.data.meshes.new('bota'); me.from_pydata(Vb.tolist(), [], Fb.tolist()); o = bpy.data.objects.new('bota', me); COL.objects.link(o)
 miel = (.52, .27, .085)
 for m in (mat('piel', miel, .62, grano=26, gf=.22, var=.24, dist=.02, esc2=2.6), mat('piel2', (.45, .22, .065), .55, grano=26, gf=.22, var=.25, dist=.02, esc2=3), mat('cuello', (.17, .10, .06), .8, grano=40, gf=.3, var=.15), mat('suela', (.055, .05, .045), .75, grano=60, gf=.2, var=.2), mat('vira', (.62, .46, .26), .7, grano=40, gf=.2, var=.15), mat('forro', (.10, .07, .05), .95)): me.materials.append(m)
-me.polygons.foreach_set('material_index', np.median(zo[Fb], 1).astype(np.int32)); me.polygons.foreach_set('use_smooth', np.ones(len(Fb), bool)); pon(o, None, 'bota', bt)
+for n, v in bota.CAMPOS.items(): me.attributes.new(n, 'FLOAT', 'POINT').data.foreach_set('value', v.astype(np.float32))
+uno = mat('bota', miel, .62, grano=26, gf=.22, var=.24, dist=.02, esc2=2.6); t = uno.node_tree; b = t.nodes['Principled BSDF']; col = b.inputs['Base Color'].links[0].from_socket
+def capa(col, fac, c):
+    mx = t.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; t.links.new(fac, mx.inputs[0]); t.links.new(col, mx.inputs[6]); 
+    if len(c) == 3: mx.inputs[7].default_value = (*c, 1)
+    return mx.outputs[2]
+def paso(s, a, e): r_ = t.nodes.new('ShaderNodeMapRange'); r_.inputs[1].default_value = a - e; r_.inputs[2].default_value = a + e; t.links.new(s, r_.inputs[0]); return r_.outputs[0]
+def campo(n): a = t.nodes.new('ShaderNodeAttribute'); a.attribute_name = n; return paso(a.outputs['Fac'], 0, .12)
+co_ = t.nodes.new('ShaderNodeTexCoord'); se = t.nodes.new('ShaderNodeSeparateXYZ'); t.links.new(co_.outputs['Object'], se.inputs[0]); ab = t.nodes.new('ShaderNodeMath'); ab.operation = 'SUBTRACT'; ab.inputs[1].default_value = .242; t.links.new(se.outputs[2], ab.inputs[0]); a2 = t.nodes.new('ShaderNodeMath'); a2.operation = 'ABSOLUTE'; t.links.new(ab.outputs[0], a2.inputs[0]); ne = t.nodes.new('ShaderNodeMath'); ne.operation = 'SUBTRACT'; ne.inputs[0].default_value = 0; t.links.new(a2.outputs[0], ne.inputs[1])
+col = capa(col, campo('piel2'), (.45, .22, .065)); col = capa(col, campo('cuello'), (.17, .10, .06)); su = campo('suela'); col = capa(col, su, (.055, .05, .045)); mu = t.nodes.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; t.links.new(su, mu.inputs[0]); t.links.new(paso(ne.outputs[0], -.022, .003), mu.inputs[1]); col = capa(col, mu.outputs[0], (.62, .46, .26)); t.links.new(col, b.inputs['Base Color'])
+me.materials.append(uno); me.polygons.foreach_set('material_index', np.where(np.median(zo[Fb], 1) == 5, 5, 6).astype(np.int32)); me.polygons.foreach_set('use_smooth', np.ones(len(Fb), bool)); pon(o, None, 'bota', bt)
 x = o.modifiers.new('s', 'SMOOTH'); x.factor = .5; x.iterations = 3
 hilo = mat('hilo', (.80, .66, .42), .8); lat = mat('ojillo', (.75, .55, .25), .3, 1); agu = mat('agujeta', (.50, .06, .035), .85, grano=120, gf=.5)
 def puntadas(P, paso=.075, r=.0085):
@@ -111,15 +121,13 @@ else: cv = vacio((boca.x, boca.y, Z0 + 1.62), (math.radians(-7), math.radians(-3
 vz = vacio((-1.62, -1.75, Z0)); vid = mat('vidrio', (.93, .97, .97), .02, trans=.05); torno([(0, .0), (.33, .0), (.36, .03), (.42, 1.25), (.395, 1.25), (.335, .10), (0, .09)], vid, vz, idn='vaso')
 na = 1.02 if est == 'a' else .50; torno([(0, .092), (.334, .102), (.336 + .06 * (na - .1) / 1.15, na), (0, na)], mat('agua', (.62, .86, .90), .0, trans=.16), vz, idn='vaso')
 # --- pasto en un plato
-pl = vacio((1.66, -3.05, Z0)); torno([(0, .05), (.42, .05), (.62, .14), (.64, .13), (.45, .0), (0, .0)], mat('plato', (.72, .30, .12), .3, var=.05), pl, idn='plato')
+PX, PY = 1.70, -1.22; pl = vacio((PX, PY, Z0)); torno([(0, .30), (.47, .30), (.53, .42), (.56, .42), (.50, .20), (.36, .03), (.34, .0), (0, .0)], mat('plato', (.72, .30, .12), .3, var=.05), pl, idn='plato')
 ver = [mat('p%d' % i, c, .55) for i, c in enumerate([(.16, .36, .06), (.24, .45, .08), (.33, .48, .12), (.12, .28, .06)])]
 for i in range(330):
-    a = rng.uniform(0, 6.28); r = .36 * math.sqrt(rng.uniform()); x, y = r * math.cos(a), r * math.sin(a); L = rng.uniform(.55, 1.0); b = rng.uniform(0, 6.28); k = rng.uniform(.05, .38); w = rng.uniform(.010, .017)
-    if est == 'd': m = .30 + .55 * max(0, min(1, (-x - .02) / .22)); L = min(L, m * rng.uniform(.82, 1.12)); 
-    p = [(x + (x * .35 + k * math.cos(b)) * u ** 2 * L, y + (y * .35 + k * math.sin(b)) * u ** 2 * L, .05 + L * (u - .16 * k * u ** 3)) for u in np.linspace(0, 1, 9)]
+    a = rng.uniform(0, 6.28); r = .36 * math.sqrt(rng.uniform()); x, y = r * math.cos(a), r * math.sin(a); L = rng.uniform(.62, 1.05); b = rng.uniform(0, 6.28); k = rng.uniform(.04, .26); w = rng.uniform(.010, .017)
+    if est == 'd': m = .26 + .52 * max(0, min(1, (x - .04) / .20)); L = min(L, m * rng.uniform(.86, 1.10)); k *= .5; 
+    p = [(x + (x * .35 + k * math.cos(b)) * u ** 2 * L, y + (y * .35 + k * math.sin(b)) * u ** 2 * L, .30 + L * (u - .16 * k * u ** 3)) for u in np.linspace(0, 1, 9)]
     curva(p, w, ver[i % 4], pl, 'pasto', rad=[1, 1, 1, .95, .9, .8, .65, .42, .1] if (est == 'a' or L > .8) else [1, 1, 1, 1, .95, .9, .85, .8, .75])
-if est == 'd':
-    for i in range(9): a = rng.uniform(0, 6.28); q = vacio((1.78 + .95 * math.cos(a) * rng.uniform(.8, 1.2), -2.95 + .55 * math.sin(a), Z0 + .02), (0, 0, rng.uniform(0, 6))); curva([(0, 0, 0), (.09, .02, .02), (.2, 0, 0)], .013, ver[i % 4], q, 'pasto')
 # --- celular boca arriba y crayones
 ce = vacio((-1.02, -3.72, Z0), (0, 0, math.radians(13))); neg = mat('cel', (.02, .025, .03), .12)
 caja((.80, 1.62, .085), (0, 0, .045), mat('funda', (.62, .13, .09), .5), .04, par=ce, seg=6, idn='cel'); caja((.755, 1.575, .02), (0, 0, .084), neg, .009, par=ce, idn='cel')
@@ -128,7 +136,7 @@ for c, x, y, g in (((.62, .05, .04), .62, -3.95, .5), ((.30, .08, .42), .98, -4.
     m = mat('cera', c, .5, grano=30, gf=.1); q = vacio((x, y, Z0 + .052), (0, math.pi / 2, g)); cil(.052, .66, (0, 0, 0), m, par=q, bev=.004, idn='crayon'); cil(.05, .12, (0, 0, .385), m, par=q, bev=.004, r2=.018, idn='crayon'); cil(.0535, .46, (0, 0, -.03), mat('funda', [x * .75 + .10 for x in c], .8), par=q, bev=0, idn='crayon')
 # --- camaras
 cd = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cd); COL.objects.link(co); S.camera = co; cd.sensor_fit = 'VERTICAL'; cd.sensor_height = 24; cd.clip_end = 400
-pos, mira, vf, foco, fst = {'M': ((.2, -14.2, Z0 + 4.3), (.17, -1.9, Z0 + 2.5), 36.5, (.1, -2.4, Z0 + 2), 9), 'W': ((1.6, -33, 14.2), (1.15, 0, 13.7), 43, (0, -1, 12), 99),
+pos, mira, vf, foco, fst = {'M': ((.2, -14.2, Z0 + 4.3), (.17, -1.9, Z0 + 2.5), 36.5, (.1, -2.4, Z0 + 2), 9), 'K': ((-1.42, -14.2, Z0 + 4.3), (-1.45, -1.9, Z0 + 2.5), 36.5, (-1.2, -2.4, Z0 + 2), 9), 'W': ((1.6, -33, 14.2), (1.15, 0, 13.7), 43, (0, -1, 12), 99),
   'F': ((-.72, -6.0, Z0 + 4.2), (-.80, -3.42, Z0 + .22), 40, (-1.0, -3.6, Z0 + .1), 3.2), 'C': ((.02, -8.4, Z0 + 4.05), (-.12, -1.8, Z0 + 2.66), 24.5, (boca.x, boca.y, Z0 + 2.7), 3.2)}[toma]
 co.location = pos; co.rotation_euler = (V(mira) - V(pos)).to_track_quat('-Z', 'Y').to_euler(); cd.lens = 12 / math.tan(math.radians(vf) / 2)
 cd.dof.use_dof = pase not in 'PG'; cd.dof.focus_distance = (V(foco) - V(pos)).length; cd.dof.aperture_fstop = fst / 10
@@ -172,7 +180,7 @@ im = S.render.image_settings; im.file_format = 'OPEN_EXR'; im.color_depth = '32'
 nom = f'{toma}_{est}_{pase}{suf}' + ''.join('_' + n.replace('*', 'x') for n in oculta); S.render.filepath = f'{sal}/{nom}.exr'; bpy.context.view_layer.update()
 import json; from bpy_extras.object_utils import world_to_camera_view as w2c
 def px(p): c = w2c(S, co, V(p)); return [round(c.x * 1080, 2), round((1 - c.y) * 1920, 2)]
-json.dump({'pantalla': [px(pan.matrix_world @ V((x, y, 0))) for x, y in ((-.5, .5), (.5, .5), (.5, -.5), (-.5, -.5))], 'boca': px((boca.x, boca.y, Z0 + 2.4)), 'arriba': px((boca.x, boca.y, Z0 + 3.4)), 'ventana': [px((XI + .06, WY + a * WW / 2, WZ + b * WH / 2)) for a, b in ((-1, 1), (1, 1), (1, -1), (-1, -1))]}, open(f'{sal}/{toma}.json', 'w'))
+json.dump({'logo': [px(cv.matrix_world @ V((x, -.09 * (1 - (2 * x / .98) ** 2) + .0165, 1.95 * (1 - 247 / 1950)))) for x in (-.2, 0, .2)], 'pantalla': [px(pan.matrix_world @ V((x, y, 0))) for x, y in ((-.5, .5), (.5, .5), (.5, -.5), (-.5, -.5))], 'boca': px((boca.x, boca.y, Z0 + 2.4)), 'arriba': px((boca.x, boca.y, Z0 + 3.4)), 'ventana': [px((XI + .06, WY + a * WW / 2, WZ + b * WH / 2)) for a, b in ((-1, 1), (1, 1), (1, -1), (-1, -1))]}, open(f'{sal}/{toma}.json', 'w'))
 bpy.ops.render.render(write_still=True)
 q = bpy.data.images.load(S.render.filepath, check_existing=False); q.colorspace_settings.name = 'Non-Color'; w, h = q.size; a = np.empty(w * h * 4, np.float32); q.pixels.foreach_get(a); a = a.reshape(h, w, 4)[::-1, :, :3]
 np.save(f'{sal}/{nom}.npy', a.astype(np.float32 if pase == 'P' else np.float16)); os.remove(S.render.filepath); print('LISTO', nom)

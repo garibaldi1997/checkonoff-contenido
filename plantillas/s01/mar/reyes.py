@@ -62,7 +62,7 @@ class Rey:
         R_ = np.array(R_); pol(m, *f(gx + R_[:, 0], gy + .01 + R_[:, 1]))
 def camello(m, x, z, baja, masca=0., t=0.):
     """perfil de cabeza y cuello que entra por la izquierda viendo a la derecha; baja 0..1 agacha la cabeza"""
-    a = np.radians(10 - 80 * baja); Rm = np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]]); c = np.array([x, z]); T = lambda P: P @ Rm.T + c
+    a = np.radians(10 - 52 * baja); Rm = np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]]); c = np.array([x, z]); T = lambda P: P @ Rm.T + c
     cab = np.array([[-.95, .05], [-.92, .52], [-.55, .74], [-.12, .72], [.12, .60], [.55, .50], [1.10, .47], [1.55, .50], [1.88, .40], [2.04, .16], [2.02, -.10], [1.88, -.22], [1.72, -.16], [1.80, -.34 - masca], [1.72, -.52 - masca], [1.45, -.50 - masca], [1.05, -.36 - masca * .5], [.60, -.36], [.10, -.52], [-.40, -.70], [-.85, -.55]])
     ore = np.array([[-.70, .60], [-.98, .80], [-1.05, 1.06], [-.86, 1.10], [-.62, .90], [-.50, .72]]); cop = np.array([[-.75, .55], [-.62, .92], [-.42, .84], [-.28, 1.00], [-.10, .82], [.05, .84], [.02, .60]])
     for P in (cab, ore, cop): Q = cat(T(P), 8); pol(m, Q[:, 0], Q[:, 1])
@@ -80,13 +80,13 @@ def sombra(t, ev):
     for i, r in enumerate(_R):
         d = ev['para'] + i * .22 - t; q = (v * d * d / (2 * fr) if d < fr else v * (d - fr / 2)) if d > 0 else 0; x = fin[i] - q; w = float(suave(-d, -.35, .45)); ve = float(np.clip(d / fr, 0, 1))
         fa = 6.0 - q / v * .80 + (.05 * np.sin(-d * 1.9) * w)  # los pasos van con lo que avanza
-        if x > -13: r.dibuja(m, fa, x, w, ve)
+        if x > -13: r.dibuja(m, fa, x, w * ev.get('inclina', 1), ve)
     return np.clip(m, 0, 1)
 def sombra_camello(t, ev, cx, cz, s=.8):
     """entra por la izquierda, baja al vaso (cx, cz = punta del hocico al beber) y levanta la cabeza"""
     m = np.zeros((GH, GW), np.float32); k = t - ev['bebe']; e = float(suave(k, -.95, -.30)); b = float(suave(k, -.22, .36) * (1 - suave(k, 1.6, 2.2))); tr = np.sin(k * 24) * (.3 < k < 1.3)
-    camello(m, 0, 13, b, .06 + .05 * tr, k); a = np.radians(10 - 80 * b); R = np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]]); h = R @ np.array([1.95, -.25]) + [0, 13]  # hocico
-    X = cx - 3.2 * (1 - e) + 2.0 * (1 - b) * e; Z = cz + 3.0 * (1 - b); o, d = px(*h), px(X, Z); return np.clip(cv2.warpAffine(m, np.float32([[s, 0, d[0] - s * o[0]], [0, s, d[1] - s * o[1]]]), (GW, GH)), 0, 1)
+    camello(m, 0, 13, b, .06 + .05 * tr, k); a = np.radians(10 - 52 * b); R = np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]]); h = R @ np.array([1.95, -.25]) + [0, 13]  # hocico
+    X = cx - 3.2 * (1 - e) + 1.1 * (1 - b) * e; Z = cz + 2.7 * (1 - b); o, d = px(*h), px(X, Z); return np.clip(cv2.warpAffine(m, np.float32([[s, 0, d[0] - s * o[0]], [0, s, d[1] - s * o[1]]]), (GW, GH)), 0, 1)
 if __name__ == '__main__':
     ev = dict(para=2.9, bebe=1.); O = [sombra(float(x), ev)[4 * E:19 * E, 3 * E:20 * E] for x in sys.argv[2:]] + [sombra_camello(x, ev, -1.55, 8.75)[4 * E:19 * E, 4 * E:15 * E] for x in (.5, .9, 1.6)]
     cv2.imwrite(sys.argv[1], (255 - np.hstack(O) * 255).astype('uint8'))
