@@ -22,7 +22,7 @@ def elenco(E):
     el = Persona(1, .62, .1, .62, .10, 'camisa', 'corto', (), sem=2); ella = Persona(0, .45, 0, .22, .16, 'camisa', 'chongo', (), sem=8)
     j, h, hij, ab = E['corteJ'], E['f_d6'], E['f_d7'], E['f_d5']
     # el: llega, manos a la cintura; "¿que todos la misma semana?" abre las manos; hace como que habla por telefono; "hijole": manos a la cabeza
-    cR = capa('R', [(0, BAJO), (E['f_d1'] + 1.25, JARRA), (ab + .55, ABRE), (E['f_e7'] + .3, JARRA), (h + .30, TEL), (E['f_e8'] + .75, BAJO), (hij - .25, CABEZA)]); cL = capa('L', [(0, BAJO), (E['f_d1'] + 1.35, JARRA), (ab + .62, ABRE), (E['f_e7'] + .4, JARRA), (hij - .18, CABEZA)])
+    cR = capa('R', [(0, BAJO), (E['f_d1'] + 1.25, JARRA), (ab + .55, ABRE), (E['f_e7'] + .3, JARRA), (h + .30, TEL), (E['f_e8'] + .75, BAJO), (hij - .25, CABEZA), (E['f_e9'] + .85, BAJO)]); cL = capa('L', [(0, BAJO), (E['f_d1'] + 1.35, JARRA), (ab + .62, ABRE), (E['f_e7'] + .4, JARRA), (hij - .18, CABEZA), (E['f_e9'] + .95, BAJO)])
     cab = mirada(lambda t: -8 * s01(t, h, h + .4) + 8 * s01(t, hij - .3, hij), lambda t: 16 * s01(t, hij, hij + .5))
     el.anima('77_02', 0, 0, -78, vel=.8, fase=10, capas=[cR, cL, cab])
     eR = capa('R', [(0, BAJO), (E['f_e7'] + .15, ((.40, -.88, .28), (.10, .45, .88))), (E['f_e7'] + 1.7, ABRE), (E['f_e7'] + 2.9, BAJO), (E['f_e8'] - .05, ((.30, -.92, .30), (-.05, .80, .62))), (E['f_e8'] + 1.6, BAJO)])

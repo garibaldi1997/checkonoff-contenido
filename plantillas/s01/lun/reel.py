@@ -52,7 +52,7 @@ TX = [('Buenos días, jefe.', 'e', p_('e1', 0), p_('e1', 3), 1322), ('Hoy somos 
       ('¿Tres? ¿Y los otros cinco?', 'd', p_('d1', 0), p_('d2', 0) + 0, L2), ('Pues… de vacaciones.', 'e', p_('e2', 0), p_('d2', 2), L1), ('¿Los cinco?', 'd', p_('d2', 0), p_('d2', 2), L2), ('¿Quién les dio permiso?', 'd', p_('d2', 2), E['corteMesa'], L2),
       ('¿Cómo que yo?', 'd', p_('d3', 0), p_('d3', 3), L2 + 90), ('¿A qué hora?', 'd', p_('d3', 3), E['corteP'], L2 + 90),
       ('Bueno, a dos, en la posada.', 'e', p_('e4', 0), E['corteT'], L1), ('A otra, por WhatsApp,', 'e', p_('e5', 0), p_('e5', 4), L1), ('a las once de la noche.', 'e', p_('e5', 4), E['corteQ'], L1), ('Ah, caray.', 'd', p_('d4', 0), E['corteQ'], L2),
-      ('Y a los otros dos, en el pasillo.', 'e', p_('e6', 0), E['corteJ'], L1),
+      ('Y a los otros dos, en el pasillo.', 'e', p_('e6', 0), E['corteJ'], 1326),
       ('Pero no les dije que todos', 'd', p_('d5', 0), p_('d5', 6), L2), ('la misma semana.', 'd', p_('d5', 6), p_('e7', 7), L2), ('Es que cada quien pidió la suya.', 'e', p_('e7', 0), p_('e7', 7), L1), ('Nadie sabía de los demás.', 'e', p_('e7', 7), E['f_d6'] - .2, L1),
       ('Oiga, ¿y si les hablamos?', 'd', p_('d6', 0), p_('e8', 3), L2), ('No.', 'e', p_('e8', 0), p_('e8', 1), L1), ('Esas vacaciones ya son de ellos.', 'e', p_('e8', 1), E['f_d7'] - .1, L1),
       ('Híjole… ¿y las roscas de Reyes?', 'd', p_('d7', 0), p_('d7', 6), L2), ('¿Quién las va a amasar?', 'd', p_('d7', 6), E['corteM'] - .55, L2),
@@ -82,16 +82,27 @@ def cuadro(t):
     elif t < E['corteM']: I = encuadra(placa('C'), 1.0 + .13 * s01(t, E['corteC'] - .5, E['corteM'] + .3), 540, 1010, 540, 990)
     else:
         B = placa('AJ'); tt = E['toma'] - .62
+        if t < tt: B = sombrea(*par('AJ', 'AJs'), t, [(0, 705 + 640 * lin(t, tt - .95, tt) ** 1.4, 6 * abs(np.sin(np.pi * 2.1 * t)) * (t > tt - .95))])  # el se queda pensando y va por el mandil
         if t >= E['etiqueta']: B = pega(placa('AZ'), 'A', 'etiqueta', t, E['etiqueta'])
         elif t >= tt: B = pega(B, 'A', 'toma', t, tt)
-        I = encuadra(B, 1.14, 525, GY, 540, 1010 - 90 * s01(t, E['etiqueta'] - .1, E['etiqueta'] + .9))
+        I = encuadra(B, 1.07 + .07 * s01(t, E['corteM'] - .6, tt + .2), 525, GY, 540, 1010 - 90 * s01(t, E['etiqueta'] - .1, E['etiqueta'] + .9))
     I = np.clip(I, 0, 1)
     motas(I, t, .5 if t < C1 else 1.)
     I[...] = np.clip((I - .5) * 1.05 + .505, 0, 1)
     if E['f_e3'] - .03 <= t < E['corteP']: pon_tarjeta(I, 'Usted.', 'e', t, E['f_e3'] - .03, 300, 104, 'Rubik-Bold')
     for tx, q, a, b, y in TX:
         if a <= t < b: pon_tarjeta(I, tx, q, t, a, y)
-    r = np.random.default_rng(int(round(t * FPS)) + 77); I += r.normal(0, .008, (H // 2, W // 2, 1)).repeat(2, 0).repeat(2, 1); return (np.clip(I, 0, 1) * 255 + .5).astype(np.uint8)
+    r = np.random.default_rng(int(round(t * FPS)) + 77); I += r.normal(0, .008, (H // 2, W // 2, 1)).repeat(2, 0).repeat(2, 1)
+    if t >= E['etiqueta'] + .75: pon_logo(I, t - E['etiqueta'] - .75)
+    return (np.clip(I, 0, 1) * 255 + .5).astype(np.uint8)
+@functools.lru_cache(None)
+def logo():
+    """logo oficial completo (marca/logo-checkonoff.png), 290 px de ancho, sobre una placa blanca"""
+    L = Image.open(AQ.parents[2] / 'marca/logo-checkonoff.png').convert('RGBA'); an = 290; L = L.resize((an, round(an * L.height / L.width)), Image.LANCZOS); a, h = an + 36, L.height + 32
+    I = Image.new('RGBA', (a, h)); ImageDraw.Draw(I).rounded_rectangle((0, 0, a - 1, h - 1), 20, fill=(255, 253, 247, 255)); I.alpha_composite(L, (18, 16)); d = ImageDraw.Draw(I); [d.ellipse((x - 5, y - 5, x + 5, y + 5), fill=(150, 152, 148, 255), outline=(96, 98, 96, 255)) for x in (16, a - 17) for y in (16, h - 17)]; A = np.asarray(I).astype(np.float32) / 255; return A[..., 2::-1], A[..., 3]
+def pon_logo(I, u):
+    C, A = logo(); h, a = A.shape; x, y = 706 - a // 2, 532; k = min(u / .2, 1); S = np.zeros((h + 80, a + 80), np.float32); S[48:48 + h, 46:46 + a] = A; S = cv2.GaussianBlur(S, (0, 0), 9)[..., None] * .5 * k; q = I[y - 40:y + h + 40, x - 40:x + a + 40]; q *= 1 - S
+    q = I[y:y + h, x:x + a]; m = A[..., None] * k; q[...] = q * (1 - m) + C * m
 def tanda(a):
     i0, i1, p = a; ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1080x1920', '-r', '30', '-i', '-', '-c:v', 'libx264', '-threads', '1', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-bf', '0', str(p)], stdin=subprocess.PIPE)
     for i in range(i0, i1): ff.stdin.write(cuadro(i / FPS).tobytes())

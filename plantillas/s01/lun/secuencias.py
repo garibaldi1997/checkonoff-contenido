@@ -23,7 +23,7 @@ if not q: pinta(TOMA + K.get('suf', '')); raise SystemExit
 for n in range(d0, d1):
     t = n / FPS
     if q in ('p0', 'p1', 'p2', 'p3', 'p4'):  # un permiso cae en su bolsa; t0 = 0.40 s
-        i = int(q[1]); mete(i, cae(OBJ[i], t, .40)); c, b = PUESTOS[i]; mece(c, b, golpe_(t, .40, (.030, -.028, .022, .022, -.020)[i], 1.25, .18 if i == 2 else .36)); 
+        i = int(q[1]); mete(i, cae(OBJ[i], t, .40)); c, b = PUESTOS[i]; mece(c, b, golpe_(t, .40, (.030, -.028, .022, .022, -.020)[i], 1.25, (.36, .36, .18, .2, .2)[i])); 
         if i > 2: OBJ[i].rotation_euler[1] = (.10, -.13)[i - 3] + .5 * max(0, .40 - t) * math.sin(t * 16) * 2
     if q == 'rueda':  # el rodillo se va solo un poco y se detiene
         u = min(max(t / 1.05, 0), 1); s = .115 * (1 - (1 - u) ** 2.2); rod.location = (RX0 + .02 * u, RY0 - .055 + s, Z + .031); rod.rotation_euler = (0, 0, .05 * u); giro.rotation_euler = (0, 0, -s / .031)

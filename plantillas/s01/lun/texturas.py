@@ -25,6 +25,6 @@ d.rounded_rectangle((170, 704, 684, 846), 46, fill=(255, 206, 96)); d.text((427,
 # etiqueta de carton
 w, h = 1500, 869; I = np.ones((h, w, 3), np.float32) * np.array((.985, .955, .87)); I *= (1 + .012 * ruido(h, w, 50, 1) + .012 * ruido(h, w, 2, 2))[..., None]; I = Image.fromarray((np.clip(I, 0, 1) * 255).astype(np.uint8)); d = ImageDraw.Draw(I); osc = (6, 62, 66)
 d.rounded_rectangle((30, 30, w - 30, h - 30), 40, outline=(20, 110, 112), width=7)
-d.text((w / 2, 215), '¿Quién más salió', font=fu('Shrikhand', 134), fill=osc, anchor='mm'); d.text((w / 2, 395), 'esa semana?', font=fu('Shrikhand', 134), fill=osc, anchor='mm')
-d.line((200, 520, w - 200, 520), fill=(20, 110, 112), width=5)
-d.text((w / 2, 592), 'CheckONOFF', font=fu('Rubik-Bold', 100), fill=(196, 84, 20), anchor='mm'); d.text((w / 2, 690), 'las vacaciones de todos', font=fu('Rubik-Medium', 92), fill=osc, anchor='mm'); d.text((w / 2, 785), 'en un calendario', font=fu('Rubik-Medium', 92), fill=osc, anchor='mm'); print(d.textlength('¿Quién más salió', font=fu('Shrikhand', 134)), d.textlength('las vacaciones de todos', font=fu('Rubik-Medium', 92))); I.save(S / 'etiqueta.png')
+d.text((w / 2, 235), '¿Quién más salió', font=fu('Shrikhand', 136), fill=osc, anchor='mm'); d.text((w / 2, 410), 'esa semana?', font=fu('Shrikhand', 136), fill=osc, anchor='mm')
+d.line((200, 530, w - 200, 530), fill=(20, 110, 112), width=5)
+d.text((w / 2, 628), 'las vacaciones de todos', font=fu('Rubik-Medium', 108), fill=osc, anchor='mm'); d.text((w / 2, 752), 'en un calendario', font=fu('Rubik-Medium', 108), fill=osc, anchor='mm'); I.save(S / 'etiqueta.png')

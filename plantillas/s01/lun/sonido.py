@@ -6,7 +6,7 @@ R = pathlib.Path(__file__).resolve().parents[3]; SR = 48000; rng = np.random.def
 # (id, archivo, espera desde que acabo lo anterior [negativa = se enciman], ganancia, velocidad, pausa interna maxima)
 G = [('e1', '01b', .30, 1, 1.03, .17), ('d1', '02a', .10, 1, 1.05, .16), ('e2', '03b', .30, .9, 1, .20), ('d2', '04a', -.10, 1.08, 1.04, .13),
      ('e3', '05a', .46, .92, .95, .2), ('d3', '06d', .84, .98, 1.02, .24), ('e4', '07b', .10, .95, 1.06, .10), ('e5', '08b', .30, 1, 1.03, .13),
-     ('d4', '17a', -.02, .62, 1, .12), ('e6', '09a', -.16, 1, 1.04, .10), ('d5', '10a', .34, 1.05, 1.03, .1), ('e7', '11b', -.05, 1, 1.05, .20),
+     ('d4', '17a', -.02, .62, 1, .12), ('e6', '09a', -.10, 1, 1.0, .10), ('d5', '10a', .34, 1.05, 1.03, .1), ('e7', '11b', -.05, 1, 1.05, .20),
      ('d6', '12b', .50, .88, 1, .16), ('e8', '13c', .03, 1, 1.02, .22), ('d7', '14f', .50, .92, 1.02, .26), ('e9', '15d', 1.25, .95, .98, .34)]
 def f(x, a, b=None, o=2): return sosfilt(butter(o, a if b is None else [a, b], 'high' if b is None else 'band', fs=SR, output='sos'), x)
 def lp(x, a, o=2): return sosfilt(butter(o, a, 'low', fs=SR, output='sos'), x)
@@ -41,8 +41,8 @@ for k, ar, esp, g, vel, mx in G:
     fr.append(dict(id=k, q=q, t=round(t0, 3), d=round(len(a) / SR, 3), s=a, g=g, w=[dict(w=w['w'], t=round(t0 + T(w['t'] + .06), 3)) for w in W]))
 F = {x['id']: x for x in fr}; fin = lambda k: F[k]['t'] + F[k]['d']; pal = lambda k, i: F[k]['w'][i]['t']
 E = dict(corteMesa=F['e3']['t'] - .16, rueda=fin('e3') + .10, corteP=F['e4']['t'] - .12, jarro1=pal('e4', 2) + .05, jarro2=pal('e4', 5) + .02, corteT=F['e5']['t'] - .14, tel=pal('e5', 1) + .25, corteQ=F['e6']['t'] - .10, papel1=pal('e6', 3) + .10, papel2=pal('e6', 6) + .10,
-         corteJ=F['d5']['t'] - .16, corteC=pal('d7', 1) - .10, corteM=F['e9']['t'] - .30, talla=pal('e9', 4), toma=fin('e9') + .40)
-E['sale'] = E['toma'] + .14; E['etiqueta'] = E['sale'] + 1.12; E['dur'] = round(E['etiqueta'] + 3.3, 2); D = E['dur']; N = int(D * SR); tt = np.arange(N) / SR
+         corteJ=F['d5']['t'] - .16, corteC=pal('d7', 1) - .10, corteM=F['e9']['t'] - .30, talla=pal('e9', 4), toma=fin('e9') + .52)
+E['sale'] = E['toma'] + .14; E['etiqueta'] = E['sale'] + 1.12; E['dur'] = round(E['etiqueta'] + 3.6, 2); D = E['dur']; N = int(D * SR); tt = np.arange(N) / SR
 # --- cuarto: rebotes cortos y brillantes de azulejo, distintos en cada oido
 def cuarto(s, pre, cola=.17):
     n = int(.55 * SR); r = np.random.default_rng(s); h = f(r.standard_normal(n), 250) * np.exp(-np.arange(n) / SR / cola * 2.2); h = lp(h, 6500); h[:int(pre * SR)] = 0; h /= np.sqrt((h ** 2).sum()) / .55
@@ -86,7 +86,8 @@ for t, p in ((E['papel1'], -.3), (E['papel2'], .25)): ef(t - .16, tela(.14, 1800
 ef(E['toma'] - .25, tela(.3), .035, .2); ef(E['toma'], tela(.35, 500, 4200), .10, .2); ef(E['sale'], metal(930, .09), .055, .15); ef(E['sale'] + .03, tela(.5, 400, 3800), .09, .35)
 for i in range(7): ef(E['sale'] + .30 + i * .335, metal(1210 + 40 * (i % 2), .028), .030 * .74 ** i, .15)
 ef(E['etiqueta'] + .23, metal(1050, .06), .05, .15); ef(E['etiqueta'] + .24, golpe(260, .018, 1.2), .06, .15); ef(E['etiqueta'] + .40, golpe(230, .014, 1.2), .022, .15)
-pasos(E['sale'] + .35, 3, .5, .5, .9, .022)
+ef(E['etiqueta'] + .78, golpe(310, .016, 1.1), .05, .2)
+pasos(E['toma'] - 1.45, 3, .30, .1, .6, .03); pasos(E['sale'] + .35, 3, .5, .5, .9, .022)
 # ambiente: refrigerador que sube en los silencios, calle lejana, pajaros de mañana
 hum = sum(np.sin(2 * np.pi * h * tt + i) * g for i, (h, g) in enumerate(((60, .5), (120, 1), (180, .35), (240, .3), (360, .12)))) * (1 + .12 * np.sin(2 * np.pi * .7 * tt)) * .0042 + lp(rng.standard_normal(N), 300) * .012
 sil = np.ones(N)
