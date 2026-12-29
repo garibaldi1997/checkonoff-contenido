@@ -7,3 +7,4 @@
 5. `reel.py <t> 76` arma el video; con segundos al final, solo una hoja de prueba.
 El cierre lleva el logo oficial (`tex/logo.png`, copia de `marca/logo-checkonoff.png`).
 Letras OFL: Bungee y Rubik. Los vasos se mueven solos, sin mano.
+Para corregir un pedazo: `TRAMOS=22.9-27.1` en `escena.py` y `reel.py` (este también pide `BASE=<reel ya hecho>`); lo demás sale del video base.

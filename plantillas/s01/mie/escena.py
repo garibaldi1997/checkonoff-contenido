@@ -166,6 +166,8 @@ if SUEL:
 # placas completas: reposos entre acciones. Los demas cuadros solo vuelven a dibujar la zona que cambia
 pl = fr / 'placas'; pl.mkdir(exist_ok=True); tp = [G.b0 + .5, G.k1 - .02, G.k1 + G.D1 + .02, G.k2 - .02, G.k2 + G.D2 + .02, G.k2 + G.D2 + .8, G.k3 - .02, G.k3 + G.D3 + .02] + [a + d + .03 for a, d, *_ in G.CAM] + [G.RA + .02, G.REVE + .75, G.CIERRE + .02, G.CIERRE + .9, G.VOLTEA + .9]
 PL = [(pl / f'{k:02d}.png', estado(round(t * 30) / 30)) for k, t in enumerate(tp)]
+TR = [tuple(map(float, x.split('-'))) for x in os.environ.get('TRAMOS', '').split(',') if x]  # TRAMOS=22.9-27.1,29.6-33 dibuja solo eso
+if TR: us = {mapa[i] for i, t in enumerate(T) if any(a <= t <= b for a, b in TR)}; pend = [p for p in pend if p[0] in us]; PL = [PL[k] for k in (-4, -1)]
 if True:
     R_.image_settings.file_format = 'PNG'
     for f, e in PL[PT::TOT]:

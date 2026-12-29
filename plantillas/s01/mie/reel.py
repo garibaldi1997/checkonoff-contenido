@@ -17,8 +17,13 @@ if __name__ == '__main__':
         def log_message(self, *a): pass
     s = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Q, directory=str(AQ))); threading.Thread(target=s.serve_forever, daemon=True).start()
     L = list(enumerate(pr or [i / FPS for i in range(int(round(G.DUR * FPS)))]))
+    TR = [tuple(map(float, x.split('-'))) for x in os.environ.get('TRAMOS', '').split(',') if x]  # el resto sale de BASE (reel ya hecho)
+    if TR and not pr: subprocess.run(['ffmpeg', '-v', 'error', '-i', os.environ['BASE'], '-vf', 'scale=in_color_matrix=bt709:in_range=tv:out_range=pc:flags=accurate_rnd+full_chroma_int,format=rgb24', '-start_number', '0', str(fr / 'f%05d.png')], check=True); L = [x for x in L if any(a <= x[1] <= b for a, b in TR)]
     with mp.get_context('spawn').Pool(N) as po: po.map(tanda, [(s.server_port, ini, str(fr), str(cu), mapa, L[k::N]) for k in range(N)])
     if pr:
         from PIL import Image
         c = 6; A, B = 324, 576; h = Image.new('RGB', (A * c, B * ((len(pr) + c - 1) // c))); [h.paste(Image.open(fr / f'f{i:05d}.jpg').resize((A, B), Image.LANCZOS), (i % c * A, i // c * B)) for i in range(len(pr))]; h.save(w / 'hoja.jpg', quality=90); sys.exit()
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', str(fr / 'f%05d.jpg'), '-i', str(w / 'mezcla.wav'), '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-crf', '19', '-maxrate', '12M', '-bufsize', '18M', '-preset', 'medium', '-threads', '2', '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-movflags', '+faststart', '-shortest', str(w / 'reel.mp4')], check=True); print('ok', len(L) / FPS)
+    if TR:
+        for q in fr.glob('*.jpg'): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(q), '-pix_fmt', 'rgb24', str(q.with_suffix('.png'))], check=True)
+    ext = 'png' if TR else 'jpg'; L = range(int(round(G.DUR * FPS)))
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', str(fr / f'f%05d.{ext}'), '-i', str(w / 'mezcla.wav'), '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-crf', '17', '-maxrate', '12M', '-bufsize', '18M', '-preset', 'medium', '-threads', '2', '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-movflags', '+faststart', '-shortest', str(w / 'reel.mp4')], check=True); print('ok', len(L) / FPS)

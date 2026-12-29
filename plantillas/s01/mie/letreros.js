@@ -27,13 +27,13 @@ window.render = async (t, src) => {
   pon(es, cam, 1.55, -2.47, 1, t, E.escribe, CA - .02, .85); if (t >= CA) es.style.display = 'none'; [...es.querySelectorAll('b')].forEach((d, i) => d.style.transform = `translateY(${-13 * Math.max(0, Math.sin((t - E.escribe) * 9 - i * .9))}px)`)
   if (t < E.reve) { pon(am, cam, .42, -2.47, -1, t, CA, E.vuela[0], .85); pon(pu, cam, -2.33, -2.5, -9, t, PU, E.vuela[0] + .06, .85); az.style.display = 'none' }
   else if (cam == 'mesa') {
-    const m = E.vuela[1], q = io((t - m) / .42); pon(az, cam, -.1, -1.6, .5, t, E.chat, 1e9, .74); pon(am, cam, -.95, -2.44, -.5, t, E.chat + .22, 1e9, .74)
-    pon(pu, cam, 1.45 + q * .98, -2.44 + q * .84, -9 + q * 14, t, E.chat + .44, 1e9, .72 * (1 + .55 * Math.sin(Math.PI * q) + .16 * Math.exp(-Math.max(0, t - m - .42) * 7) * (t > m + .42))); som(pu, Math.sin(Math.PI * q) * .8 + Math.max(0, 1 - eo((t - E.chat - .44) / .2)))
+    const m = E.vuela[1], q = io((t - m) / .42); pon(az, cam, -.33, -1.6, .5, t, E.chat, 1e9, .7); pon(am, cam, -.95, -2.44, -.5, t, E.chat + .22, 1e9, .74)
+    pon(pu, cam, 1.45 + q * .63, -2.44 + q * .84, -9 + q * 14 + (t > m + .42 ? 9 * Math.sin((t - m - .42) * 7.5) * Math.exp(-(t - m - .42) * .9) : 0), t, E.chat + .44, 1e9, .68 * (1 + .55 * Math.sin(Math.PI * q) + .16 * Math.exp(-Math.max(0, t - m - .42) * 7) * (t > m + .42))); som(pu, Math.sin(Math.PI * q) * .8 + Math.max(0, 1 - eo((t - E.chat - .44) / .2)))
     const on = t > m + .42; az.style.background = on ? '#FFF27A' : ''; am.style.opacity = on ? Math.max(.62, 1 - (t - m - .42) * 2) : am.style.opacity
   } else az.style.display = am.style.display = pu.style.display = 'none'
   // cierre: el cartel se va y en su lugar cae la tarjeta con el logo oficial, de frente y sin deformar
   if (cam == 'cerca' && t > E.marca - .1) { const q = io((t - E.marca + .1) / .26); car.style.transform = `translate(${q * 260}px,${-q * 760}px) rotate(${q * 9}deg) ` + car.style.transform }
-  { const u = eo((t - E.marca) / .2); ma.style.display = t < E.marca ? 'none' : ''; som(ma, 1 - u); ma.style.opacity = cl((t - E.marca) / .06 + .25); ma.style.transformOrigin = '50% 50%'; ma.style.transform = `translate(110px,314px) scale(${1 + .3 * (1 - u)}) rotate(${-4 * (1 - u)}deg)` }
+  { const u = eo((t - E.marca) / .2); ma.style.display = t < E.marca ? 'none' : ''; som(ma, 1 - u); ma.style.opacity = cl((t - E.marca) / .06 + .25); ma.style.transformOrigin = '50% 50%'; ma.style.transform = `translate(110px,311px) scale(${1 + .3 * (1 - u)}) rotate(${-4 * (1 - u)}deg)` }
   let z = 1, sx = 0; if (t > E.arena[0] && cam == 'mesa') z = 1 + .05 * cl((t - E.arena[0]) / (E.reve - E.arena[0])) * (1 - eo((t - E.reve) / .25)); if (cam == 'cerca') z = 1 + .03 * io((t - E.cierre) / (E.marca - E.cierre))
   const g = [...E.carta].filter(x => t >= x && t < x + .25)[0]; if (g) sx = 5 * Math.sin((t - g) * 60) * (1 - (t - g) / .25)
   document.getElementById('mundo').style.transform = `translateY(${sx}px) scale(${z})`
