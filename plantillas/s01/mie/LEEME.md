@@ -5,4 +5,5 @@
 3. `guion.py <t>` revisa con números que los vasos no se atraviesen y que el rojo termine en medio.
 4. `escena.py <t> 76 9 0/2` y `… 1/2` a la vez (Blender). Solo dibuja lo que cambia; si se corta, sigue donde iba. Con `20 6` sale una prueba en 6 minutos.
 5. `reel.py <t> 76` arma el video; con segundos al final, solo una hoja de prueba.
+El cierre lleva el logo oficial (`tex/logo.png`, copia de `marca/logo-checkonoff.png`).
 Letras OFL: Bungee y Rubik. Los vasos se mueven solos, sin mano.

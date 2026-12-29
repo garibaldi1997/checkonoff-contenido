@@ -24,7 +24,7 @@ def frase(ar, i0, i1, st, ab, rit):
 T, F = 0, {}
 for k, ar, i0, i1, esp, g, st, ab, rit in G:
     y, w = frase(ar, i0, i1, st, ab, rit); T += esp; F[k] = dict(t=T, d=len(y) / SR, y=y / np.sqrt((y ** 2).mean()) * .11 * g, w=[dict(w=x['w'], t=round(x['t'] + T, 3), d=round(x['d'], 3)) for x in w]); T += len(y) / SR
-DUR = round(np.ceil((T + 2.3) * 30) / 30, 3); N = int(DUR * SR); json.dump(dict(dur=DUR, frases={k: dict(t=round(v['t'], 3), f=round(v['t'] + v['d'], 3), w=v['w']) for k, v in F.items()}), open(out / 'tiempos.json', 'w'), ensure_ascii=False, indent=0)
+DUR = round(np.ceil((T + 2.9) * 30) / 30, 3); N = int(DUR * SR); json.dump(dict(dur=DUR, frases={k: dict(t=round(v['t'], 3), f=round(v['t'] + v['d'], 3), w=v['w']) for k, v in F.items()}), open(out / 'tiempos.json', 'w'), ensure_ascii=False, indent=0)
 sys.path.insert(0, str(A)); sys.argv = ['x', str(out)]
 import guion; E = guion.EV
 voz = np.zeros(N); fx = np.zeros((N, 2)); tt = np.arange(N) / SR
@@ -65,7 +65,7 @@ pon(E['arena'][0] - .32, peltre(.6, .6, .03), .035)
 for q in (0, .12, .24, .36): pon(E['reve'] + .1 + q, palma(), .15 - q * .1, 1 - q * 5)
 pon(E['reve'] + .02, guiro(.42, 16), .15, -1.2)
 pon(E['voltea'], roce(.3, 900, 5200), .06); n = int(.2 * SR); u = np.arange(n) / SR; pon(E['voltea'] + .5, f(rng.standard_normal(n), 300, 3500) * np.exp(-u / .012), .13)
-ma = E['voltea'] + .74; n = int(.3 * SR); u = np.arange(n) / SR; pon(ma, f(rng.standard_normal(n), 180, 2400) * np.exp(-u / .018) + np.sin(2 * np.pi * 150 * u) * np.exp(-u / .03) * .5, .17)
+ma = E['marca'] + .16; n = int(.3 * SR); u = np.arange(n) / SR; pon(ma, f(rng.standard_normal(n), 180, 2400) * np.exp(-u / .018) + np.sin(2 * np.pi * 150 * u) * np.exp(-u / .03) * .5, .17)
 for q, d, k in ((.62, .30, 11), (1.0, .11, 5), (1.2, .11, 5)): pon(ma + q, guiro(d, k), .21, -1.4)
 pon(ma + 1.42, palma(), .17, 1.2); pon(ma + 1.42, peltre(1.1, .7, .09), .06)
 # aire de puesto de mercado, muy abajo; se calla en la pausa para que solo quede la arena

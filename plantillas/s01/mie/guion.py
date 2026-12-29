@@ -53,7 +53,7 @@ TOMA = lambda t: 'cerca' if t >= CIERRE else 'mesa'
 hu = lambda c, t: X[ORDENES[sum(t >= z[0] + z[1] for z in CAM)].index(c)]
 ES = P('grupo', 2) + .12; CU = P('cubre', 0) - .16; PU = P('pulgar', 4) - .08; VA = CAM[0][0] - .38; CH = P('sabe', 0) - .10; MU = P('carne', 1) - .06
 EV = dict(baja=[(b + .22, c, hu(c, b), 1) for c, s, b in LEV if b < 1e6], sube=[(s, c, hu(c, s)) for c, s, b in LEV if s > 0], llave=[(a, d, x, y) for a, d, x, y, _ in LLAVE], cambios=[(a, d) for a, d, *_ in CAM],
-          carta=[ES + .16, CU + .16, PU + .16, CH + .18, CH + .40, CH + .62, MU + .42], vuela=[VA, MU], arena=(RA, RB), reve=REVE, voltea=VOLTEA, cierre=CIERRE)
+          carta=[ES + .16, CU + .16, PU + .16, CH + .18, CH + .40, CH + .62, MU + .42], vuela=[VA, MU], arena=(RA, RB), reve=REVE, voltea=VOLTEA, marca=FI('fin') + .12, cierre=CIERRE)
 if __name__ == '__main__':  # revision numerica: ningun vaso atraviesa a otro (boca, asa) y el rojo acaba en medio
     AS = [(q * math.cos(ASA + e), q * math.sin(ASA + e)) for q, e in ((1.29, 0), (1.27, .07), (1.27, -.07), (1.1, .08), (1.1, -.08))]
     peor = [9, 0, '']; asa = [9, 0, '']; fuera = (0, 0, '')
