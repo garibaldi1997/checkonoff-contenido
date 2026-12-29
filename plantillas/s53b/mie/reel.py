@@ -191,7 +191,7 @@ def cuadro(t):
     O = np.clip(l.sobre(O), 0, 1)
     if n == 'K':  # logo oficial, fijo, en el vidrio de en medio cuando ya paso quien corre
         a = s01(u, 1.38, 1.48); g_ = LOGO[..., 3:] * a; y, x = 742, 394; h, w = LOGO.shape[:2]; O[y:y + h, x:x + w] = O[y:y + h, x:x + w] * (1 - g_) + LOGO[..., :3] * a
-    return (O * 255 + .5).astype(np.uint8)
+    return (np.clip(O, 0, 1) * 255 + .5).astype(np.uint8)
 def pasos():
     monta(); L = []
     for n, vol in (('A', .55), ('B', 1.2), ('C', .6), ('D', .5), ('E', .8), ('F', .5), ('G', .35), ('H2', .22), ('J', .4), ('K', 1.)):
