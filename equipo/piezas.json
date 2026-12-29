@@ -115,5 +115,18 @@
     "cierre": "Los dos decían la verdad",
     "tema": "personal en campo",
     "persona_real": false
+  },
+  {
+    "id": "2027-01-08-reel-museo-asistencia",
+    "titulo": "Museo de la Asistencia",
+    "apertura": "pluma con estambre iluminada como joya",
+    "formato": "recorrido de museo en 3D con audioguía",
+    "voz": "una voz de audioguía con eco",
+    "duracion_s": 35.0,
+    "tipografia": "Jost",
+    "paleta": "gris museo, latón y estambre naranja",
+    "cierre": "placa de donación, sala patrocinada",
+    "tema": "libreta de asistencia",
+    "persona_real": false
   }
 ]
