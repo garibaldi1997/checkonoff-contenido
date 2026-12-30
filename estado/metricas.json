@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-29T20:57:42+00:00",
+  "actualizado": "2026-12-30T13:40:53+00:00",
   "publicaciones": {
     "2026-10-19-sabias-carga-prueba": {
       "tipo": "imagen",
@@ -2560,8 +2560,8 @@
         "saved": 0,
         "shares": 0,
         "views": 159,
-        "ig_reels_avg_watch_time": 13893,
-        "ig_reels_video_view_total_time": 1764523
+        "ig_reels_avg_watch_time": 13821,
+        "ig_reels_video_view_total_time": 1769089
       },
       "facebook": {
         "reacciones": 0,
@@ -2579,6 +2579,30 @@
         "comentarios": 0,
         "compartidos": 0,
         "permalink": "https://www.facebook.com/122098590447512173/posts/122128060983512173"
+      }
+    },
+    "2026-12-29-reel-dos-sucursales": {
+      "tipo": "reel",
+      "fecha": "2026-12-29T18:00:00-06:00",
+      "tema": "Cómo contar las horas extra igual en todas las sucursales: primero, que no dependa de la m",
+      "instagram": {
+        "id": "17982390600153552",
+        "comments_count": 0,
+        "like_count": 0,
+        "media_product_type": "REELS",
+        "permalink": "https://www.instagram.com/reel/DhjUVpOOOdG/",
+        "reach": 119,
+        "saved": 0,
+        "shares": 0,
+        "views": 154,
+        "ig_reels_avg_watch_time": 12406,
+        "ig_reels_video_view_total_time": 1501186
+      },
+      "facebook": {
+        "reacciones": 0,
+        "comentarios": 0,
+        "compartidos": 0,
+        "permalink": "/reel/1164395419628022/"
       }
     }
   }
