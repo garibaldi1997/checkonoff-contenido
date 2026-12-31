@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-30T20:26:35+00:00",
+  "actualizado": "2026-12-31T13:40:50+00:00",
   "publicaciones": {
     "2026-10-19-sabias-carga-prueba": {
       "tipo": "imagen",
@@ -2603,6 +2603,30 @@
         "comentarios": 0,
         "compartidos": 0,
         "permalink": "/reel/1164395419628022/"
+      }
+    },
+    "2026-12-30-reel-diez-minutos": {
+      "tipo": "reel",
+      "fecha": "2026-12-30T18:00:00-06:00",
+      "tema": "Retardos en el trabajo: así empieza la costumbre de llegar a las 7:10.",
+      "instagram": {
+        "id": "18119979452232999",
+        "comments_count": 0,
+        "like_count": 1,
+        "media_product_type": "REELS",
+        "permalink": "https://www.instagram.com/reel/Dhl5ET_B_Ap/",
+        "reach": 42,
+        "saved": 1,
+        "shares": 0,
+        "views": 53,
+        "ig_reels_avg_watch_time": 12031,
+        "ig_reels_video_view_total_time": 541409
+      },
+      "facebook": {
+        "reacciones": 0,
+        "comentarios": 0,
+        "compartidos": 0,
+        "permalink": "/reel/3071327956583556/"
       }
     }
   }
