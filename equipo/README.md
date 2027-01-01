@@ -32,3 +32,14 @@ Entre dos reels seguidos cambian al menos 5 de 7: formato, tipografía, paleta, 
 
 ## Cómo aprende
 `hipotesis.md`: cada apuesta con métrica y umbral escritos ANTES de publicar. `piezas.json`: etiquetas de cada pieza (apertura, persona sí/no, voz, duración, formato, paleta, cierre, hipótesis). Se evalúa a las 48 h y se decide por grupos, nunca por un solo reel. Lo que se demuestra pasa a `aprendido.md`; lo que falla también, con la razón.
+
+## Estándar de personas en 3D (pedido del dueño, 1/01/2027)
+Referencia: un video que mandó el dueño, con el antes y el después de una escena hecha en Blender. Lo que pidió para las personas y las escenas realistas:
+1. **Human base mesh:** cuerpo y cara de una malla humana completa (MakeHuman CC0 o equivalente con licencia comercial). Nunca tubos, esferas ni muñecos cuando la escena pide una persona.
+2. **Motion capture:** el movimiento sale de capturas reales (CMU u otra con licencia comercial), con pies que no patinan.
+3. **Texturas PBR:** color, rugosidad y relieve en piel, ropa, muros y muebles (bancos CC0 como ambientCG o Poly Haven). Piel con poros y dispersión de luz; nada de plástico liso.
+4. **Volumetric smoke:** humo, vapor o polvo volumétrico cuando la historia lo pida (cocina, panadería, taller, calle). Explosiones solo si el guion las necesita.
+5. **Cloth simulation:** mandiles, uniformes, banderas, cortinas y papeles con tela simulada.
+6. **Depth of field:** lente y enfoque de cámara real: sujeto nítido y fondo suave.
+
+Se hacen varios borradores (caja gris, movimiento, materiales y luz, final) y se compara cada uno. Personas adultas, mexicanas o latinas, sin parecido con nadie real, y sin anotaciones de ficción. Si la cara se ve muerta o falsa, se resuelve con encuadre, contraluz o foco, no se publica. El realismo es una herramienta: sigue la regla de que cada reel se vea distinto. Un video realista que pueda confundirse con una grabación se marca como hecho con IA.
