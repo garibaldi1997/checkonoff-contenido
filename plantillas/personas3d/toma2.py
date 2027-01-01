@@ -4,7 +4,8 @@ La tela se simula una vez (modo tela) y queda en tela_<sub>.npz; los demas modos
 import sys, time; sys.path.insert(0, __file__.rsplit('/', 1)[0]); from cocina import *; import captura as K
 from scipy.interpolate import PchipInterpolator as PI
 P3, SUB, MODO = sys.argv[1:4]; F0, F1, PASO = map(int, sys.argv[4:7]) if len(sys.argv) > 6 else (1, 1, 1); SAL = sys.argv[7] if len(sys.argv) > 7 else f'{P3}/pr/{SUB}_{MODO}'
-N = dict(a=108, b=108)[SUB]; ENV = __import__('os').environ; PASE = ENV.get('PASE', ''); PRE = 40; fps = 30; CAJA = MODO == 'caja'
+ENV = __import__('os').environ; N = dict(a=108, b=108).get(SUB, 60); PREPARA = CREA = CADA = None; FLOJO = lambda t: 0.;  # ganchos para otras tomas (ver minutito/actos.py)
+PASE = ENV.get('PASE', ''); PRE = 40; fps = 30; CAJA = MODO == 'caja'
 def kf(t, *k): k = np.array(k, float); return PI(k[:, 0], k[:, 1])(np.clip(t, k[0, 0], k[-1, 0]))
 Rz = lambda g: K.Ro.from_euler('z', np.radians(g)).as_matrix(); Rx = lambda g: K.Ro.from_euler('x', np.radians(g)).as_matrix(); Ry = lambda g: K.Ro.from_euler('y', np.radians(g)).as_matrix()
 CAD = np.array([0, 0, -.012]); PIES = {'L': (np.array([.125, .035, .100]), 9), 'R': (np.array([-.115, .085, .100]), -12)}
@@ -63,7 +64,7 @@ def main():
         kb.slider_min = 0
         for i in range(N): kb.value = float(np.clip(cara(0, i)[k], 0, 1)); kb.keyframe_insert('value', frame=i + 1)
     m = Q['mandil']; fk_ = m.data.shape_keys.key_blocks['flojo']
-    for i in range(1 - PRE, N + 1): fk_.value = float(kf(i / fps, (-2, .0), (-1.2, 1), (1.9, 1), (2.45, .12), (3.0, .2), (3.35, 0), (4, 0))) if SUB == 'a' else 0; fk_.keyframe_insert('value', frame=i)
+    for i in range(1 - PRE, N + 1): fk_.value = float(kf(i / fps, (-2, .0), (-1.2, 1), (1.9, 1), (2.45, .12), (3.0, .2), (3.35, 0), (4, 0))) if SUB == 'a' else float(FLOJO(i / fps)); fk_.keyframe_insert('value', frame=i)
     npz = f'{P3}/tela_{SUB}.npz'
     if MODO == 'tela':
         bpy.context.view_layer.update(); S.frame_set(1 - PRE)
@@ -75,15 +76,18 @@ def main():
             if i >= 1: a = np.empty(len(e.data.vertices) * 3); e.data.vertices.foreach_get('co', a); V.append(a.reshape(-1, 3))
         V = np.array(V); np.savez_compressed(npz, v=V.astype(np.float32)); print('tela', V.shape, 'mov medio mm/cuadro', np.linalg.norm(np.diff(V, axis=0), axis=2).mean() * 1000, 'max', np.linalg.norm(np.diff(V, axis=0), axis=2).max() * 1000, time.time() - t0, 's'); return
     TE = np.load(npz)['v']; m.shape_key_clear(); m.modifiers.clear(); m.animation_data_clear(); g = m.modifiers.new('g', 'SOLIDIFY'); g.thickness = .0018; g = m.modifiers.new('s', 'SUBSURF'); g.levels = 1; g.render_levels = 1; ch, piezas = charola(f'{P3}/ph') if SUB == 'b' else (None, [])
-    ya = set(bpy.data.objects); cocina(f'{P3}/ph', horno=SUB == 'b'); fondo = set(bpy.data.objects) - ya; luces(S); cams(S); mueve(S.camera); enfoca(S.camera, c, fr); aprieta(Q); pase(S, Q, ch, piezas, fondo)
+    ya = set(bpy.data.objects); cocina(f'{P3}/ph', horno=SUB == 'b'); fondo = set(bpy.data.objects) - ya; luces(S); cams(S); fondo |= set(PREPARA(S, fondo) or ()) if PREPARA else set(); ch, piezas = CREA(Q, c, fr, clip, H) if CREA else (ch, piezas); mueve(S.camera); enfoca(S.camera, c, fr); aprieta(Q); pase(S, Q, ch, piezas, fondo)
     motor(dict(caja=16, boceto=20, final=int(ENV.get('SPP', 24))).get(MODO, 20), 1080, 1920, int(__import__('os').environ.get('ESC', 100 if MODO == 'final' else 45)), ruido=.03 if MODO == 'final' else .08)
+    if 'CORTE' in ENV: b_ = [float(x) for x in ENV['CORTE'].split(',')]; R_ = S.render; R_.use_border = True; R_.use_crop_to_border = False; R_.border_min_x, R_.border_max_x, R_.border_min_y, R_.border_max_y = b_  # solo una franja del cuadro
     cy = S.cycles; cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.volume_step_rate = 2.; cy.volume_max_steps = 96
     if CAJA: gris(Q, piezas)
     extra = globals().get('EXTRA'); 
     for i in sorted(range(F0, F1 + 1, PASO), key=lambda i: ((i - F0) // PASO % 6 not in (0,), i)):  # primero uno de cada 6, para ver el movimiento pronto
         if MODO == 'final' and __import__('os').path.exists(f'{SAL}{PASE}_{i:04d}.png'): continue
         t0 = time.time(); S.frame_set(i); m.data.vertices.foreach_set('co', TE[i - 1].reshape(-1)); m.data.update()
-        if ch: ch.matrix_world = fr[i - 1][2]; vapor(i)
+        vapor(i) if SUB == 'b' else None
+        if ch: ch.matrix_world = fr[i - 1][2]
+        if CADA: CADA(i)
         S.render.filepath = f'{SAL}{PASE}_{i:04d}.png'; bpy.ops.render.render(write_still=True); print('CUADRO', i, round(time.time() - t0, 1), 's', flush=True)
 def cams(S):
     if SUB == 'a': camara((.62, -1.28, 1.56), (.01, .0, 1.455), 75, 2.0, (.035, -.06, 1.60))
@@ -105,7 +109,13 @@ def pase(S, Q, ch, piezas, fondo):
     ob = [o for o in bpy.data.objects if o.type in ('MESH', 'CURVES')]; fondo = {o.name for o in fondo}
     if PASE == 'fondo':
         for o in ob: o.hide_render = o.name not in fondo
-        S.frame_set(67); C.data.sensor_height *= 1.2; S.render.resolution_x = int(1080 * 1.5); S.render.resolution_y = int(1920 * 1.2); return
+        if 'SOMBRA' in ENV:  # la olla no se ve, pero deja su sombra y su reflejo en la barra
+            for o in ob:
+                q = o
+                while q.parent: q = q.parent
+                if q.name == 'olla' and o.name not in fondo: o.hide_render = False; o.visible_camera = False
+        if SUB == 'b': area((1.9, -1.9, 1.9), (.46, -.97, .75), .6, 16, (1, .86, .70))  # para que se lea el costado del horno
+        S.frame_set(min(67, N)); C.data.sensor_height *= 1.2; S.render.resolution_x = int(1080 * 1.5); S.render.resolution_y = int(1920 * 1.2); return
     S.render.film_transparent = True
     for o in ob:
         if o.name in fondo or PASE == 'vapor':

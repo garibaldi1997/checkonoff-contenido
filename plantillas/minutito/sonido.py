@@ -8,8 +8,8 @@ def lp(x, a, o=2): return sosfilt(butter(o, a, 'low', fs=SR, output='sos'), x)
 def env(a, w=480): return np.sqrt(np.convolve(a * a, np.ones(w) / w, 'same') + 1e-12)
 def carga(p, tono, vel): return np.frombuffer(subprocess.check_output(['ffmpeg', '-v', 'error', '-i', str(p), '-ac', '1', '-af', f'aresample={SR},asetrate={int(SR * tono)},aresample={SR},atempo={vel / tono:.4f}', '-f', 'f32le', '-']), np.float32).astype(float)
 # tomas: inicio y dur; frases (id, archivo, quien, inicio, velocidad, pausa maxima)
-TOMAS = dict(t1=0, t2a=4.1, t2b=7.267, t3r=10.5, t3c=12.2, t4r=15.0, t4c=16.4, t5=19.7, t6=24.5, t7=29.1); DUR = 32.9
-G = [('e1', '01a', 'e', 1.05, 1.03, .22), ('a1', '02a', 'a', 6.40, 1., .1), ('e2', '03a', 'e', 10.95, 1.03, .14), ('a2', '04a', 'a', 16.60, 1., .1), ('e3', '05a', 'e', 17.55, 1., .30), ('e4', '06b', 'e', 25.05, 1.02, .22), ('a3', '07a', 'a', 27.25, .98, .18)]
+TOMAS = dict(t1=0, t2a=4.1, t2b=7.267, t3r=10.5, t3c=12.1, t4r=13.967, t4c=15.3, t5=18.633, t6=23.333, t7=27.8); DUR = 31.7
+G = [('e1', '01a', 'e', 1.05, 1.03, .22), ('a1', '02a', 'a', 6.40, 1., .1), ('e2', '03a', 'e', 10.85, 1.03, .14), ('a2', '04a', 'a', 16.60, 1., .1), ('e3', '05a', 'e', 17.40, 1., .30), ('e4', '06b', 'e', 23.85, 1.02, .22), ('a3', '07a', 'a', 26.05, .98, .18)]
 def junta(a, mx, W, vel):
     e = env(a, 720); v = e > .006; i = np.where(v)[0]; p, q = max(i[0] - 480, 0), min(i[-1] + 1900, len(a)); m = int(mx * SR); tr = []; k = x = p
     while x < q:
@@ -33,12 +33,12 @@ def roce(d, a=700, b=5200, e=.6): u = np.linspace(0, 1, int(d * SR)); return f(r
 T = TOMAS
 # reloj de pared: fuerte cuando sale, lejano lo demas
 for s in np.arange(.5, DUR - 3, 1.): cerca = any(T[k] - .05 <= s < T[k] + d for k, d in (('t1', 1.6), ('t3r', 1.7), ('t4r', 1.4))); ef(s, golpe((2100, 3350), .006, .8, 7000), .085 if cerca else .016, .1)
-ef(2.0, roce(.35), .035, -.1); ef(2.9, roce(.30, 900, 6000), .03)                      # se desata el mandil
+ef(.35, roce(.45), .040, -.1); ef(.98, roce(.16, 1200, 7000, .4), .065); ef(1.35, roce(.40, 900, 6000), .035)                      # se desata el mandil
 so = roce(.95, 500, 3000, .5); ef(T['t2a'] + 1.0, so, .012)                          # respira
 for a in (1.95, 2.35, 2.75, 3.1): ef(T['t2a'] + a, roce(.22, 800, 6500), .045, -.1)     # se amarra
 ef(T['t2b'] - .25, golpe((180, 410, 760), .05, .8, 2500), .10, -.3); u = u_(1.1); ras = f(rng.standard_normal(len(u)), 1400, 6200) * np.sin(np.pi * u / 1.1) ** .8 * (.6 + .4 * np.sin(2 * np.pi * 31 * u)); ef(T['t2b'] + .35, ras, .035, -.25); ef(T['t2b'] + 1.45, golpe((520, 1270, 2210, 3120), .09, .4, 5000), .05, -.2)  # horno y charola
 u = u_(3.3); chis = f(rng.standard_normal(len(u)), 3200, 10500) * (rng.random(len(u)) ** 6 * 2.2 + .35) * np.exp(-u / 1.5) * np.clip(u / .25, 0, 1); ef(T['t2b'] + .3, chis, .030, -.2)
-ef(T['t4r'] + .35, golpe((430, 1010, 1730), .10, .5, 4500), .06, -.35)                     # deja la olla
+ef(T['t4c'] + .93, golpe((430, 1010, 1730), .10, .5, 4500), .06, -.35)                     # deja la olla
 for i in range(6): ef(T['t5'] + .35 + i * .52, golpe((88,), .022, 1.3, 1700), .06 * .82 ** i, .1 + .13 * i)
 ef(T['t5'] + .15, roce(.5, 600, 4200), .05); ef(T['t5'] + 3.3, golpe((1500, 2600), .004, 1.2, 7000), .11, .5)    # cuelga el mandil, pasos, apagador
 for a in (.15, 2.05): ef(T['t6'] + a, roce(.38, 2200, 9500, .4), .045, .25)               # papeles
@@ -46,6 +46,8 @@ for a in (.15, 2.05): ef(T['t6'] + a, roce(.38, 2200, 9500, .4), .045, .25)     
 of = T['t5'] + 3.3; camp = np.clip((of - tt) / .35, 0, 1); dia = np.clip((tt - T['t6']) / .1, 0, 1) * np.clip((DUR - tt) / 1, 0, 1)
 amb = np.stack([lp(rng.standard_normal(N), 520, 1) * .0065 + f(rng.standard_normal(N), 300, 1500, 1) * .0012 for _ in (0, 1)], 1) * (camp * 1. + .22 * dia + .10)[:, None] + (sum(np.sin(2 * np.pi * h * tt) * g for h, g in ((60, 1), (120, .7), (180, .3))) * .0016 * (.35 + .65 * camp))[:, None]
 # nota grave muy discreta bajo el letrero de la cuenta y el cierre
+for i in range(13):  # gis sobre el pizarron
+    ef(T['t7'] + .12 + i * .085 + rng.uniform(-.015, .015), roce(.055, 1800, 8200, .4) + golpe((900,), .004, .9, 6000)[:1].sum() * 0, .050, .1)
 def nota(t, h, d, g): u = u_(d); return ef(t, sum(np.sin(2 * np.pi * h * k * u) * np.exp(-u * (.7 + .5 * k)) / k ** 1.6 for k in (1, 2, 3, 4)) * np.clip(u / .006, 0, 1) * np.clip((d - u) / .2, 0, 1), g)
 for t, h in ((T['t5'] + .9, 220), (T['t5'] + 2.55, 164.81), (T['t7'] + .15, 196), (T['t7'] + 1.25, 146.83)): nota(t, h, 2.1, .045)
 def cuarto(s, pre, cola): n = int(.5 * SR); r = np.random.default_rng(s); h = f(r.standard_normal(n), 300) * np.exp(-np.arange(n) / SR / cola * 2.6); h[:int(pre * SR)] = 0; h /= np.sqrt((h ** 2).sum()) / .4; h[int((pre + .004) * SR)] += .25; h[int((pre + .011) * SR)] += .18; return h
@@ -57,7 +59,7 @@ w = wave.open(str(out / 'cruda.wav'), 'wb'); w.setnchannels(2); w.setsampwidth(2
 FF = ['ffmpeg', '-v', 'error', '-y', '-i']; subprocess.run(FF + [str(out / 'cruda.wav'), '-af', 'acompressor=threshold=-20dB:ratio=2.2:attack=10:release=160,volume=5dB,alimiter=limit=0.8:level=0', str(out / 'p.wav')], check=True)
 def lufs(p): return float(subprocess.run(['ffmpeg', '-i', str(p), '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr.rsplit('I:', 1)[1].split()[0])
 vol = -14 - lufs(out / 'p.wav')
-for _ in range(3): subprocess.run(FF + [str(out / 'p.wav'), '-af', f'volume={vol:.2f}dB,alimiter=limit=0.60:level=0', str(out / 'mezcla.wav')], check=True); vol += -14 - lufs(out / 'mezcla.wav')
+for _ in range(3): subprocess.run(FF + [str(out / 'p.wav'), '-af', f'volume={vol:.2f}dB,aresample=192000,alimiter=limit=0.715:level=0:attack=2:release=60,aresample=48000', str(out / 'mezcla.wav')], check=True); vol += -14 - lufs(out / 'mezcla.wav')
 json.dump(dict(tomas=TOMAS, dur=DUR, frases=fr), open(out / 'tiempos.json', 'w'), ensure_ascii=False, indent=1)
 for x in fr: print(f"{x['t']:6.2f}-{x['t'] + x['d']:6.2f} {x['id']} {' '.join(w['w'] for w in x['w'])}")
 print('LUFS', lufs(out / 'mezcla.wav'))
