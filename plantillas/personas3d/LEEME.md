@@ -26,3 +26,10 @@ Cambiar las carpetas en `cocinera()`; todos los personajes del banco comparten e
 - Movimiento: mocap.cs.cmu.edu (clip 79_14), uso comercial permitido. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
 
 Al publicar, marcar el video como hecho con IA: se puede confundir con una grabación.
+
+## Avisos aprendidos
+- Las texturas por coordenada de objeto nadan sobre la piel cuando el cuerpo se mueve; `reposo()` las congela.
+- La tela choca contra `maniqui()`, no contra la ropa: los dobleces de la filipina la enredan.
+- El Mantaflow del paquete `bpy` truena, por eso `vapor.py` trae su propio simulador.
+- Costo medido en 4 núcleos: unos 8 minutos por segundo de video (persona a 65 % de resolución, ampliada a 1080x1920), más unos 20 minutos fijos por toma nueva.
+- Las demás tomas de "El minutito", su sonido y el montaje están en `plantillas/minutito/`.

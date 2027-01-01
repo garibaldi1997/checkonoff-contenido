@@ -18,6 +18,13 @@ def ropa(d, pre, ph, tela=(.80, .79, .74), manos=(1, 1, 1)):
     su = nodo(t, 'ShaderNodeMix', data_type='RGBA', blend_type='MULTIPLY'); L(mr.outputs[0], su.inputs[0]); L(mu.outputs[2], su.inputs[6]); su.inputs[7].default_value = (.62, .50, .36, 1); L(su.outputs[2], b2.inputs['Base Color']); b2.inputs['Roughness'].default_value = .88; b2.inputs['Sheen Weight'].default_value = .25
     nb = next(n for n in t.nodes if n.type == 'NORMAL_MAP' and n != nm); vm = nodo(t, 'ShaderNodeVectorMath', operation='ADD'); L(nm.outputs[0], vm.inputs[0]); L(nb.outputs[0], vm.inputs[1]); vn = nodo(t, 'ShaderNodeVectorMath', operation='NORMALIZE'); L(vm.outputs[0], vn.inputs[0]); L(vn.outputs[0], b2.inputs['Normal'])
     mx = nodo(t, 'ShaderNodeMixShader'); L(mk.outputs[0], mx.inputs[0]); L(b2.outputs[0], mx.inputs[1]); L(b.outputs[0], mx.inputs[2]); L(mx.outputs[0], t.nodes['Material Output'].inputs['Surface']); return m
+def reposo(o):
+    """las coordenadas 'Object' de las texturas se congelan en la pose de reposo; si no, poros y lunares nadan sobre la malla al moverse"""
+    me = o.data; a = me.attributes.new('rp', 'FLOAT_VECTOR', 'POINT'); c = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', c); a.data.foreach_set('vector', c)
+    for m in me.materials:
+        if not m or m.get('rp'): continue
+        m['rp'] = 1; t = m.node_tree; n = nodo(t, 'ShaderNodeAttribute'); n.attribute_name = 'rp'
+        for l in [l for l in t.links if l.from_node.type == 'TEX_COORD' and l.from_socket.name == 'Object']: t.links.new(n.outputs['Vector'], l.to_socket)
 def coords(M): a = np.empty(len(M.data.vertices) * 3); M.data.vertices.foreach_get('co', a); W = np.array(M.matrix_world); return a.reshape(-1, 3) @ W[:3, :3].T + W[:3, 3]
 def malla(nombre, V, F, mat=None, uv=None, liso=True):
     me = bpy.data.meshes.new(nombre); me.from_pydata([tuple(v) for v in V], [], [tuple(int(i) for i in f) for f in F]); o = bpy.data.objects.new(nombre, me); bpy.context.collection.objects.link(o)
@@ -77,7 +84,7 @@ def cocinera(rb, tx, ph, pelo=True, sub=2, mandil=(.42, .47, .55)):
     wv = nodo(tt, 'ShaderNodeTexNoise'); wv.inputs['Scale'].default_value = 22; wv.inputs['Detail'].default_value = 3; tt.links.new(cc.outputs['Object'], wv.inputs[0]); b_ = nodo(tt, 'ShaderNodeBump'); b_.inputs['Distance'].default_value = .012; b_.inputs['Strength'].default_value = .6; tt.links.new(wv.outputs[0], b_.inputs['Height']); tt.links.new(b_.outputs[0], bb.inputs['Normal'])
     pa = malla('paliacate', pv, pf, rojo); hereda(pa, H, Vh, A, 2); s = pa.modifiers.new('g', 'SOLIDIFY'); s.thickness = .0016; s.offset = 1; s = pa.modifiers.new('s', 'SUBSURF'); s.levels = 0; s.render_levels = 1; R['paliacate'] = pa; nudo(R, rojo, H, Vh, A)
     if pelo: R['pelo'] = hebras(A, H, Vh, Nn, hi, lim)
-    R.update(delantal(A, B, Vb, ph, mandil)); return R
+    R.update(delantal(A, B, Vb, ph, mandil)); [reposo(o) for o in bpy.data.objects if o.type == 'MESH' and any(m.type == 'ARMATURE' for m in o.modifiers)]; return R
 def hebras(A, H, Vh, Nn, hi, lim, n=5200):
     """pelo de verdad entre la frente y el paliacate, y mechones sueltos; va pegado al hueso de la cabeza"""
     r = np.random.default_rng(5); im = img(bpy.path.abspath(next(n_ for n_ in H.data.materials[hi].node_tree.nodes if n_.type == 'TEX_IMAGE' and 'cara_color' in n_.image.filepath).image.filepath)); w, h = im.size; px = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(px); px = px.reshape(h, w, 4)[..., :3].max(2); uv = H.data.uv_layers.active.data; T = []
@@ -86,7 +93,7 @@ def hebras(A, H, Vh, Nn, hi, lim, n=5200):
         v = list(p.vertices); l = list(p.loop_indices)
         for a in range(1, len(v) - 1): T.append(([v[0], v[a], v[a + 1]], [uv[l[0]].uv[:], uv[l[a]].uv[:], uv[l[a + 1]].uv[:]]))
     I = np.array([t[0] for t in T]); U = np.array([t[1] for t in T]); ar = np.linalg.norm(np.cross(Vh[I[:, 1]] - Vh[I[:, 0]], Vh[I[:, 2]] - Vh[I[:, 0]]), axis=1); ar[(Vh[I].mean(1)[:, 2] < 1.55)] = 0; k = r.choice(len(I), n * 14, p=ar / ar.sum()); b = r.dirichlet((1, 1, 1), len(k)); P = (Vh[I[k]] * b[..., None]).sum(1); N = (Nn[I[k]] * b[..., None]).sum(1); q = (U[k] * b[..., None]).sum(1); osc = px[(np.clip(q[:, 1], 0, .999) * h).astype(int), (np.clip(q[:, 0], 0, .999) * w).astype(int)]
-    ok = (osc < .30) & (P[:, 2] > lim(P) - .055) & (P[:, 2] < lim(P) + .01) & (P[:, 1] > -.06); P, N = P[ok][:n], N[ok][:n]; arb = BVHTree.FromPolygons([tuple(v) for v in Vh], I.tolist()); C = []
+    ok = (osc < .30) & (P[:, 2] > lim(P) - np.where(P[:, 1] > .05, .085, .055)) & (P[:, 2] < lim(P) + .01) & (P[:, 1] > -.06); P, N = P[ok][:n], N[ok][:n]; arb = BVHTree.FromPolygons([tuple(v) for v in Vh], I.tolist()); C = []
     for p, m in zip(P, N):
         m = m / np.linalg.norm(m); s = r.random() < .018; d = np.array([-.25 * np.sign(p[0]) * (abs(p[0]) > .03), .95, .45 if p[1] < .02 else -.25]); d -= m * (d @ m); d /= np.linalg.norm(d); d += r.normal(0, .10, 3); L = r.uniform(.035, .075) if not s else r.uniform(.04, .09); c = [p - m * .001]
         for j in range(1, 9):

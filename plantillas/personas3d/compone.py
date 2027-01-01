@@ -4,13 +4,18 @@ import sys, cv2, numpy as np, os
 P, S, per, vap, pla, out = sys.argv[1:7]; z = np.load(f'{P}/cam_{S}.npz'); R = z['R']; mm = float(z['mm']); W, H = 1080, 1920; f = mm / 36 * H; K = np.array([[f, 0, W / 2], [0, f, H / 2], [0, 0, 1]]); B = cv2.imread(pla)[..., :3].astype(np.float32); hb, wb = B.shape[:2]; fb = mm / 36 / 1.2 * hb; Kb = np.array([[fb, 0, wb / 2], [0, fb, hb / 2], [0, 0, 1]]); F = np.diag([1, -1, -1.]); R0 = R[66]
 a, b, p = map(int, sys.argv[7:10]) if len(sys.argv) > 7 else (1, len(R), 1); rg = np.random.default_rng(0); yy, xx = np.mgrid[0:H, 0:W]; vi = 1 - .30 * np.clip((((xx - W / 2) / (W * .75)) ** 2 + ((yy - H * .45) / (H * .68)) ** 2), 0, 1)[..., None] ** 1.5
 lin = lambda x: (x / 255) ** 2.2
-def capa(f_): q = cv2.imread(f_, -1).astype(np.float32); q = cv2.resize(q, (W, H), interpolation=cv2.INTER_CUBIC); return np.clip(q, 0, 255)
+def capa(f_): q = cv2.imread(f_, -1).astype(np.float32); a = q[..., 3:] / 255; q = np.clip(cv2.resize(np.dstack([q[..., :3] * a, a * 255]), (W, H), interpolation=cv2.INTER_CUBIC), 0, 255); b = q[..., 3:] / 255; return np.dstack([np.clip(q[..., :3] / np.maximum(b, 2e-2), 0, 255), q[..., 3:]])
 rampa = np.clip((np.arange(H) / H - .44) / .08, 0, 1)[:, None, None].astype(np.float32)
+if S == 'a': rampa[:] = 1  # retrato a 75 mm: toda la silueta esta fuera de foco
 def orilla(q):
-    """quita el grano del borde desenfocado (hombros y brazos) sin tocar el pelo"""
-    a = q[..., 3:] / 255; m = cv2.GaussianBlur(np.dstack([q[..., :3] * a, a]), (0, 0), 3.2 if S == 'a' else 1.6); b = m[..., 3:]; w = rampa * np.clip(cv2.dilate(((a > .03) & (a < .97)).astype(np.float32), np.ones((7, 7)))[..., None], 0, 1); return q[..., :3] * (1 - w) + w * m[..., :3] / np.maximum(b, 1e-3), a * (1 - w) + b * w
+    """quita el grano del borde desenfocado (en b solo hombros y brazos, para no ablandar el pelo)"""
+    a = q[..., 3:] / 255; m = cv2.GaussianBlur(np.dstack([q[..., :3] * a, a]), (0, 0), 3.0 if S == 'a' else 1.6); b = m[..., 3:]; w = rampa * np.clip(cv2.dilate(((a > .03) & (a < .97)).astype(np.float32), np.ones((7, 7)))[..., None], 0, 1); return q[..., :3] * (1 - w) + w * m[..., :3] / np.maximum(b, 1e-3), a * (1 - w) + b * w
 def vapor(i):
-    X = [cv2.imread(f'{vap}_{j:04d}.png', -1) for j in (i - 1, i, i + 1)]; X = [x.astype(np.float32) for x in X if x is not None]; m = sum(x.shape[0] and np.dstack([x[..., :3] * x[..., 3:] / 255, x[..., 3:]]) for x in X) / len(X); m = cv2.GaussianBlur(m, (0, 0), 2.0); return cv2.resize(m, (W, H), interpolation=cv2.INTER_CUBIC)
+    m = w = 0  # el vapor puede venir un cuadro si y uno no: se promedia en el tiempo
+    for d, k in ((-2, 1), (-1, 2), (0, 3), (1, 2), (2, 1)):
+        x = cv2.imread(f'{vap}_{i + d:04d}.png', -1) if os.path.exists(f'{vap}_{i + d:04d}.png') else None
+        if x is not None: x = x.astype(np.float32); m = m + k * np.dstack([x[..., :3] * x[..., 3:] / 255, x[..., 3:]]); w += k
+    m = m / w; m = cv2.GaussianBlur(m, (0, 0), 2.0); return cv2.resize(m, (W, H), interpolation=cv2.INTER_CUBIC)
 for i in range(a, b + 1, p):
     Rr = F @ R0.T @ R[i - 1] @ F; M = Kb @ Rr @ np.linalg.inv(K); G = lin(cv2.warpPerspective(B, M, (W, H), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)); q = capa(f'{per}_{i:04d}.png'); c, al = orilla(q); c = np.clip(c + .55 * (c - cv2.GaussianBlur(c, (0, 0), 1.3)), 0, 255); G = G * (1 - al) + lin(c) * al
     if vap != '-': v = vapor(i); av = np.clip(v[..., 3:] / 255 * 1.0, 0, 1); G = G * (1 - av * .8) + lin(np.clip(v[..., :3] / np.maximum(av * 1, 1e-3), 0, 255)) * av * 1.25
