@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-31T20:41:28+00:00",
+  "actualizado": "2027-01-01T13:40:50+00:00",
   "publicaciones": {
     "2026-10-19-sabias-carga-prueba": {
       "tipo": "imagen",
@@ -2591,7 +2591,7 @@
         "like_count": 0,
         "media_product_type": "REELS",
         "permalink": "https://www.instagram.com/reel/DhjUVpOOOdG/",
-        "reach": 119,
+        "reach": 120,
         "saved": 0,
         "shares": 0,
         "views": 154,
@@ -2615,12 +2615,12 @@
         "like_count": 1,
         "media_product_type": "REELS",
         "permalink": "https://www.instagram.com/reel/Dhl5ET_B_Ap/",
-        "reach": 87,
+        "reach": 105,
         "saved": 1,
         "shares": 0,
-        "views": 106,
-        "ig_reels_avg_watch_time": 14135,
-        "ig_reels_video_view_total_time": 1272151
+        "views": 126,
+        "ig_reels_avg_watch_time": 13945,
+        "ig_reels_video_view_total_time": 1520087
       },
       "facebook": {
         "reacciones": 0,
@@ -2638,6 +2638,30 @@
         "comentarios": 0,
         "compartidos": 0,
         "permalink": "https://www.facebook.com/122098590447512173/posts/122128553367512173"
+      }
+    },
+    "2026-12-31-reel-escalera-40": {
+      "tipo": "reel",
+      "fecha": "2026-12-31T18:00:00-06:00",
+      "tema": "Reducción de la jornada laboral, contada con uvas.",
+      "instagram": {
+        "id": "18185885194432922",
+        "comments_count": 0,
+        "like_count": 1,
+        "media_product_type": "REELS",
+        "permalink": "https://www.instagram.com/reel/Dhod23XtEC9/",
+        "reach": 118,
+        "saved": 0,
+        "shares": 0,
+        "views": 131,
+        "ig_reels_avg_watch_time": 9373,
+        "ig_reels_video_view_total_time": 1106112
+      },
+      "facebook": {
+        "reacciones": 0,
+        "comentarios": 0,
+        "compartidos": 0,
+        "permalink": "/reel/1721431546239224/"
       }
     }
   }
